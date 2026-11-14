@@ -1,0 +1,60 @@
+import { and, asc, count, eq, ilike, or } from 'drizzle-orm';
+import {
+  type CatalogSearch,
+  type CategorySlug,
+  categorySlugs,
+  PAGE_SIZE,
+  type ProductPage,
+} from '@/features/catalog/catalog.schema';
+import { db } from '../db/client';
+import { categories, products } from '../db/schema';
+
+function isCategorySlug(slug: string): slug is CategorySlug {
+  return categorySlugs.some((candidate) => candidate === slug);
+}
+
+/** `%` and `_` typed by a user are text to find, not wildcards. */
+function escapeLike(term: string): string {
+  return term.replace(/[\\%_]/g, (character) => `\\${character}`);
+}
+
+export async function findProducts(search: CatalogSearch): Promise<ProductPage> {
+  const term = search.q ? `%${escapeLike(search.q)}%` : undefined;
+  const where = and(
+    eq(products.active, true),
+    search.category ? eq(categories.slug, search.category) : undefined,
+    term ? or(ilike(products.name, term), ilike(products.sku, term)) : undefined,
+  );
+
+  const [totals] = await db
+    .select({ total: count() })
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .where(where);
+  const total = totals?.total ?? 0;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(search.page ?? 1, pageCount);
+
+  const rows = await db
+    .select({
+      id: products.id,
+      sku: products.sku,
+      name: products.name,
+      description: products.description,
+      category: categories.slug,
+      referencePrice: products.referencePrice,
+      availability: products.availability,
+    })
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .where(where)
+    .orderBy(asc(products.name), asc(products.id))
+    .limit(PAGE_SIZE)
+    .offset((page - 1) * PAGE_SIZE);
+
+  const items = rows.flatMap((row) =>
+    isCategorySlug(row.category) ? [{ ...row, category: row.category }] : [],
+  );
+
+  return { items, total, page, pageCount };
+}

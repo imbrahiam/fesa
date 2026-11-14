@@ -1,0 +1,20 @@
+node_modules
+.output
+.nitro
+.tanstack
+.vercel
+dist
+*.tsbuildinfo
+
+# Generated on every dev, build and check run.
+src/paraglide
+
+.env
+.env.*
+!.env.example
+
+# Personal coursework and working notes: never part of the repository.
+private/
+
+.DS_Store
+*.log
