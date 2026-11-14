@@ -18,3 +18,5 @@ private/
 
 .DS_Store
 *.log
+
+project.inlang/cache
