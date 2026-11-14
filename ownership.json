@@ -1,0 +1,40 @@
+{
+  "lead": "brahiam",
+  "members": {
+    "brahiam": { "name": "Brahiam Montero", "layer": "frontend" },
+    "enderson": { "name": "Enderson Estrella", "layer": "backend" },
+    "oliver": { "name": "Oliver Leo", "layer": "database" },
+    "luis": { "name": "Luis Margarin", "layer": "quality-and-delivery" }
+  },
+  "shared": [
+    "messages/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.test.mjs",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "rules": [
+    { "pattern": "src/server/db/**", "owner": "oliver" },
+    { "pattern": "drizzle/**", "owner": "oliver" },
+    { "pattern": "drizzle.config.ts", "owner": "oliver" },
+    { "pattern": "scripts/seed.ts", "owner": "oliver" },
+
+    { "pattern": "src/server/**", "owner": "enderson" },
+    { "pattern": "src/middleware/**", "owner": "enderson" },
+    { "pattern": "src/start.ts", "owner": "enderson" },
+    { "pattern": "src/routes/api/**", "owner": "enderson" },
+    { "pattern": "src/features/*/*.functions.ts", "owner": "enderson" },
+    { "pattern": "src/features/*/*.schema.ts", "owner": "enderson" },
+
+    { "pattern": "e2e/**", "owner": "luis" },
+    { "pattern": ".github/workflows/**", "owner": "luis" },
+    { "pattern": "Dockerfile", "owner": "luis" },
+    { "pattern": ".dockerignore", "owner": "luis" },
+    { "pattern": "compose.yaml", "owner": "luis" },
+    { "pattern": "docs/testing/**", "owner": "luis" },
+
+    { "pattern": "src/**", "owner": "brahiam" },
+    { "pattern": "public/**", "owner": "brahiam" }
+  ]
+}

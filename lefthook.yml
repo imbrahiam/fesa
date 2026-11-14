@@ -1,0 +1,17 @@
+pre-commit:
+  commands:
+    ownership:
+      run: node scripts/check-ownership.mjs --staged
+    lint:
+      glob: "*.{ts,tsx,mjs,json,css}"
+      run: pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+
+commit-msg:
+  commands:
+    message:
+      run: node scripts/check-commit-message.mjs {1}
+
+pre-push:
+  commands:
+    check:
+      run: pnpm check
