@@ -1,10 +1,13 @@
 /**
- * Loads fictional catalogue data for development. Safe to run again: it upserts by slug and SKU.
- * None of this is real FESA data.
+ * Loads fictional catalogue data and one demo user per role for development. Safe to run again:
+ * it upserts by slug, SKU and email. None of this is real FESA data.
  */
+import { readFile } from 'node:fs/promises';
+import { AwsClient } from 'aws4fetch';
+import { hashPassword } from 'better-auth/crypto';
 import { sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { categories, products } from '../src/server/db/schema.ts';
+import { accounts, categories, products, users } from '../src/server/db/schema.ts';
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is not set. Copy .env.example to .env first.');
@@ -26,8 +29,8 @@ const seedProducts: ReadonlyArray<[Slug, string, string, string, number, Availab
   [
     'hardware',
     'FER-0002',
-    'Juego de destornilladores 6 piezas',
-    'Punta imantada.',
+    'Juego de llaves combinadas 11 piezas',
+    'Acero al cromo vanadio, con estuche.',
     520,
     'available',
   ],
@@ -42,7 +45,7 @@ const seedProducts: ReadonlyArray<[Slug, string, string, string, number, Availab
     340,
     'available',
   ],
-  ['hardware', 'FER-0007', 'Disco de corte 4 1/2"', 'Para metal, caja de 25.', 690, 'on_request'],
+  ['hardware', 'FER-0007', 'Disco de corte 7"', 'Para metal, caja de 25.', 690, 'on_request'],
   [
     'construction',
     'CON-0001',
@@ -61,11 +64,39 @@ const seedProducts: ReadonlyArray<[Slug, string, string, string, number, Availab
   ],
   ['construction', 'CON-0003', 'Nivel de aluminio 24"', 'Tres burbujas.', 540, 'available'],
   ['construction', 'CON-0004', 'Llana lisa 11"', 'Mango de madera.', 275, 'limited'],
-  ['construction', 'CON-0005', 'Malla electrosoldada 6x6', 'Rollo de 30 m.', 8900, 'on_request'],
-  ['construction', 'CON-0006', 'Alambre dulce calibre 18', 'Rollo de 50 lb.', 2150, 'available'],
-  ['plumbing', 'PLO-0001', 'Tubo PVC 1/2" SCH 40', 'Tramo de 19 pies.', 198, 'available'],
-  ['plumbing', 'PLO-0002', 'Codo PVC 90° 1/2"', 'Bolsa de 50 unidades.', 325, 'available'],
-  ['plumbing', 'PLO-0003', 'Llave de paso 1/2"', 'Cuerpo de bronce.', 285, 'available'],
+  [
+    'construction',
+    'CON-0005',
+    'Malla hexagonal 3 x 45 pies',
+    'Calibre 19, galvanizada.',
+    8900,
+    'on_request',
+  ],
+  [
+    'construction',
+    'CON-0006',
+    'Alambre galvanizado calibre 18',
+    'Rollo de 50 lb.',
+    2150,
+    'available',
+  ],
+  [
+    'plumbing',
+    'PLO-0001',
+    'Tubo PPR 1/2"',
+    'Tramo de 4 m, para agua caliente y fría.',
+    198,
+    'available',
+  ],
+  ['plumbing', 'PLO-0002', 'Codo PVC 90° 3/4"', 'Bolsa de 50 unidades.', 325, 'available'],
+  [
+    'plumbing',
+    'PLO-0003',
+    'Llave de bola 3/4"',
+    'Cuerpo de bronce, palanca de acero.',
+    285,
+    'available',
+  ],
   ['plumbing', 'PLO-0004', 'Cemento PVC 1/4 gal', 'Secado rápido.', 495, 'limited'],
   ['plumbing', 'PLO-0005', 'Teflón 3/4" x 10 m', 'Caja de 100 rollos.', 1250, 'available'],
   [
@@ -99,7 +130,15 @@ await db.transaction(async (tx) => {
       seedProducts.map(([slug, sku, name, description, referencePrice, availability]) => {
         const categoryId = idBySlug.get(slug);
         if (categoryId === undefined) throw new Error(`Unknown category: ${slug}`);
-        return { categoryId, sku, name, description, referencePrice, availability };
+        return {
+          categoryId,
+          sku,
+          name,
+          description,
+          referencePrice,
+          availability,
+          imageKey: `products/${sku}.webp`,
+        };
       }),
     )
     .onConflictDoUpdate({
@@ -110,9 +149,83 @@ await db.transaction(async (tx) => {
         referencePrice: sql`excluded.reference_price`,
         availability: sql`excluded.availability`,
         categoryId: sql`excluded.category_id`,
+        imageKey: sql`excluded.image_key`,
       },
     });
 });
 
-console.log(`Seeded ${seedCategories.length} categories and ${seedProducts.length} products.`);
+/**
+ * Every product photo in `seed/product-images` goes to the media bucket under the key its row
+ * points to, so a fresh machine shows the catalogue with pictures and nobody copies files by hand.
+ */
+const storage = {
+  endpoint: process.env.STORAGE_ENDPOINT,
+  bucket: process.env.STORAGE_BUCKET,
+  accessKeyId: process.env.STORAGE_ACCESS_KEY,
+  secretAccessKey: process.env.STORAGE_SECRET_KEY,
+};
+if (!storage.endpoint || !storage.bucket || !storage.accessKeyId || !storage.secretAccessKey) {
+  throw new Error('STORAGE_* variables are not set. Copy them from .env.example to .env.');
+}
+const s3 = new AwsClient({
+  accessKeyId: storage.accessKeyId,
+  secretAccessKey: storage.secretAccessKey,
+  service: 's3',
+  region: 'us-east-1',
+});
+const bucketUrl = `${storage.endpoint}/${storage.bucket}`;
+
+const bucket = await s3.fetch(bucketUrl, { method: 'PUT' });
+// 409: the bucket is already there from an earlier run.
+if (!bucket.ok && bucket.status !== 409) {
+  throw new Error(`Could not create bucket ${storage.bucket}: ${bucket.status}`);
+}
+
+await Promise.all(
+  seedProducts.map(async ([, sku]) => {
+    const body = await readFile(new URL(`../seed/product-images/${sku}.webp`, import.meta.url));
+    const response = await s3.fetch(`${bucketUrl}/products/${sku}.webp`, {
+      method: 'PUT',
+      headers: { 'content-type': 'image/webp', 'cache-control': 'public, max-age=31536000' },
+      body,
+    });
+    if (!response.ok) throw new Error(`Could not upload ${sku}.webp: ${response.status}`);
+  }),
+);
+
+/** Local sign-ins only. The password is public on purpose: it opens nothing outside a laptop. */
+const DEMO_PASSWORD = 'fesa-demo-2026';
+const seedUsers = [
+  { id: 'demo-admin', name: 'Ana Administradora', email: 'admin@fesa.test', role: 'admin' },
+  { id: 'demo-sales', name: 'Víctor Ventas', email: 'ventas@fesa.test', role: 'sales' },
+  { id: 'demo-customer', name: 'Carla Cliente', email: 'cliente@fesa.test', role: 'customer' },
+] as const;
+
+const password = await hashPassword(DEMO_PASSWORD);
+
+await db.transaction(async (tx) => {
+  await tx
+    .insert(users)
+    .values(seedUsers.map((user) => ({ ...user, emailVerified: true })))
+    .onConflictDoUpdate({
+      target: users.email,
+      set: { name: sql`excluded.name`, role: sql`excluded.role` },
+    });
+  await tx
+    .insert(accounts)
+    .values(
+      seedUsers.map((user) => ({
+        id: `${user.id}-credential`,
+        userId: user.id,
+        accountId: user.id,
+        providerId: 'credential',
+        password,
+      })),
+    )
+    .onConflictDoUpdate({ target: accounts.id, set: { password: sql`excluded.password` } });
+});
+
+console.log(
+  `Seeded ${seedCategories.length} categories, ${seedProducts.length} products with photos and ${seedUsers.length} users.`,
+);
 await db.$client.end();

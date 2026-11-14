@@ -8,6 +8,7 @@ import {
 } from '@/features/catalog/catalog.schema';
 import { db } from '../db/client';
 import { categories, products } from '../db/schema';
+import { mediaUrl } from '../storage/media';
 
 function isCategorySlug(slug: string): slug is CategorySlug {
   return categorySlugs.some((candidate) => candidate === slug);
@@ -44,6 +45,7 @@ export async function findProducts(search: CatalogSearch): Promise<ProductPage> 
       category: categories.slug,
       referencePrice: products.referencePrice,
       availability: products.availability,
+      imageKey: products.imageKey,
     })
     .from(products)
     .innerJoin(categories, eq(products.categoryId, categories.id))
@@ -52,8 +54,10 @@ export async function findProducts(search: CatalogSearch): Promise<ProductPage> 
     .limit(PAGE_SIZE)
     .offset((page - 1) * PAGE_SIZE);
 
-  const items = rows.flatMap((row) =>
-    isCategorySlug(row.category) ? [{ ...row, category: row.category }] : [],
+  const items = rows.flatMap(({ imageKey, ...row }) =>
+    isCategorySlug(row.category)
+      ? [{ ...row, category: row.category, imageUrl: imageKey ? mediaUrl(imageKey) : null }]
+      : [],
   );
 
   return { items, total, page, pageCount };

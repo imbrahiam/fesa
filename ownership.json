@@ -19,6 +19,7 @@
     { "pattern": "drizzle/**", "owner": "oliver" },
     { "pattern": "drizzle.config.ts", "owner": "oliver" },
     { "pattern": "scripts/seed.ts", "owner": "oliver" },
+    { "pattern": "seed/**", "owner": "oliver" },
 
     { "pattern": "src/server/**", "owner": "enderson" },
     { "pattern": "src/middleware/**", "owner": "enderson" },
@@ -32,6 +33,7 @@
     { "pattern": "Dockerfile", "owner": "luis" },
     { "pattern": ".dockerignore", "owner": "luis" },
     { "pattern": "compose.yaml", "owner": "luis" },
+    { "pattern": "docker/**", "owner": "luis" },
     { "pattern": "docs/testing/**", "owner": "luis" },
 
     { "pattern": "src/**", "owner": "brahiam" },

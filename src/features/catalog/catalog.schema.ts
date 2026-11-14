@@ -26,6 +26,8 @@ export interface ProductSummary {
   category: CategorySlug;
   referencePrice: number;
   availability: Availability;
+  /** Absent until the product has a photo. */
+  imageUrl: string | null;
 }
 
 export interface ProductPage {

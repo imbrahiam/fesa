@@ -5,6 +5,7 @@
     "includes": [
       "**",
       "!src/components/ui",
+      "!public/images/brands",
       "!src/routeTree.gen.ts",
       "!src/paraglide",
       "!drizzle",

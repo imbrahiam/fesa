@@ -25,12 +25,12 @@ const steps = [
 }>;
 
 /** A static picture of the product's core promise: a request with a reference and a visible state. */
-export function RequestPreview() {
+export function RequestPreview({ className }: { className?: string }) {
   return (
     <Card
       role="img"
       aria-label={m.landing_preview_label()}
-      className="w-full max-w-sm shadow-xl shadow-black/5 dark:shadow-none"
+      className={cn('w-full max-w-sm shadow-black/5 shadow-xl dark:shadow-none', className)}
     >
       <CardHeader>
         <CardDescription>{m.landing_preview_kind()}</CardDescription>

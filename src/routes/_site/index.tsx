@@ -1,147 +1,264 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  BoxesIcon,
+  HandshakeIcon,
+  RouteIcon,
+  SearchIcon,
+  SendIcon,
+  TruckIcon,
+} from 'lucide-react';
+import { CountUp } from '@/components/count-up';
 import { SiteHeader } from '@/components/site-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { type CategorySlug, categorySlugs } from '@/features/catalog/catalog.schema';
+import { BrandMarquee } from '@/features/landing/components/brand-marquee';
+import { CoverageMap } from '@/features/landing/components/coverage-map';
 import { RequestPreview } from '@/features/landing/components/request-preview';
+import { company } from '@/lib/company';
 import { m } from '@/paraglide/messages';
 
 export const Route = createFileRoute('/_site/')({
   component: LandingPage,
 });
 
+/** Figures FESA publishes about itself. */
 const stats = [
-  { value: m.landing_stat_years_value, label: m.landing_stat_years_label },
-  { value: m.landing_stat_clients_value, label: m.landing_stat_clients_label },
-  { value: m.landing_stat_items_value, label: m.landing_stat_items_label },
+  { value: 35, label: m.landing_stat_years_label },
+  { value: 2500, label: m.landing_stat_clients_label },
+  { value: 4000, label: m.landing_stat_items_label },
 ];
 
 const steps = [
-  { title: m.landing_how_step1_title, body: m.landing_how_step1_body },
-  { title: m.landing_how_step2_title, body: m.landing_how_step2_body },
-  { title: m.landing_how_step3_title, body: m.landing_how_step3_body },
+  { icon: SearchIcon, title: m.landing_how_step1_title, body: m.landing_how_step1_body },
+  { icon: SendIcon, title: m.landing_how_step2_title, body: m.landing_how_step2_body },
+  { icon: RouteIcon, title: m.landing_how_step3_title, body: m.landing_how_step3_body },
 ];
 
-const categories: Record<CategorySlug, { name: () => string; body: () => string }> = {
-  hardware: { name: m.category_hardware, body: m.category_hardware_body },
-  construction: { name: m.category_construction, body: m.category_construction_body },
-  plumbing: { name: m.category_plumbing, body: m.category_plumbing_body },
-  electrical: { name: m.category_electrical, body: m.category_electrical_body },
+const categories: Record<
+  CategorySlug,
+  { name: () => string; body: () => string; alt: () => string }
+> = {
+  hardware: {
+    name: m.category_hardware,
+    body: m.category_hardware_body,
+    alt: m.category_hardware_alt,
+  },
+  construction: {
+    name: m.category_construction,
+    body: m.category_construction_body,
+    alt: m.category_construction_alt,
+  },
+  plumbing: {
+    name: m.category_plumbing,
+    body: m.category_plumbing_body,
+    alt: m.category_plumbing_alt,
+  },
+  electrical: {
+    name: m.category_electrical,
+    body: m.category_electrical_body,
+    alt: m.category_electrical_alt,
+  },
 };
+
+const aboutPoints = [
+  { icon: HandshakeIcon, text: m.landing_about_point_sales },
+  { icon: TruckIcon, text: m.landing_about_point_transport },
+  { icon: BoxesIcon, text: m.landing_about_point_brands },
+];
+
+const sectionTitle = 'text-balance font-semibold text-4xl tracking-tight sm:text-5xl';
 
 function LandingPage() {
   return (
     <>
-      {/* Header and hero are one scene: together they fill the first screen exactly. */}
-      <div className="flex min-h-svh flex-col">
-        <SiteHeader />
-        <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-10 lg:grid-cols-[1.15fr_1fr]">
-          <div className="motion-safe:fade-in motion-safe:slide-in-from-bottom-3 flex flex-col items-start gap-6 motion-safe:animate-in motion-safe:duration-700">
-            <Badge variant="outline">{m.landing_eyebrow()}</Badge>
-            <h1 className="text-balance font-semibold text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+      {/*
+        Header and hero are one scene: together they fill the first screen exactly. The glow fades
+        out before the top edge, so the page starts in the colour the overscroll canvas stretches.
+      */}
+      <div className="relative flex min-h-svh flex-col">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] bg-[radial-gradient(ellipse_55%_46%_at_50%_50%,var(--muted),transparent)]"
+        />
+        <div className="relative">
+          <SiteHeader />
+        </div>
+        <section className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col gap-10 px-6 pt-8 pb-6 lg:pt-12">
+          <div className="motion-safe:fade-in motion-safe:slide-in-from-bottom-3 flex flex-col items-center gap-6 text-center motion-safe:animate-in motion-safe:duration-700">
+            <Badge variant="secondary" className="rounded-full px-3 py-1">
+              {m.landing_eyebrow()}
+            </Badge>
+            <h1 className="max-w-4xl text-balance font-semibold text-5xl leading-[1.02] tracking-tighter sm:text-6xl lg:text-7xl">
               {m.landing_title()}
             </h1>
-            <p className="max-w-md text-pretty text-lg text-muted-foreground leading-relaxed">
+            <p className="max-w-xl text-pretty text-lg text-muted-foreground leading-relaxed">
               {m.landing_subtitle()}
             </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <Button asChild size="lg" className="group">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Button asChild size="lg" className="group rounded-full px-6">
                 <Link to="/catalog">
                   {m.landing_cta_catalog()}
                   <ArrowRightIcon className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="ghost">
+              <Button asChild size="lg" variant="secondary" className="rounded-full px-6">
                 <Link to="/" hash="how-it-works">
                   {m.landing_cta_how()}
                 </Link>
               </Button>
             </div>
-            <dl className="mt-4 grid w-full max-w-md grid-cols-3 gap-6 border-t pt-6">
+          </div>
+
+          <div className="motion-safe:fade-in motion-safe:slide-in-from-bottom-4 grid flex-1 gap-4 motion-safe:animate-in motion-safe:delay-150 motion-safe:duration-700 motion-safe:fill-mode-both lg:min-h-72 lg:grid-cols-[1.5fr_1fr_1fr]">
+            <figure className="relative min-h-60 overflow-hidden rounded-3xl bg-muted">
+              <img
+                src="/images/facility.webp"
+                alt={m.facility_photo_alt()}
+                width={1520}
+                height={1270}
+                fetchPriority="high"
+                className="absolute inset-0 size-full object-cover object-[20%_65%]"
+              />
+              <figcaption className="absolute bottom-4 left-4 rounded-full bg-background/90 px-3 py-1.5 font-medium text-xs backdrop-blur">
+                {m.landing_hero_photo_chip()}
+              </figcaption>
+            </figure>
+            <RequestPreview className="hidden max-w-none justify-center rounded-3xl border-0 bg-muted/60 shadow-none lg:flex" />
+            <dl className="grid grid-cols-3 content-between gap-6 rounded-3xl bg-primary p-6 text-primary-foreground lg:grid-cols-1 lg:p-8">
               {stats.map((stat) => (
                 <div key={stat.label()} className="flex flex-col-reverse gap-1">
-                  <dt className="text-muted-foreground text-xs">{stat.label()}</dt>
-                  <dd className="font-semibold text-2xl tabular-nums tracking-tight">
-                    {stat.value()}
+                  <dt className="text-primary-foreground/70 text-sm">{stat.label()}</dt>
+                  <dd className="font-semibold text-3xl tracking-tighter lg:text-5xl">
+                    <CountUp value={stat.value} prefix="+" />
                   </dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div className="motion-safe:fade-in motion-safe:slide-in-from-bottom-3 hidden justify-end motion-safe:animate-in motion-safe:delay-150 motion-safe:duration-700 motion-safe:fill-mode-both lg:flex">
-            <RequestPreview />
-          </div>
         </section>
       </div>
 
-      <section id="how-it-works" className="border-t bg-muted/40">
-        <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <div className="max-w-xl space-y-3">
-            <h2 className="text-balance font-semibold text-3xl tracking-tight">
-              {m.landing_how_title()}
-            </h2>
-            <p className="text-muted-foreground">{m.landing_how_subtitle()}</p>
-          </div>
-          <ol className="mt-14 grid gap-10 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={step.title()} className="space-y-3 border-t pt-6">
-                <span className="font-mono text-muted-foreground text-sm tabular-nums">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="font-medium text-xl tracking-tight">{step.title()}</h3>
-                <p className="text-muted-foreground leading-relaxed">{step.body()}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <section aria-label={m.landing_brands_title()} className="py-14">
+        <BrandMarquee />
       </section>
 
-      <section className="border-t">
-        <div className="mx-auto w-full max-w-6xl px-6 py-24">
-          <div className="max-w-xl space-y-3">
-            <h2 className="text-balance font-semibold text-3xl tracking-tight">
-              {m.landing_categories_title()}
-            </h2>
-            <p className="text-muted-foreground">{m.landing_categories_subtitle()}</p>
+      <section id="how-it-works" className="mx-auto w-full max-w-6xl px-6 py-20">
+        <div className="mx-auto max-w-2xl space-y-4 text-center">
+          <h2 className={sectionTitle}>{m.landing_how_title()}</h2>
+          <p className="text-lg text-muted-foreground">{m.landing_how_subtitle()}</p>
+        </div>
+        <ol className="mt-12 grid gap-4 lg:grid-cols-3">
+          {steps.map(({ icon: Icon, title, body }, index) => (
+            <li
+              key={title()}
+              className="flex min-h-80 flex-col justify-between gap-10 rounded-3xl bg-muted/60 p-8 transition-colors hover:bg-muted"
+            >
+              <div className="flex items-start justify-between">
+                <span className="font-semibold text-8xl leading-none tracking-tighter">
+                  {index + 1}
+                </span>
+                <span className="flex size-11 items-center justify-center rounded-full bg-background">
+                  <Icon className="size-5" />
+                </span>
+              </div>
+              <div className="space-y-2">
+                <h3 className="font-semibold text-3xl tracking-tight">{title()}</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">{body()}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-[1fr_1.35fr]">
+        <div className="space-y-8">
+          <div className="space-y-4">
+            <h2 className={sectionTitle}>{m.landing_about_title()}</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              {m.landing_about_body()}
+            </p>
           </div>
-          <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {categorySlugs.map((slug) => (
-              <li key={slug}>
-                <Link
-                  to="/catalog"
-                  search={{ category: slug }}
-                  className="group block h-full rounded-xl outline-offset-4"
-                >
-                  <Card className="h-full transition-colors group-hover:bg-accent/60 group-active:bg-accent">
-                    <CardHeader>
-                      <CardTitle className="flex items-center justify-between">
-                        {categories[slug].name()}
-                        <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </CardTitle>
-                      <CardDescription>{categories[slug].body()}</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </Link>
+          <ul className="space-y-4">
+            {aboutPoints.map(({ icon: Icon, text }) => (
+              <li key={text()} className="flex items-center gap-4 font-medium">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted">
+                  <Icon className="size-5" />
+                </span>
+                {text()}
               </li>
             ))}
           </ul>
         </div>
+        <div className="rounded-3xl bg-muted/60 p-4 sm:p-8">
+          <CoverageMap />
+        </div>
       </section>
 
-      <section className="border-t">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-6 py-24 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl space-y-3">
-            <h2 className="text-balance font-semibold text-3xl tracking-tight">
-              {m.landing_closing_title()}
-            </h2>
-            <p className="text-muted-foreground">{m.landing_closing_body()}</p>
-          </div>
-          <Button asChild size="lg">
-            <Link to="/catalog">{m.landing_cta_catalog()}</Link>
+      <section className="mx-auto w-full max-w-6xl px-6 py-20">
+        <div className="mx-auto max-w-2xl space-y-4 text-center">
+          <h2 className={sectionTitle}>{m.landing_categories_title()}</h2>
+          <p className="text-lg text-muted-foreground">{m.landing_categories_subtitle()}</p>
+        </div>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {categorySlugs.map((slug) => (
+            <li key={slug}>
+              <Link
+                to="/catalog"
+                search={{ category: slug }}
+                className="group flex h-full flex-col rounded-3xl bg-muted/60 p-2 outline-offset-4 transition-colors hover:bg-muted"
+              >
+                <span className="block overflow-hidden rounded-2xl bg-logo-plate">
+                  <img
+                    src={`/images/category-${slug}.webp`}
+                    alt={categories[slug].alt()}
+                    width={600}
+                    height={600}
+                    loading="lazy"
+                    className="aspect-square w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                  />
+                </span>
+                <span className="flex flex-col gap-1 p-4">
+                  <span className="flex items-center justify-between font-semibold text-lg tracking-tight">
+                    {categories[slug].name()}
+                    <ArrowUpRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                  <span className="text-muted-foreground text-sm">{categories[slug].body()}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-6 pt-10 pb-24">
+        <div className="flex flex-col items-center gap-6 rounded-3xl bg-primary px-6 py-20 text-center text-primary-foreground">
+          <h2 className={sectionTitle}>{m.landing_closing_title()}</h2>
+          <p className="max-w-xl text-lg text-primary-foreground/70">{m.landing_closing_body()}</p>
+          <Button asChild size="lg" variant="secondary" className="group rounded-full px-6">
+            <Link to="/catalog">
+              {m.landing_cta_catalog()}
+              <ArrowRightIcon className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </Button>
         </div>
+      </section>
+
+      {/* Full width and flush with the footer. */}
+      <section
+        aria-label={m.landing_location_title()}
+        className="relative h-[32rem] overflow-hidden"
+      >
+        <iframe
+          title={m.landing_location_map_title()}
+          src={company.mapEmbed}
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+          className="block size-full border-0"
+        />
       </section>
     </>
   );

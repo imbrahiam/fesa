@@ -17,6 +17,21 @@ services:
       timeout: 3s
       retries: 20
 
+  # S3-compatible object storage for product images. `pnpm db:seed` fills it from `seed/`.
+  storage:
+    image: chrislusf/seaweedfs:3.97
+    command: server -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json -ip.bind=0.0.0.0
+    ports:
+      - "127.0.0.1:9037:8333"
+    volumes:
+      - storage-data:/data
+      - ./docker/storage.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8333/status || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
   # The production image, to try it locally: `docker compose --profile app up --build`.
   app:
     profiles: [app]
@@ -24,6 +39,9 @@ services:
     environment:
       NODE_ENV: production
       DATABASE_URL: postgres://fesa:fesa@db:5432/fesa
+      BETTER_AUTH_SECRET: local-development-secret-not-for-production
+      BETTER_AUTH_URL: http://localhost:3000
+      STORAGE_PUBLIC_URL: http://localhost:9037/fesa-media
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:
@@ -32,3 +50,4 @@ services:
 
 volumes:
   db-data:
+  storage-data:

@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/react-query';
 import { createRouter } from '@tanstack/react-router';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
-import { RouteError, RouteNotFound } from '@/components/route-states';
+import { RouteError, RouteNotFound, RoutePending } from '@/components/route-states';
 import { routeTree } from './routeTree.gen';
 
 export function getRouter() {
@@ -24,6 +24,7 @@ export function getRouter() {
     scrollRestoration: true,
     defaultErrorComponent: RouteError,
     defaultNotFoundComponent: RouteNotFound,
+    defaultPendingComponent: RoutePending,
   });
 
   setupRouterSsrQueryIntegration({ router, queryClient });
@@ -34,5 +35,9 @@ export function getRouter() {
 declare module '@tanstack/react-router' {
   interface Register {
     router: ReturnType<typeof getRouter>;
+  }
+  interface StaticDataRouteOption {
+    /** Names the route in the panel's breadcrumb trail. */
+    crumb?: () => string;
   }
 }
