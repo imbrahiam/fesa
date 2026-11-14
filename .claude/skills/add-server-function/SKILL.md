@@ -27,7 +27,19 @@ webhooks, file downloads.
 - **Never trust the client.** Validate every input on the server even when the form validated it.
   Take the acting user and role from the session, never from the input.
 - **Authorize in the server function or in middleware**, per action and per record: a customer reads
-  only their own requests. Hiding a button is not authorization.
+  only their own requests. Hiding a button is not authorization. Private functions start with
+  `.middleware([authenticated])` or `.middleware([withRole('sales', 'admin')])` from
+  `src/middleware/auth.ts`, then read `context.user` in the handler:
+
+  ```ts
+  export const listMyRequests = createServerFn({ method: 'GET' })
+    .middleware([authenticated])
+    .validator(requestSearchSchema)
+    .handler(({ data, context }) => findRequests({ ...data, customerUserId: context.user.id }));
+  ```
+- **Errors.** Whatever a server function throws unexpectedly is logged and reaches the browser as a
+  generic error (`src/middleware/safe-errors.ts`), so never rely on an error message to inform the
+  user. An outcome the user must read (out of stock, invalid transition) is returned as data.
 - **Return shapes, not rows.** Select the columns the screen needs. Never return password hashes,
   internal notes, or another customer's data.
 - **Several writes that must agree go in one transaction** (`db.transaction`). A status change and

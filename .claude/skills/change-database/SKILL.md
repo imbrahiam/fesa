@@ -44,3 +44,9 @@ A migration must work while the previous version of the app is still running.
 ## Data
 
 Seed data is fictional. Never put real FESA customers, prices or documents in the repository.
+
+## Images
+
+A row stores the object key (`products/FER-0001.webp`), never a URL; `mediaUrl()` in
+`src/server/storage/media.ts` turns it into an address. A seed product gets its photo by adding
+`seed/product-images/<SKU>.webp` (600 x 600, white ground): `pnpm db:seed` uploads it.

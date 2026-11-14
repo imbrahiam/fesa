@@ -79,13 +79,14 @@ Sprint 4: 4–17 ene · Sprint 5: 18–31 ene · Sprint 6: 1–14 feb.
 - [ ] Crear el tablero de Trello y cargar estas tarjetas
 - **Criterio de aceptación:** nadie puede subir directo a `main` y cada integrante ve sus tarjetas.
 
-### [BR-04] Estructura de la aplicación autenticada
+### [BR-04] Estructura de la aplicación autenticada ✅
 
-- **Etiquetas:** Frontend, RF-01 · **Sprint:** 2 · **Depende de:** EN-03
-- **Descripción:** Layout `_app` con navegación por rol y guardia en `beforeLoad` que redirige a `/login`.
-- [ ] Ruta `/login` con formulario (shadcn) y errores junto al campo
-- [ ] Layout protegido con menú según rol (cliente, comercial, administrador)
-- [ ] Redirección de vuelta a la página solicitada tras iniciar sesión
+- **Etiquetas:** Frontend, RF-01 · **Sprint:** 2 · **Estado:** hecho por el líder en la base del proyecto
+- **Descripción:** `/login`, `/register` y el panel `/dashboard` con menú lateral por rol, migas de pan, configuración flotante y guardia en `beforeLoad`.
+- [x] Rutas `/login` y `/register` con formulario (shadcn) y errores junto al campo
+- [x] Panel protegido con menú según rol (cliente, ventas, administrador)
+- [x] Redirección de vuelta a la página solicitada tras iniciar sesión
+- [x] Módulos enlazados con vista vacía: `/dashboard/requests`, `/products`, `/customers`, `/reports`, `/users`
 - **Criterio de aceptación:** sin sesión, cualquier ruta protegida lleva a `/login`; con sesión, el menú muestra solo lo permitido al rol.
 
 ### [BR-05] Detalle de producto
@@ -99,7 +100,7 @@ Sprint 4: 4–17 ene · Sprint 5: 18–31 ene · Sprint 6: 1–14 feb.
 ### [BR-06] Formulario de solicitud de cotización o pedido
 
 - **Etiquetas:** Frontend, RF-04, RF-05 · **Sprint:** 3 · **Depende de:** EN-05, OL-05
-- [ ] Ruta `/requests/new`: agregar productos, cantidad por producto y comentario
+- [ ] Ruta `/dashboard/requests/new`: agregar productos, cantidad por producto y comentario
 - [ ] Validación de cantidades positivas y al menos un producto
 - [ ] Confirmación con referencia, fecha y estado "Pendiente de revisión"
 - **Criterio de aceptación:** una solicitud válida muestra su referencia; una inválida conserva lo escrito y marca el campo.
@@ -107,15 +108,15 @@ Sprint 4: 4–17 ene · Sprint 5: 18–31 ene · Sprint 6: 1–14 feb.
 ### [BR-07] Mis solicitudes: lista, estado e historial
 
 - **Etiquetas:** Frontend, RF-06, RF-07 · **Sprint:** 4 · **Depende de:** EN-06
-- [ ] Ruta `/requests` con filtros por estado y tipo en la URL
-- [ ] Ruta `/requests/$requestId` con línea de tiempo del historial
+- [ ] Ruta `/dashboard/requests` (ya enlazada) con filtros por estado y tipo en la URL
+- [ ] Ruta `/dashboard/requests/$requestId` con línea de tiempo del historial
 - [ ] Estados expresados con texto además de color
 - **Criterio de aceptación:** un cliente solo ve sus solicitudes y el historial coincide con los cambios registrados.
 
 ### [BR-08] Panel comercial de solicitudes
 
 - **Etiquetas:** Frontend, RF-09, RF-10 · **Sprint:** 4 · **Depende de:** EN-06
-- [ ] Ruta `/staff/requests` con solicitudes pendientes y búsqueda por referencia o cliente
+- [ ] En `/dashboard/requests`, vista de personal con solicitudes pendientes y búsqueda por referencia o cliente
 - [ ] Cambio de estado con observación obligatoria
 - [ ] La fila se actualiza al confirmar, sin recargar
 - **Criterio de aceptación:** el cambio aparece de inmediato en el panel y en la vista del cliente.
@@ -123,7 +124,7 @@ Sprint 4: 4–17 ene · Sprint 5: 18–31 ene · Sprint 6: 1–14 feb.
 ### [BR-09] Administración y reportes
 
 - **Etiquetas:** Frontend, RF-08, RF-11 · **Sprint:** 5 · **Depende de:** EN-07, EN-08
-- [ ] CRUD de productos y clientes en `/admin`
+- [ ] CRUD de productos y clientes en `/dashboard/products` y `/dashboard/customers` (ya enlazadas)
 - [ ] Reporte de solicitudes por estado y período
 - **Criterio de aceptación:** solo el rol administrador accede; los totales coinciden con la base de datos.
 
@@ -153,10 +154,13 @@ Sprint 4: 4–17 ene · Sprint 5: 18–31 ene · Sprint 6: 1–14 feb.
 
 ### [EN-03] Autenticación y roles
 
-- **Etiquetas:** Backend, RF-01 · **Sprint:** 2 · **Depende de:** OL-03
-- [ ] Inicio y cierre de sesión con contraseña cifrada y cookie de sesión segura
-- [ ] Función `getSession` y middleware de autorización por rol
-- [ ] Pruebas: credenciales inválidas, rol insuficiente, sesión vencida
+- **Etiquetas:** Backend, RF-01 · **Sprint:** 2
+- **Descripción:** la base ya existe (Better Auth en `src/server/auth/auth.ts`, middleware `authenticated` y `withRole` en `src/middleware/auth.ts`). Queda endurecerla y probarla.
+- [x] Inicio y cierre de sesión con contraseña cifrada y cookie de sesión segura
+- [x] Función `getSessionUser` y middleware de autorización por rol
+- [ ] Pruebas contra Postgres real: credenciales inválidas, rol insuficiente, sesión vencida
+- [ ] Función de servidor para que un administrador cambie el rol de un usuario (la usa `/dashboard/users`)
+- [ ] Revisar límites de intentos de inicio de sesión para producción
 - **Criterio de aceptación:** ninguna función de servidor protegida responde sin sesión válida y rol permitido.
 
 ### [EN-04] Detalle de producto y catálogo para clientes
@@ -222,9 +226,10 @@ Sprint 4: 4–17 ene · Sprint 5: 18–31 ene · Sprint 6: 1–14 feb.
 ### [OL-03] Usuarios, roles y clientes
 
 - **Etiquetas:** Base de datos, RF-01, RF-08 · **Sprint:** 2
-- [ ] Tablas `users` y `customers` con rol como enumeración
-- [ ] Correo único; un usuario cliente pertenece a un cliente
-- [ ] Datos de prueba: un usuario por rol
+- **Descripción:** `users` (con rol como enumeración), `sessions`, `accounts` y `verifications` ya existen; su forma la fija Better Auth. Falta el cliente.
+- [x] Tabla `users` con rol como enumeración y correo único
+- [x] Datos de prueba: un usuario por rol
+- [ ] Tabla `customers` y relación: un usuario cliente pertenece a un cliente
 - **Criterio de aceptación:** la migración aplica en limpio y `pnpm db:seed` se puede repetir.
 
 ### [OL-04] Búsqueda eficiente del catálogo

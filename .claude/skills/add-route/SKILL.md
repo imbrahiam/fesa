@@ -52,10 +52,29 @@ disable the control while pending; on error keep what the user typed.
 - `head` with a Spanish title from messages.
 - A `pendingComponent` shaped like the final layout (shadcn `Skeleton`) when the loader can be slow.
 - An empty state (shadcn `Empty`) that says what to do next.
-- Errors fall to the router default in `src/components/route-states.tsx`; add `errorComponent` only
-  when the page can offer something better.
+- Errors and 404s fall to the router defaults in `src/components/route-states.tsx`. A page of the
+  public site renders its own header, so it sets `errorComponent: SitePageError`. Do not set
+  `notFoundComponent` on a page without child routes: it would swallow unknown addresses below it
+  and show the page instead of the 404. A record that does not exist is `throw notFound()` in the
+  loader, never an empty page.
 - Guarded pages check the session in `beforeLoad` of their layout route and `throw redirect(...)`.
   A check inside a component is not a guard.
+
+## A module of the panel
+
+Everything under `/dashboard` already has a session (`context.user`), the sidebar and the
+breadcrumbs. A module is one entry in `src/features/dashboard/navigation.ts` (path, roles, label,
+icon) plus its route file in `src/routes/dashboard/`, which keeps these three lines:
+
+```ts
+beforeLoad: ({ context }) => requireModule('requests', context.user),
+staticData: { crumb: modules.requests.label },
+pendingComponent: ModuleSkeleton,
+```
+
+To build a module, replace `<ModulePlaceholder />` in its route with the real screen. A nested page
+(`dashboard/requests.$requestId.tsx`) adds its own `staticData.crumb` to extend the trail. Settings
+open as a dialog over any page with `?settings=profile|appearance|security`.
 
 ## Before you finish
 

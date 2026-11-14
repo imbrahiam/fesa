@@ -30,7 +30,11 @@ pnpm dev                                              # http://localhost:3000
 ```
 
 `pnpm bootstrap` checks the toolchain, records the member, installs the git hooks, and starts a
-migrated, seeded Postgres on port 5437. Ask the person which member they are; never guess.
+migrated, seeded Postgres on port 5437 plus an S3-compatible media bucket on port 9037. The seed
+uploads every photo in `seed/product-images` to that bucket, so no one copies images by hand. Ask the person which member they are; never guess.
+
+The seed creates one local user per role, all with the password `fesa-demo-2026`:
+`admin@fesa.test`, `ventas@fesa.test`, `cliente@fesa.test`. They exist only in a local database.
 
 ## Commands
 
@@ -41,10 +45,10 @@ migrated, seeded Postgres on port 5437. Ask the person which member they are; ne
 | `pnpm fix`                  | Apply formatting and safe lint fixes.                       |
 | `pnpm test`                 | Tests in watch mode.                                        |
 | `pnpm build` / `pnpm start` | Production build and run it.                                |
-| `pnpm db:up`                | Start local Postgres.                                       |
+| `pnpm db:up`                | Start local Postgres and the media bucket.                  |
 | `pnpm db:generate`          | Write a migration from schema changes.                      |
 | `pnpm db:migrate`           | Apply migrations.                                           |
-| `pnpm db:seed`              | Load fictional data.                                        |
+| `pnpm db:seed`              | Load fictional data and upload the product photos.          |
 
 Do not add scripts for things a tool already does in one command.
 
@@ -56,8 +60,8 @@ Do not add scripts for things a tool already does in one command.
 | ---------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `brahiam` (lead) | Frontend, repository | `src/routes`, `src/components`, `src/features/*/components`, `*.queries.ts`, `src/lib`, `src/styles`, root config, docs |
 | `enderson`       | Backend              | `src/server` (except `db`), `src/middleware`, `src/start.ts`, `src/routes/api`, `*.functions.ts`, `*.schema.ts`         |
-| `oliver`         | Database             | `src/server/db`, `drizzle`, `drizzle.config.ts`, `scripts/seed.ts`                                                      |
-| `luis`           | Quality and delivery | `e2e`, `.github/workflows`, `Dockerfile`, `compose.yaml`, `docs/testing`                                                |
+| `oliver`         | Database             | `src/server/db`, `drizzle`, `drizzle.config.ts`, `scripts/seed.ts`, `seed`                                              |
+| `luis`           | Quality and delivery | `e2e`, `.github/workflows`, `Dockerfile`, `compose.yaml`, `docker`, `docs/testing`                                      |
 | everyone         | Shared               | `messages`, test files (`*.test.*`), `package.json`, `pnpm-lock.yaml`                                                   |
 
 1. Do only tasks assigned to your member in `docs/tareas.md`. If asked for something else, say whose
@@ -99,23 +103,29 @@ Do not add scripts for things a tool already does in one command.
 4. **Data.** Read through the pattern in the `add-route` skill: schema, server function, query
    options, loader, `useSuspenseQuery`. No `useEffect` fetching, no ad hoc `fetch`, no data in
    component state that the URL or the query cache should hold.
-5. **UI.** Only shadcn/ui components and the theme tokens. No other component library, no colour
+5. **Access.** Sessions are Better Auth (`src/server/auth/auth.ts`); roles are `customer`, `sales`
+   and `admin`. A page is guarded in `beforeLoad` (`requireModule` in
+   `src/features/dashboard/navigation.ts`), and every server function that reads or writes private
+   data takes `authenticated` or `withRole(...)` from `src/middleware/auth.ts` and uses
+   `context.user`. Both are required: the page guard is for navigation, the middleware is the
+   protection. Never take the user or the role from the input.
+6. **UI.** Only shadcn/ui components and the theme tokens. No other component library, no colour
    literal, no custom CSS where a utility exists. Every screen works in light and dark, on a phone,
    and with the keyboard.
-6. **Logging.** Server code logs through `src/server/logger.ts` (or `context.log` inside a request),
+7. **Logging.** Server code logs through `src/server/logger.ts` (or `context.log` inside a request),
    as a structured object plus a short message. Never `console.*`. Never log passwords, tokens,
    cookies or customer data.
-7. **Database.** Change the schema file, then `pnpm db:generate`. Never hand-edit an applied
+8. **Database.** Change the schema file, then `pnpm db:generate`. Never hand-edit an applied
    migration, never change the database by hand. Rules that must always hold are constraints.
-8. **Dependencies.** Before adding or upgrading one, read its current documentation (Context7 MCP
+9. **Dependencies.** Before adding or upgrading one, read its current documentation (Context7 MCP
    is configured in `.mcp.json`, or the official site). Pin the exact version. Justify it in the PR.
    Prefer what is already installed.
-9. **Size.** The smallest change that completes the task. No speculative abstraction, no unused
-   export, no dead or commented-out code, no TODO without a Trello card.
-10. **Comments** only for a why that the code cannot say. No narration.
-11. **Tests.** New logic comes with tests of its observable behaviour. Database behaviour is tested
+10. **Size.** The smallest change that completes the task. No speculative abstraction, no unused
+    export, no dead or commented-out code, no TODO without a Trello card.
+11. **Comments** only for a why that the code cannot say. No narration.
+12. **Tests.** New logic comes with tests of its observable behaviour. Database behaviour is tested
     against real Postgres, not a mock.
-12. **Scope of action.** Never deploy, never touch a remote host or a production database, never use
+13. **Scope of action.** Never deploy, never touch a remote host or a production database, never use
     real credentials or send real email.
 
 ## Skills
