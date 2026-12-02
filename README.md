@@ -228,7 +228,8 @@ público; se usan solo con fines académicos.
 
 - Cada integrante es responsable de una capa y solo modifica sus rutas; lo define
   [`ownership.json`](ownership.json) y lo verifican un hook de Git y la integración continua.
-- `main` está protegida: todo cambio entra por PR con CI en verde, revisado por el líder.
+- Todo cambio entra a `main` por PR con CI en verde, revisado por el líder. El hook `pre-push`
+  rechaza un push directo a `main` de cualquier integrante que no sea el líder.
 - Ramas `<integrante>/<tipo>/<descripcion>`, commits con
   [Conventional Commits](https://www.conventionalcommits.org) en inglés.
 - El tablero es GitHub Projects; las tareas y el backlog están en [`docs/tareas.md`](docs/tareas.md)

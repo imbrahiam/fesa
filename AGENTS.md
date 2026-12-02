@@ -90,8 +90,9 @@ Do not add scripts for things a tool already does in one command.
   single-purpose: one commit does one thing and passes `pnpm check`. The body says why, when the
   why is not obvious.
 - **Pull requests.** Push your branch and open a PR to `main` with `gh pr create`, filling the
-  template in Spanish and closing the board's issue (`Closes #12`). `main` is protected: nothing
-  reaches it except through a PR with green CI. The lead reviews and merges with a squash. Never merge your own PR, never
+  template in Spanish and closing the board's issue (`Closes #12`). Nothing reaches `main` except
+  through a PR with green CI: the pre-push hook refuses a push to `main` from anyone but the lead.
+  The lead reviews and merges with a squash. Never merge your own PR, never
   force-push a shared branch, never rewrite `main`.
 - Never commit secrets, `.env`, real FESA data, or anything under `private/`.
 

@@ -13,5 +13,8 @@ commit-msg:
 
 pre-push:
   commands:
+    protect-main:
+      use_stdin: true
+      run: node scripts/check-push.mjs
     check:
       run: pnpm check

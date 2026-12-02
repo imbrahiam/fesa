@@ -45,3 +45,16 @@ export function commitSubjectProblem(subject) {
   if (text.endsWith('.')) return 'do not end the subject with a period';
   return undefined;
 }
+
+/**
+ * The remote branches a push may not update. Until the server protects `main`, only the lead may
+ * push it; everyone else reaches `main` through a pull request.
+ * @param {string} stdin What git gives pre-push: `<local ref> <sha> <remote ref> <sha>` per line.
+ */
+export function forbiddenPushRefs(stdin, member, config) {
+  if (member === config.lead) return [];
+  return stdin
+    .split('\n')
+    .map((line) => line.trim().split(/\s+/)[2])
+    .filter((remoteRef) => remoteRef === 'refs/heads/main');
+}

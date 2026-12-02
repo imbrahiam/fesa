@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { commitSubjectProblem, foreignPaths, ownerOf, parseBranch } from './ownership.mjs';
+import {
+  commitSubjectProblem,
+  forbiddenPushRefs,
+  foreignPaths,
+  ownerOf,
+  parseBranch,
+} from './ownership.mjs';
 
 const config = JSON.parse(readFileSync(new URL('../../ownership.json', import.meta.url), 'utf8'));
 
@@ -20,6 +26,8 @@ describe('ownerOf', () => {
     ['src/server/catalog/catalog.repository.test.ts', 'shared'],
     ['AGENTS.md', 'brahiam'],
     ['ownership.json', 'brahiam'],
+    ['mobile/src/app/_layout.tsx', 'brahiam'],
+    ['mobile/.maestro/catalog.yaml', 'luis'],
   ])('%s belongs to %s', (path, owner) => {
     expect(ownerOf(path, config)).toBe(owner);
   });
@@ -70,5 +78,21 @@ describe('commitSubjectProblem', () => {
     `feat: ${'x'.repeat(80)}`,
   ])('rejects "%s"', (subject) => {
     expect(commitSubjectProblem(subject)).toBeTypeOf('string');
+  });
+});
+
+describe('forbiddenPushRefs', () => {
+  const toMain = 'refs/heads/main 1a2b refs/heads/main 3c4d';
+  const toBranch = 'refs/heads/oliver/feat/requests 1a2b refs/heads/oliver/feat/requests 0000';
+
+  it('stops a member other than the lead from pushing main', () => {
+    expect(forbiddenPushRefs(`${toBranch}\n${toMain}\n`, 'oliver', config)).toEqual([
+      'refs/heads/main',
+    ]);
+  });
+
+  it('lets members push their branches and the lead push main', () => {
+    expect(forbiddenPushRefs(`${toBranch}\n`, 'oliver', config)).toEqual([]);
+    expect(forbiddenPushRefs(toMain, 'brahiam', config)).toEqual([]);
   });
 });
