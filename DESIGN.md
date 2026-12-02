@@ -81,8 +81,9 @@ confirmation. An error is danger text with an icon and a sentence.
   the app, use SF Symbols at regular weight and Material Symbols at weight 300. Never bold.
 - **Outlines are hairlines.** Borders are 1 px at the `border` or `input` alpha. A coloured outline,
   if ever needed, uses the 200 step in light mode and the 800 step in dark mode. Never the 600, never
-  2 px. The focus ring is the only exception: it is 2–3 px in crimson 400 or 500, offset from the
-  control.
+  2 px. The keyboard focus ring on buttons and links is the only exception: 2–3 px in crimson 400
+  or 500, offset from the control. **Text fields focus in neutral** (`focus`, a mid grey), never
+  crimson: a red-ish outline on a field reads as an error.
 
 ## 3. Shape, type and space
 
@@ -135,6 +136,10 @@ confirmation. An error is danger text with an icon and a sentence.
 - **Filters are menus.** A filter is one icon beside the search field that opens the platform's
   own dropdown (`FilterMenu`); while a filter is on, the button fills with ink. The menu itself
   takes the system's colours (on Android, the wallpaper palette).
+- **Photos sit on their own ground.** Product photos are shot on white. They are multiplied onto a
+  plate (white in light mode, a soft warm grey in dark mode), so no white box ever shows and dark
+  products keep their contrast. Tapping the photo on a product opens it full screen on that same
+  ground, with pinch and double-tap zoom.
 - **One rhythm.** 16 pt screen margins, 8 pt between a label and its control, 24 pt between groups,
   and 8 pt of vertical padding inside list rows.
 

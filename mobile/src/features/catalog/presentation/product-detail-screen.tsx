@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { BottomBar } from '@/components/ui/bottom-bar';
 import { Button } from '@/components/ui/button';
 import { InfoList, InfoRow } from '@/components/ui/info-list';
@@ -36,7 +36,17 @@ export function ProductDetailScreen({ productId }: { readonly productId: number 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ProductImage uri={item.imageUrl} label={item.name} aspectRatio={4 / 3} />
+        <Pressable
+          accessibilityRole="imagebutton"
+          accessibilityLabel={m.mobile_photo_open()}
+          disabled={!item.imageUrl}
+          onPress={() =>
+            router.push({ pathname: '/photo/[productId]', params: { productId: item.id } })
+          }
+          style={({ pressed }) => pressed && styles.pressed}
+        >
+          <ProductImage uri={item.imageUrl} aspectRatio={4 / 3} />
+        </Pressable>
         <Text variant="headline" accessibilityRole="header">
           {item.name}
         </Text>
@@ -74,4 +84,5 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl, gap: spacing.xl },
   section: { gap: spacing.sm },
+  pressed: { opacity: 0.85 },
 });

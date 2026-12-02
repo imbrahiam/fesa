@@ -14,8 +14,9 @@ type Props = {
 };
 
 /**
- * Product photos are drawn for white, so they sit on a white plate in both themes. No outline: on
- * the light page the photo simply floats.
+ * Product photos are shot on white. They sit on the theme's plate and are multiplied onto it, so
+ * the white takes the plate's colour (white in light mode, a soft grey in dark mode) while dark
+ * products keep their contrast. No outline: the plate is the edge.
  */
 export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
   const { colors } = useTheme();
@@ -49,6 +50,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
+    // Keeps the blend inside the plate, so it never reaches the page behind it.
+    isolation: 'isolate',
   },
-  image: { width: '86%', height: '86%' },
+  image: { width: '86%', height: '86%', mixBlendMode: 'multiply' },
 });

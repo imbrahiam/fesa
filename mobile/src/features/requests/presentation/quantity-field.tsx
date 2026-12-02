@@ -16,7 +16,7 @@ type Props = {
 export function QuantityField({ value, onChange, error }: Props) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
-  const borderColor = error ? colors.destructive : focused ? colors.ring : 'transparent';
+  const borderColor = error ? colors.destructive : focused ? colors.focus : 'transparent';
   return (
     <View style={styles.field}>
       <Text variant="label">{m.mobile_request_quantity()}</Text>
@@ -36,7 +36,7 @@ export function QuantityField({ value, onChange, error }: Props) {
           onBlur={() => setFocused(false)}
           keyboardType="number-pad"
           selectTextOnFocus
-          selectionColor={colors.primary}
+          selectionColor={colors.focus}
           style={[styles.input, { color: colors.foreground }]}
         />
         <IconButton

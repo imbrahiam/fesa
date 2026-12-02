@@ -231,5 +231,7 @@
   "mobile_product_description": "Descripción",
   "mobile_category_label": "Categoría",
   "mobile_product_code": "Código",
-  "mobile_product_availability": "Disponibilidad"
+  "mobile_product_availability": "Disponibilidad",
+  "mobile_photo_open": "Ver foto ampliada",
+  "mobile_photo_close": "Cerrar foto"
 }

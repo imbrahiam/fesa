@@ -16,7 +16,7 @@ export function TextField({ label, hint, error, multiline, trailing, ...props }:
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
   // Idle fields are a fill only; the outline appears to say focus or error.
-  const borderColor = error ? colors.destructive : focused ? colors.ring : 'transparent';
+  const borderColor = error ? colors.destructive : focused ? colors.focus : 'transparent';
 
   return (
     <View style={styles.field}>
@@ -31,7 +31,7 @@ export function TextField({ label, hint, error, multiline, trailing, ...props }:
         <TextInput
           accessibilityLabel={label}
           placeholderTextColor={colors.mutedForeground}
-          selectionColor={colors.primary}
+          selectionColor={colors.focus}
           multiline={multiline}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}

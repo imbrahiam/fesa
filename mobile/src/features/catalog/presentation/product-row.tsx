@@ -24,21 +24,24 @@ export function ProductRow({ product }: { readonly product: ProductSummary }) {
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.muted }]}
     >
       <ProductImage uri={product.imageUrl} size={thumb} />
-      <View style={styles.main}>
-        <Text variant="label" numberOfLines={2}>
-          {product.name}
-        </Text>
-        <Text variant="caption" tone="mutedForeground">
-          {product.sku}
-        </Text>
-      </View>
-      <View style={styles.side}>
-        <Text variant="figure">{formatCurrency(product.referencePrice)}</Text>
-        {product.availability === 'available' ? null : (
-          <Text variant="caption" tone={availabilityInk[availabilityTone[product.availability]]}>
-            {availabilityLabel[product.availability]()}
+      {/* One text block centred on the photo; inside it, both columns start on the same line. */}
+      <View style={styles.text}>
+        <View style={styles.main}>
+          <Text variant="label" numberOfLines={2}>
+            {product.name}
           </Text>
-        )}
+          <Text variant="caption" tone="mutedForeground">
+            {product.sku}
+          </Text>
+        </View>
+        <View style={styles.side}>
+          <Text variant="figure">{formatCurrency(product.referencePrice)}</Text>
+          {product.availability === 'available' ? null : (
+            <Text variant="caption" tone={availabilityInk[availabilityTone[product.availability]]}>
+              {availabilityLabel[product.availability]()}
+            </Text>
+          )}
+        </View>
       </View>
     </Pressable>
   );
@@ -52,6 +55,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
   },
+  text: { flex: 1, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   main: { flex: 1, gap: spacing.xs },
   side: { alignItems: 'flex-end', gap: spacing.xs },
 });

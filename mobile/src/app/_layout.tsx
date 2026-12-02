@@ -55,6 +55,10 @@ export default function RootLayout() {
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="product/[productId]" options={{ title: '' }} />
             <Stack.Screen
+              name="photo/[productId]"
+              options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }}
+            />
+            <Stack.Screen
               name="requests/new"
               options={{ title: m.mobile_new_request_title(), presentation: 'modal' }}
             />

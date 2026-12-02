@@ -22,7 +22,7 @@ export function SearchField({ label, clearLabel, placeholder, value, onChangeTex
         accessibilityRole="search"
         placeholder={placeholder}
         placeholderTextColor={colors.mutedForeground}
-        selectionColor={colors.primary}
+        selectionColor={colors.focus}
         value={value}
         onChangeText={onChangeText}
         returnKeyType="search"
