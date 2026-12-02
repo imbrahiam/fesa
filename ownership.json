@@ -36,6 +36,9 @@
     { "pattern": "docker/**", "owner": "luis" },
     { "pattern": "docs/testing/**", "owner": "luis" },
 
+    { "pattern": "mobile/.maestro/**", "owner": "luis" },
+    { "pattern": "mobile/**", "owner": "brahiam" },
+
     { "pattern": "src/**", "owner": "brahiam" },
     { "pattern": "public/**", "owner": "brahiam" }
   ]

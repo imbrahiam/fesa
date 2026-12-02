@@ -29,7 +29,7 @@ description: Start and finish a task the house way - confirm the assignment, bra
 3. Read your own diff top to bottom (`git diff main...`). Remove leftovers: debug output, unused
    code, unrelated formatting.
 4. `git push -u origin HEAD`, then `gh pr create --base main` with the template filled in Spanish
-   and the Trello card linked.
+   and the board issue closed (`Closes #<number>`).
 
 ## Report (Spanish)
 

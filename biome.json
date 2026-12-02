@@ -8,6 +8,9 @@
       "!public/images/brands",
       "!src/routeTree.gen.ts",
       "!src/paraglide",
+      "!mobile/src/paraglide",
+      "!mobile/.expo",
+      "!mobile/expo-env.d.ts",
       "!drizzle",
       "!pnpm-lock.yaml",
       "!private"

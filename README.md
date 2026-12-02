@@ -1,50 +1,127 @@
 <img src="public/icon.png" width="56" height="56" alt="">
 
-# FESA · Plataforma de gestión comercial y pedidos
+# FESA · Gestión comercial y pedidos
 
-Portal web para que los clientes mayoristas de FESA, SRL consulten el catálogo, envíen solicitudes
-de cotización y pedido, y sigan su estado; y para que el personal comercial las atienda con
-referencia, responsable e historial.
+Aplicación móvil para que los clientes mayoristas de FESA, SRL consulten el catálogo, envíen
+solicitudes de cotización y pedido, y sigan su estado desde el teléfono; y panel web para que el
+personal comercial y los administradores las atiendan con referencia, responsable e historial.
 
-Proyecto del equipo **FESA Digital** para Seminario de Proyectos II (UAPA). Los productos y precios
-del repositorio son datos de prueba.
+Proyecto del equipo **FESA Digital (Grupo A)** para Seminario de Proyectos II (ISW-411, UAPA). Los
+productos, precios y usuarios del repositorio son datos de prueba.
+
+| Integrante        | Rol                     | Capa                       |
+| ----------------- | ----------------------- | -------------------------- |
+| Brahiam Montero   | Líder del proyecto      | Frontend (app móvil y web) |
+| Enderson Estrella | Analista funcional      | Backend (API)              |
+| Oliver Leo        | Diseño UI/UX            | Base de datos              |
+| Luis Margarin     | Calidad y documentación | Gestión, calidad y entrega |
 
 ## Empezar
 
-Requisitos: Node 26, pnpm 12, Docker en ejecución y Git. El detalle por sistema operativo está en
+Requisitos: Node 26, pnpm 12, Docker en ejecución y Git. Para la app, **Expo Go** en el teléfono
+(App Store o Google Play) o un emulador. El detalle por sistema operativo está en
 [`AGENTS.md`](AGENTS.md).
 
 ```sh
 pnpm install
 pnpm bootstrap <brahiam|enderson|oliver|luis>   # quién trabaja en este clon
-pnpm dev                                        # http://localhost:3000
+pnpm dev --host                                 # servidor: API + panel web en http://localhost:3000
+pnpm -F @fesa/mobile start                      # app: escanear el QR con Expo Go (misma Wi-Fi)
 ```
 
 `pnpm bootstrap` verifica las herramientas, instala los hooks de Git y levanta PostgreSQL local
-(puerto 5437) con migraciones y datos de prueba.
+(puerto 5437) y el depósito de imágenes (puerto 9037) con migraciones y datos de prueba. La app
+encuentra el servidor sola: usa la IP de la computadora que ejecuta Expo. Para otro servidor, define
+`EXPO_PUBLIC_API_URL`.
 
-| Comando                                                 | Para qué                                                      |
-| ------------------------------------------------------- | ------------------------------------------------------------- |
-| `pnpm dev`                                              | Servidor de desarrollo.                                       |
-| `pnpm check`                                            | Mensajes, lint, tipos y pruebas. Debe pasar antes de cada PR. |
-| `pnpm fix`                                              | Aplica formato y correcciones seguras.                        |
-| `pnpm test`                                             | Pruebas en modo observación.                                  |
-| `pnpm build` · `pnpm start`                             | Compila y ejecuta la versión de producción.                   |
-| `pnpm db:up` · `db:generate` · `db:migrate` · `db:seed` | Base de datos local, migraciones y datos.                     |
+| Comando                                                 | Para qué                                                          |
+| ------------------------------------------------------- | ----------------------------------------------------------------- |
+| `pnpm dev`                                              | Servidor de desarrollo (con `--host`, visible desde el teléfono). |
+| `pnpm -F @fesa/mobile start`                            | Servidor de Expo para la app móvil.                               |
+| `pnpm check`                                            | Mensajes, lint, tipos (web y móvil) y pruebas. Antes de cada PR.  |
+| `pnpm fix`                                              | Aplica formato y correcciones seguras.                            |
+| `pnpm test`                                             | Pruebas en modo observación.                                      |
+| `pnpm build` · `pnpm start`                             | Compila y ejecuta el servidor de producción.                      |
+| `pnpm db:up` · `db:generate` · `db:migrate` · `db:seed` | Base de datos local, migraciones y datos.                         |
 
 ## Stack
 
-| Capa              | Tecnología                                                               | Por qué                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Interfaz          | React 19, TanStack Start (Router + Query), Tailwind 4, shadcn/ui         | Rutas, parámetros y datos tipados de extremo a extremo; SSR con streaming; componentes accesibles sin diseñar un sistema propio. |
-| Lógica            | Funciones de servidor de TanStack Start sobre Node.js (Nitro), Zod, pino | Un solo lenguaje y un solo proyecto; cada entrada se valida en el servidor; registros estructurados.                             |
-| Datos             | PostgreSQL 18, Drizzle ORM                                               | Integridad relacional con restricciones; esquema y consultas tipadas; migraciones versionadas en SQL.                            |
-| Gestión y entrega | GitHub (PR + Actions), Trello, Vercel, Neon, Docker                      | Revisión obligatoria, vista previa por cambio y cero servidores que administrar.                                                 |
+Ajustado tras la clínica técnica de la Semana 3: el producto pasa a ser una **aplicación móvil**. El
+servidor ya construido se conserva como API y panel interno, así que se reutilizan la base de datos,
+la autenticación y las reglas de negocio.
+
+| Capa              | Tecnología                                                                       | Por qué                                                                                                                                  |
+| ----------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| App móvil         | Expo SDK 58 (React Native 0.88), TypeScript, Expo Router, TanStack Query         | Una sola base de código para Android e iOS; se prueba en el teléfono con Expo Go sin compilar; el equipo ya conoce React y TypeScript.   |
+| Panel web         | React 19, TanStack Start (Router + Query), Tailwind 4, shadcn/ui                 | Personal comercial y administración trabajan en pantallas grandes con tablas; ya está construido.                                        |
+| Lógica (API)      | Node.js (Nitro), rutas `/api/v1` y funciones de servidor, Zod, Better Auth, pino | Un solo lenguaje; los mismos contratos Zod validan en el teléfono, en la web y en el servidor; sesiones seguras en el dispositivo.       |
+| Datos             | PostgreSQL 18, Drizzle ORM, depósito S3 para imágenes                            | Integridad relacional con restricciones; esquema y consultas tipadas; migraciones versionadas en SQL.                                    |
+| Gestión y entrega | GitHub (PR, Actions, Projects), EAS Build (APK), Vercel, Neon, Docker            | `main` protegida con revisión y CI; tablero de tareas junto al código; APK instalable para la entrega; servidor sin administrar equipos. |
 
 ## Arquitectura
 
-Una sola aplicación full-stack. No hay una API separada que mantener: la interfaz llama funciones
-de servidor tipadas, y el compilador impide que el código de servidor llegue al navegador.
+**Patrón: Clean Architecture por módulos (features).** Cada capacidad del negocio (catálogo,
+solicitudes, cuenta) es un módulo con tres capas: presentación, datos y dominio. Las dependencias
+apuntan hacia adentro: la pantalla usa los datos, los datos usan el dominio, y el dominio no conoce a
+nadie. El servidor repite la misma separación (ruta → función o servicio → repositorio → base de
+datos), y los contratos Zod se comparten entre la app, la web y la API.
+
+```mermaid
+flowchart LR
+  subgraph App["App móvil (Expo)"]
+    P["Presentación<br/>pantallas y componentes"] --> D["Datos<br/>API + caché (TanStack Query)"]
+    D --> Dom["Dominio<br/>tipos y reglas"]
+  end
+  subgraph Web["Panel web (TanStack Start)"]
+    W["Pantallas de ventas y administración"]
+  end
+  C["Contratos Zod compartidos<br/>src/features/*/*.schema.ts"]
+  Dom -.-> C
+  D -- "HTTPS JSON + cookie de sesión" --> API
+  W -- "funciones de servidor" --> API
+  subgraph Server["Servidor (Nitro)"]
+    API["API /api/v1 y Better Auth"] --> S["Servicios y reglas"] --> R["Repositorios (Drizzle)"]
+  end
+  R --> DB[("PostgreSQL")]
+  API -.-> C
+```
+
+### Estructura de carpetas
+
+```
+mobile/                        App móvil (Expo). Responsable: Brahiam.
+  src/app/                     Rutas de Expo Router: solo validan parámetros y muestran una pantalla.
+    (tabs)/                    Pestañas: Catálogo, Solicitudes, Cuenta.
+    product/[productId].tsx    Detalle de producto.
+    requests/new.tsx           Formulario de solicitud (protegido).
+    sign-in.tsx                Inicio de sesión.
+  src/features/<módulo>/
+    domain/                    Tipos y reglas, sin React ni red. Con pruebas.
+    data/                      Llamadas a la API y consultas (TanStack Query).
+    presentation/              Pantallas y componentes del módulo.
+  src/components/ui/           Componentes base: Text, Button, TextField, Chip, StateView.
+  src/core/                    Configuración, cliente HTTP, sesión, caché y tema.
+src/                           Servidor y panel web.
+  routes/api/v1/               API para la app móvil (Enderson).
+  features/<módulo>/           *.schema.ts (contratos), *.functions.ts, *.queries.ts, components/.
+  server/                      Solo servidor: reglas, repositorios, auth, logger. db/ es de Oliver.
+messages/es.json               Todo el texto visible, de la web y de la app.
+drizzle/                       Migraciones SQL.
+docs/                          Tablero, guías de entregas y documentación del curso.
+```
+
+### Recorrido en la app
+
+1. **Ruta.** Expo Router abre `src/app/product/[productId].tsx`, que valida el parámetro con Zod.
+2. **Presentación.** La pantalla pide `catalogQueries.product(id)`; si el producto ya llegó en la lista,
+   se muestra al instante desde la caché.
+3. **Datos.** `core/http` llama `GET /api/v1/...` con la cookie de sesión guardada en el almacenamiento
+   seguro del teléfono y valida la respuesta con el contrato compartido.
+4. **Servidor.** La ruta valida la entrada, comprueba la sesión y el rol, y delega en el repositorio.
+5. **Escritura.** Un formulario valida con el mismo esquema que el servidor, envía con `useMutation` e
+   invalida la caché para que todas las pantallas se actualicen.
+
+## Panel web y servidor
 
 ### Recorrido de una petición
 
@@ -81,7 +158,7 @@ de servidor tipadas, y el compilador impide que el código de servidor llegue al
 | Observabilidad            | pino: una línea JSON por petición con `x-request-id`, duración y estado; datos sensibles censurados.          | Instrumentación propia.                   |
 | Despliegue                | Nitro: el mismo código corre en Vercel (serverless) o en un contenedor Node.                                  | Atado a la plataforma.                    |
 
-### Estructura
+### Estructura del servidor
 
 ```
 src/
@@ -131,13 +208,14 @@ público; se usan solo con fines académicos.
 
 ## Entornos y despliegue
 
-| Variable             | Descripción                                                                                            |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `DATABASE_URL`       | Conexión a PostgreSQL. En local la crea `pnpm bootstrap`; en producción es la cadena _pooled_ de Neon. |
-| `LOG_LEVEL`          | `fatal` a `trace`. Por defecto `info`.                                                                 |
-| `STORAGE_PUBLIC_URL` | Dirección pública del depósito de imágenes. En local, el contenedor `storage` (puerto 9037).           |
-| `BETTER_AUTH_SECRET` | Firma las cookies de sesión. En producción, un valor propio de `openssl rand -base64 32`.              |
-| `BETTER_AUTH_URL`    | Origen público de la aplicación. Los inicios de sesión desde otro origen se rechazan.                  |
+| Variable              | Descripción                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`        | Conexión a PostgreSQL. En local la crea `pnpm bootstrap`; en producción es la cadena _pooled_ de Neon. |
+| `LOG_LEVEL`           | `fatal` a `trace`. Por defecto `info`.                                                                 |
+| `STORAGE_PUBLIC_URL`  | Dirección pública del depósito de imágenes. En local, el contenedor `storage` (puerto 9037).           |
+| `BETTER_AUTH_SECRET`  | Firma las cookies de sesión. En producción, un valor propio de `openssl rand -base64 32`.              |
+| `BETTER_AUTH_URL`     | Origen público de la aplicación. Los inicios de sesión desde otro origen se rechazan.                  |
+| `EXPO_PUBLIC_API_URL` | (App móvil) Dirección del servidor. Sin ella, la app usa la computadora que ejecuta Expo, puerto 3000. |
 
 - **Vercel + Neon.** Importar el repositorio en Vercel y definir `DATABASE_URL`, `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`. Nitro detecta la
   plataforma; cada PR recibe una URL de vista previa. Las migraciones se aplican con
@@ -150,15 +228,11 @@ público; se usan solo con fines académicos.
 
 - Cada integrante es responsable de una capa y solo modifica sus rutas; lo define
   [`ownership.json`](ownership.json) y lo verifican un hook de Git y la integración continua.
+- Todo cambio entra a `main` por PR con CI en verde, revisado por el líder. El hook `pre-push`
+  rechaza un push directo a `main` de cualquier integrante que no sea el líder.
 - Ramas `<integrante>/<tipo>/<descripcion>`, commits con
-  [Conventional Commits](https://www.conventionalcommits.org) en inglés, PR hacia `main` revisado
-  por el líder.
-- Las tareas están en [`docs/tareas.md`](docs/tareas.md), listas para pasar a Trello.
+  [Conventional Commits](https://www.conventionalcommits.org) en inglés.
+- El tablero es GitHub Projects; las tareas y el backlog están en [`docs/tareas.md`](docs/tareas.md)
+  y [`docs/backlog.md`](docs/backlog.md). Las entregas del curso tienen su guía en
+  [`docs/entregas/`](docs/entregas).
 - Quien use un asistente de IA debe hacerlo bajo las reglas de [`AGENTS.md`](AGENTS.md).
-
-| Integrante        | Rol                     | Capa                       |
-| ----------------- | ----------------------- | -------------------------- |
-| Brahiam Montero   | Líder del proyecto      | Frontend                   |
-| Enderson Estrella | Analista funcional      | Backend                    |
-| Oliver Leo        | Diseño UI/UX            | Base de datos              |
-| Luis Margarin     | Calidad y documentación | Gestión, calidad y entrega |

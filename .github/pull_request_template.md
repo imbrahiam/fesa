@@ -1,6 +1,6 @@
 ## Qué cambia
 
-<!-- Una o dos frases. Enlaza la tarjeta de Trello. -->
+<!-- Una o dos frases. Cierra la tarea del tablero: `Closes #<número>`. -->
 
 ## Cómo se probó
 

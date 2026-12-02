@@ -1,0 +1,58 @@
+import { QueryClientProvider } from '@tanstack/react-query';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { queryClient } from '@/core/query-client';
+import { useTheme } from '@/core/theme';
+import { useSessionUser } from '@/features/auth/data/session';
+import { m } from '@/paraglide/messages';
+
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  const { scheme, colors } = useTheme();
+  const { user, isPending } = useSessionUser();
+
+  // Keep the splash until the stored session is read, so the first screen is the right one.
+  useEffect(() => {
+    if (!isPending) void SplashScreen.hideAsync();
+  }, [isPending]);
+
+  const navigationTheme = scheme === 'dark' ? DarkTheme : DefaultTheme;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider
+        value={{
+          ...navigationTheme,
+          colors: {
+            ...navigationTheme.colors,
+            background: colors.background,
+            card: colors.background,
+            text: colors.foreground,
+            border: colors.border,
+            primary: colors.primary,
+          },
+        }}
+      >
+        <StatusBar style="auto" />
+        <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="product/[productId]" options={{ title: '' }} />
+          <Stack.Protected guard={user !== null}>
+            <Stack.Screen
+              name="requests/new"
+              options={{ title: m.mobile_new_request_title(), presentation: 'modal' }}
+            />
+          </Stack.Protected>
+          <Stack.Protected guard={user === null}>
+            <Stack.Screen
+              name="sign-in"
+              options={{ title: m.nav_sign_in(), presentation: 'modal' }}
+            />
+          </Stack.Protected>
+        </Stack>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+}
