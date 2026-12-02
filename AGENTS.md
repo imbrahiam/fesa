@@ -29,6 +29,10 @@ pnpm bootstrap <brahiam|enderson|oliver|luis>         # who this clone belongs t
 pnpm dev                                              # http://localhost:3000
 ```
 
+For the mobile app (`mobile/`), install **Expo Go** on a phone from the App Store or Google Play, or
+use an Android emulator or the iOS Simulator. Then run `pnpm dev --host` and
+`pnpm -F @fesa/mobile start` and scan the QR code. Phone and computer must share the Wi-Fi.
+
 `pnpm bootstrap` checks the toolchain, records the member, installs the git hooks, and starts a
 migrated, seeded Postgres on port 5437 plus an S3-compatible media bucket on port 9037. The seed
 uploads every photo in `seed/product-images` to that bucket, so no one copies images by hand. Ask the person which member they are; never guess.
@@ -38,17 +42,18 @@ The seed creates one local user per role, all with the password `fesa-demo-2026`
 
 ## Commands
 
-| Command                     | Use                                                         |
-| --------------------------- | ----------------------------------------------------------- |
-| `pnpm dev`                  | Dev server with HMR.                                        |
-| `pnpm check`                | Messages, lint, types and tests. The gate for every change. |
-| `pnpm fix`                  | Apply formatting and safe lint fixes.                       |
-| `pnpm test`                 | Tests in watch mode.                                        |
-| `pnpm build` / `pnpm start` | Production build and run it.                                |
-| `pnpm db:up`                | Start local Postgres and the media bucket.                  |
-| `pnpm db:generate`          | Write a migration from schema changes.                      |
-| `pnpm db:migrate`           | Apply migrations.                                           |
-| `pnpm db:seed`              | Load fictional data and upload the product photos.          |
+| Command                      | Use                                                         |
+| ---------------------------- | ----------------------------------------------------------- |
+| `pnpm dev`                   | Dev server with HMR. Add `--host` so a phone can reach it.  |
+| `pnpm -F @fesa/mobile start` | Expo dev server for the mobile app (Expo Go, QR code).      |
+| `pnpm check`                 | Messages, lint, types (web and mobile) and tests. The gate. |
+| `pnpm fix`                   | Apply formatting and safe lint fixes.                       |
+| `pnpm test`                  | Tests in watch mode.                                        |
+| `pnpm build` / `pnpm start`  | Production build and run it.                                |
+| `pnpm db:up`                 | Start local Postgres and the media bucket.                  |
+| `pnpm db:generate`           | Write a migration from schema changes.                      |
+| `pnpm db:migrate`            | Apply migrations.                                           |
+| `pnpm db:seed`               | Load fictional data and upload the product photos.          |
 
 Do not add scripts for things a tool already does in one command.
 
@@ -56,13 +61,13 @@ Do not add scripts for things a tool already does in one command.
 
 `ownership.json` maps every path to one member. A pre-commit hook and CI enforce it.
 
-| Member           | Area                 | Paths                                                                                                                   |
-| ---------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `brahiam` (lead) | Frontend, repository | `src/routes`, `src/components`, `src/features/*/components`, `*.queries.ts`, `src/lib`, `src/styles`, root config, docs |
-| `enderson`       | Backend              | `src/server` (except `db`), `src/middleware`, `src/start.ts`, `src/routes/api`, `*.functions.ts`, `*.schema.ts`         |
-| `oliver`         | Database             | `src/server/db`, `drizzle`, `drizzle.config.ts`, `scripts/seed.ts`, `seed`                                              |
-| `luis`           | Quality and delivery | `e2e`, `.github/workflows`, `Dockerfile`, `compose.yaml`, `docker`, `docs/testing`                                      |
-| everyone         | Shared               | `messages`, test files (`*.test.*`), `package.json`, `pnpm-lock.yaml`                                                   |
+| Member           | Area                 | Paths                                                                                                                                                  |
+| ---------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `brahiam` (lead) | Frontend, repository | `mobile/` (except `.maestro`), `src/routes`, `src/components`, `src/features/*/components`, `*.queries.ts`, `src/lib`, `src/styles`, root config, docs |
+| `enderson`       | Backend              | `src/server` (except `db`), `src/middleware`, `src/start.ts`, `src/routes/api`, `*.functions.ts`, `*.schema.ts`                                        |
+| `oliver`         | Database             | `src/server/db`, `drizzle`, `drizzle.config.ts`, `scripts/seed.ts`, `seed`                                                                             |
+| `luis`           | Quality and delivery | `e2e`, `mobile/.maestro`, `.github/workflows`, `Dockerfile`, `compose.yaml`, `docker`, `docs/testing`                                                  |
+| everyone         | Shared               | `messages`, test files (`*.test.*`), `package.json`, `pnpm-lock.yaml`                                                                                  |
 
 1. Do only tasks assigned to your member in `docs/tareas.md`. If asked for something else, say whose
    it is and stop.
@@ -85,7 +90,8 @@ Do not add scripts for things a tool already does in one command.
   single-purpose: one commit does one thing and passes `pnpm check`. The body says why, when the
   why is not obvious.
 - **Pull requests.** Push your branch and open a PR to `main` with `gh pr create`, filling the
-  template in Spanish. The lead reviews and merges with a squash. Never merge your own PR, never
+  template in Spanish and closing the board's issue (`Closes #12`). `main` is protected: nothing
+  reaches it except through a PR with green CI. The lead reviews and merges with a squash. Never merge your own PR, never
   force-push a shared branch, never rewrite `main`.
 - Never commit secrets, `.env`, real FESA data, or anything under `private/`.
 
@@ -109,7 +115,8 @@ Do not add scripts for things a tool already does in one command.
    data takes `authenticated` or `withRole(...)` from `src/middleware/auth.ts` and uses
    `context.user`. Both are required: the page guard is for navigation, the middleware is the
    protection. Never take the user or the role from the input.
-6. **UI.** Only shadcn/ui components and the theme tokens. No other component library, no colour
+6. **UI.** On the web, only shadcn/ui components and the theme tokens; in `mobile/`, only the
+   primitives in `mobile/src/components/ui` and the tokens in `mobile/src/core/theme.ts`. No other component library, no colour
    literal, no custom CSS where a utility exists. Every screen works in light and dark, on a phone,
    and with the keyboard.
 7. **Logging.** Server code logs through `src/server/logger.ts` (or `context.log` inside a request),
@@ -121,7 +128,7 @@ Do not add scripts for things a tool already does in one command.
    is configured in `.mcp.json`, or the official site). Pin the exact version. Justify it in the PR.
    Prefer what is already installed.
 10. **Size.** The smallest change that completes the task. No speculative abstraction, no unused
-    export, no dead or commented-out code, no TODO without a Trello card.
+    export, no dead or commented-out code, no TODO without a board issue.
 11. **Comments** only for a why that the code cannot say. No narration.
 12. **Tests.** New logic comes with tests of its observable behaviour. Database behaviour is tested
     against real Postgres, not a mock.
@@ -137,7 +144,8 @@ Read the matching skill before the task. They are short and they are the house w
 | A page, a route, or reading data in the UI               | `.claude/skills/add-route/SKILL.md`           |
 | A server function, an API route, business rules, logging | `.claude/skills/add-server-function/SKILL.md` |
 | Tables, columns, constraints, migrations, seed           | `.claude/skills/change-database/SKILL.md`     |
-| Building or changing any screen                          | `.claude/skills/build-ui/SKILL.md`            |
+| Building or changing any web screen                      | `.claude/skills/build-ui/SKILL.md`            |
+| Anything in the Expo app under `mobile/`                 | `.claude/skills/build-mobile-screen/SKILL.md` |
 | Finishing: branch, commit, PR, report                    | `.claude/skills/ship-change/SKILL.md`         |
 
 ## Done
