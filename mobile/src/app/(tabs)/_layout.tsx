@@ -6,7 +6,7 @@ import { m } from '@/paraglide/messages';
 export default function TabsLayout() {
   const { colors } = useTheme();
   return (
-    <NativeTabs tintColor={colors.primary}>
+    <NativeTabs tintColor={colors.foreground}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{m.nav_catalog()}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

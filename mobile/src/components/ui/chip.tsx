@@ -21,11 +21,11 @@ export function Chip({ label, selected = false, onPress }: Props) {
       style={[
         styles.chip,
         selected
-          ? { backgroundColor: colors.primary, borderColor: colors.primary }
+          ? { backgroundColor: colors.selected, borderColor: colors.selected }
           : { borderColor: colors.border },
       ]}
     >
-      <Text variant="caption" tone={selected ? 'primaryForeground' : 'foreground'}>
+      <Text variant="caption" tone={selected ? 'selectedForeground' : 'foreground'}>
         {label}
       </Text>
     </Pressable>

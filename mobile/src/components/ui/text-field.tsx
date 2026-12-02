@@ -13,7 +13,7 @@ type Props = TextInputProps & {
 export function TextField({ label, hint, error, multiline, ...props }: Props) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
-  const borderColor = error ? colors.destructive : focused ? colors.ring : colors.border;
+  const borderColor = error ? colors.destructive : focused ? colors.ring : colors.input;
 
   return (
     <View style={styles.field}>

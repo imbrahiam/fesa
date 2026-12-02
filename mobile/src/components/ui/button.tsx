@@ -12,8 +12,14 @@ type Props = Omit<PressableProps, 'children'> & {
 export function Button({ label, variant = 'primary', pending = false, disabled, ...props }: Props) {
   const { colors } = useTheme();
   const inactive = pending || Boolean(disabled);
-  const background =
+  const rest =
     variant === 'primary' ? colors.primary : variant === 'secondary' ? colors.muted : 'transparent';
+  const pressedBackground =
+    variant === 'primary'
+      ? colors.primaryPressed
+      : variant === 'secondary'
+        ? colors.input
+        : colors.muted;
   const foreground = variant === 'primary' ? 'primaryForeground' : 'foreground';
 
   return (
@@ -23,7 +29,10 @@ export function Button({ label, variant = 'primary', pending = false, disabled, 
       disabled={inactive}
       style={({ pressed }) => [
         styles.base,
-        { backgroundColor: background, opacity: inactive ? 0.5 : pressed ? 0.8 : 1 },
+        {
+          backgroundColor: pressed && !inactive ? pressedBackground : rest,
+          opacity: inactive ? 0.5 : 1,
+        },
       ]}
       {...props}
     >

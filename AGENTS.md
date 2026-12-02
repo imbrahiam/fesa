@@ -118,8 +118,9 @@ Do not add scripts for things a tool already does in one command.
    protection. Never take the user or the role from the input.
 6. **UI.** On the web, only shadcn/ui components and the theme tokens; in `mobile/`, only the
    primitives in `mobile/src/components/ui` and the tokens in `mobile/src/core/theme.ts`. No other component library, no colour
-   literal, no custom CSS where a utility exists. Every screen works in light and dark, on a phone,
-   and with the keyboard.
+   literal, no custom CSS where a utility exists. Colour, icons and outlines follow `DESIGN.md`:
+   crimson only for the primary action, focus and links. Every screen works in light and dark, on a
+   phone, and with the keyboard.
 7. **Logging.** Server code logs through `src/server/logger.ts` (or `context.log` inside a request),
    as a structured object plus a short message. Never `console.*`. Never log passwords, tokens,
    cookies or customer data.

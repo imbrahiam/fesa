@@ -53,20 +53,20 @@ export function RequestPreview({ className }: { className?: string }) {
                 <span
                   className={cn(
                     'flex size-5 shrink-0 items-center justify-center rounded-full border',
-                    step.state === 'done' && 'border-primary bg-primary text-primary-foreground',
-                    step.state === 'current' && 'border-primary',
+                    step.state === 'done' && 'border-foreground bg-foreground text-background',
+                    step.state === 'current' && 'border-foreground',
                   )}
                 >
                   {step.state === 'done' && <CheckIcon className="size-3" />}
                   {step.state === 'current' && (
-                    <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" />
+                    <span className="size-2 rounded-full bg-foreground motion-safe:animate-pulse" />
                   )}
                 </span>
                 {index < steps.length - 1 && (
                   <span
                     className={cn(
                       'my-1 h-6 w-px',
-                      step.state === 'done' ? 'bg-primary' : 'bg-border',
+                      step.state === 'done' ? 'bg-foreground' : 'bg-border',
                     )}
                   />
                 )}
