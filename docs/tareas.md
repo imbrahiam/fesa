@@ -72,17 +72,6 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Exportar `EquipoA_Arquitectura_Semana3.pdf`
 - **Criterio de aceptación:** cabe en una página y coincide con la carpeta `mobile/` del repositorio.
 
-### [EN-01] Montar el tablero en GitHub Projects y cargar el backlog
-
-- **Asignado:** Enderson · **Etiquetas:** gestión · **Iteración:** Semanas 3-4 · **Vence:** 6 dic
-- **Descripción:** Seguir [`entregas/github-projects.md`](entregas/github-projects.md).
-- [ ] Campos: Estado, Iteración, Prioridad, Estimación, Vence; etiquetas del archivo
-- [ ] Un issue por historia de [`backlog.md`](backlog.md) (etiqueta `historia`)
-- [ ] Un issue por tarea de este archivo, asignado a su responsable y enlazado a su historia
-- [ ] Vistas: Tablero por estado, Por integrante y Calendario por iteración
-- [ ] Captura del tablero para la ficha de la Semana 3
-- **Criterio de aceptación:** cada integrante ve sus issues asignados con fecha e iteración.
-
 ### [EN-02] Reglas de negocio: estados de una solicitud y transiciones por rol
 
 - **Asignado:** Enderson · **Etiquetas:** análisis · **Iteración:** Semanas 3-4 · **Vence:** 8 dic
@@ -93,7 +82,18 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Entregarlo como PR en `docs/reglas-de-negocio.md` (el líder lo aprueba)
 - **Criterio de aceptación:** Oliver puede crear los enumerados y restricciones sin preguntar.
 
-### [OL-01] Mapeo de historias a entidades y diagrama entidad-relación
+### [OL-01] Montar el tablero en GitHub Projects y cargar el backlog
+
+- **Asignado:** Oliver (`Oliver-UAPA`) · **Etiquetas:** gestión · **Iteración:** Semanas 3-4 · **Vence:** 6 dic
+- **Descripción:** Seguir [`entregas/github-projects.md`](entregas/github-projects.md).
+- [ ] Campos: Estado, Iteración, Prioridad, Estimación, Vence; etiquetas del archivo
+- [ ] Un issue por historia de [`backlog.md`](backlog.md) (etiqueta `historia`)
+- [ ] Un issue por tarea de este archivo, asignado a su responsable y enlazado a su historia
+- [ ] Vistas: Tablero por estado, Por integrante y Calendario por iteración
+- [ ] Captura del tablero para la ficha de la Semana 3
+- **Criterio de aceptación:** cada integrante ve sus issues asignados con fecha e iteración.
+
+### [OL-02] Mapeo de historias a entidades y diagrama entidad-relación
 
 - **Asignado:** Oliver · **Etiquetas:** entrega académica, base de datos · **Iteración:** Semanas 3-4 · **Vence:** 10 dic
 - **Descripción:** Guía y modelo propuesto en [`entregas/semana-4.md`](entregas/semana-4.md).
@@ -102,14 +102,14 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Exportar `EquipoA_DiagramaER.png` o PDF
 - **Criterio de aceptación:** todas las historias de `backlog.md` tienen dónde guardar sus datos.
 
-### [OL-02] Diccionario de datos y verificación de normalización
+### [OL-03] Diccionario de datos y verificación de normalización
 
 - **Asignado:** Oliver · **Etiquetas:** entrega académica, base de datos · **Iteración:** Semanas 3-4 · **Vence:** 11 dic
 - [ ] Por tabla: columna, tipo, nulo, clave, restricción y descripción
 - [ ] 1FN, 2FN y 3FN explicadas con un ejemplo del modelo
 - **Criterio de aceptación:** cada columna del script aparece en el diccionario.
 
-### [OL-03] Script de la base de datos con datos de prueba
+### [OL-04] Script de la base de datos con datos de prueba
 
 - **Asignado:** Oliver · **Etiquetas:** entrega académica, base de datos, RF-04 a RF-12 · **Iteración:** Semanas 3-4 · **Vence:** 12 dic
 - **Descripción:** Seguir `.claude/skills/change-database/SKILL.md`. El script es la migración que
@@ -145,8 +145,8 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 ### [LU-04] Ficha de base de datos y prototipo (Semana 4)
 
 - **Asignado:** Luis · **Etiquetas:** entrega académica, documentación · **Iteración:** Semanas 3-4 · **Vence:** 13 dic
-- **Descripción:** Armar `Ficha_BD_Prototipo_Semana_4.docx` con lo que entregan Oliver (OL-01 a
-  OL-03) y Brahiam (BR-01), según [`entregas/semana-4.md`](entregas/semana-4.md).
+- **Descripción:** Armar `Ficha_BD_Prototipo_Semana_4.docx` con lo que entregan Oliver (OL-02 a
+  OL-04) y Brahiam (BR-01), según [`entregas/semana-4.md`](entregas/semana-4.md).
 - [ ] Validación cruzada: cada pantalla usa tablas que existen y cada tabla tiene una pantalla
 - [ ] Lista de verificación marcada y firmas de todos
 - **Criterio de aceptación:** todas las secciones completas y revisadas por el líder el 14 dic.
@@ -174,7 +174,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 
 ### [EN-04] API: registrar una solicitud con referencia
 
-- **Asignado:** Enderson · **Etiquetas:** backend, HU-06, HU-07 · **Iteración:** Sprint 1 · **Estimación:** 5 · **Depende de:** OL-03, EN-02
+- **Asignado:** Enderson · **Etiquetas:** backend, HU-06, HU-07 · **Iteración:** Sprint 1 · **Estimación:** 5 · **Depende de:** OL-04, EN-02
 - **Descripción:** El contrato ya existe: `createRequestSchema` y `createdRequestSchema` en `src/features/requests/requests.schema.ts`. La app ya envía `POST /api/v1/requests`.
 - [ ] Ayudante para rutas API: leer la sesión con `auth.api.getSession({ headers: request.headers })`, 401 sin sesión y 403 sin rol (`src/middleware/auth.ts`)
 - [ ] Servicio en una transacción: referencia única, guardar nombre y precio de cada línea, historial inicial
@@ -273,7 +273,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] `/dashboard/users`, `/dashboard/products` y `/dashboard/customers`
 - **Criterio de aceptación:** cada formulario valida con el contrato compartido y muestra el error junto al campo.
 
-### [OL-04] Búsqueda eficiente y datos ampliados
+### [OL-05] Búsqueda eficiente y datos ampliados
 
 - **Asignado:** Oliver · **Etiquetas:** base de datos, HU-04 · **Iteración:** Sprint 3 · **Estimación:** 3
 - [ ] Índice para búsqueda por nombre y código, verificado con `EXPLAIN`
@@ -296,7 +296,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] `/dashboard/reports` con filtros de período y totales por estado
 - **Criterio de aceptación:** solo administradores acceden.
 
-### [OL-05] Respaldo y recuperación
+### [OL-06] Respaldo y recuperación
 
 - **Asignado:** Oliver · **Etiquetas:** base de datos · **Iteración:** Sprint 4 · **Estimación:** 2
 - [ ] Procedimiento de respaldo y restauración en Neon, probado una vez y entregado a Luis

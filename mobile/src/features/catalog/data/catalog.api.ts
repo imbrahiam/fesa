@@ -16,7 +16,7 @@ export async function fetchProducts(search: CatalogSearch) {
   return { ...page, items: page.items.map(withReachableImage) };
 }
 
-/** `GET /api/v1/products/:id` is card EN-04; until it exists the detail screen uses the list cache. */
+/** `GET /api/v1/products/:id` is card EN-03; until it exists the detail screen uses the list cache. */
 export async function fetchProduct(productId: number) {
   return withReachableImage(await apiGet(`/api/v1/products/${productId}`, productSummarySchema));
 }

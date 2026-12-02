@@ -5,8 +5,8 @@
 | Entregable en Moodle                                    | Responsable   | Tarea        | Listo para revisión |
 | ------------------------------------------------------- | ------------- | ------------ | ------------------- |
 | 1. `Ficha_BD_Prototipo_Semana_4.docx`, firmada          | Luis          | LU-04        | 13 dic              |
-| 2. Diagrama entidad-relación (imagen o PDF)             | Oliver        | OL-01        | 10 dic              |
-| 3. Script de la base de datos (≥ 3 registros por tabla) | Oliver        | OL-03        | 12 dic              |
+| 2. Diagrama entidad-relación (imagen o PDF)             | Oliver        | OL-02        | 10 dic              |
+| 3. Script de la base de datos (≥ 3 registros por tabla) | Oliver        | OL-04        | 12 dic              |
 | 4. Prototipo navegable (APK o enlace al proyecto)       | Brahiam, Luis | BR-01, LU-03 | 14 dic              |
 | 5. Enlace al repositorio con los commits de la semana   | Brahiam       | BR-02        | 15 dic              |
 

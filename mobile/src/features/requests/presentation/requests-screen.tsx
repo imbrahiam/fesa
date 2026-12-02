@@ -8,7 +8,7 @@ import { useSessionUser } from '@/features/auth/data/session';
 import { SignInPrompt } from '@/features/auth/presentation/sign-in-prompt';
 import { m } from '@/paraglide/messages';
 
-/** The list, filters and history arrive with cards BR-07 (screen) and EN-06 (API). */
+/** The list, filters and history arrive with cards BR-04 (screen) and EN-05 (API). */
 export function RequestsScreen() {
   const { colors } = useTheme();
   const { user, isPending } = useSessionUser();

@@ -5,7 +5,7 @@
 | Entregable en Moodle                                   | Responsable | Fuente                                                 | Listo para revisión |
 | ------------------------------------------------------ | ----------- | ------------------------------------------------------ | ------------------- |
 | 1. `Ficha_Clinica_Tecnica_Semana_3.docx` (obligatorio) | Luis        | Este archivo                                           | 13 dic              |
-| 2. Backlog ajustado (hubo cambios)                     | Enderson    | [`../backlog.md`](../backlog.md) y captura del tablero | 6 dic               |
+| 2. Backlog ajustado (hubo cambios)                     | Oliver      | [`../backlog.md`](../backlog.md) y captura del tablero | 6 dic               |
 | 3. Arquitectura de 1 página (obligatorio)              | Luis        | [`arquitectura.md`](arquitectura.md)                   | 13 dic              |
 | 4. Enlace al repositorio (obligatorio)                 | Brahiam     | README y carpeta `mobile/` ya en `main`                | listo               |
 
@@ -139,7 +139,8 @@ asigna y una nota de qué se hará.
 
 - **¿Rotan o ajustan roles?** Se ajustan, sin rotar.
 - **Nueva distribución:** Brahiam: líder, app móvil y panel web. Enderson: analista funcional, API,
-  reglas de negocio, avisos push y tablero. Oliver: base de datos y diseño de pantallas móviles.
+  reglas de negocio y avisos push. Oliver: base de datos, diseño de pantallas móviles y tablero
+  del proyecto (GitHub Projects).
   Luis: calidad (pruebas en móvil), documentación, servidor de pruebas y APK.
 
 ### 5. Aprendizajes (cada integrante)
@@ -152,7 +153,7 @@ del integrante 5 queda "No aplica (equipo de 4)".
 
 | #   | Tarea                                                          | Responsable | Fecha límite |
 | --- | -------------------------------------------------------------- | ----------- | ------------ |
-| 1   | Actualizar backlog con los ajustes acordados (GitHub Projects) | Enderson    | 6 dic        |
+| 1   | Actualizar backlog con los ajustes acordados (GitHub Projects) | Oliver      | 6 dic        |
 | 2   | Crear/ajustar repositorio con la estructura definida           | Brahiam     | 2 dic ☑      |
 | 3   | Documentar la arquitectura final del proyecto                  | Luis        | 13 dic       |
 | 4   | Leer material de Moodle sobre diseño de base de datos          | Todos       | 9 dic        |

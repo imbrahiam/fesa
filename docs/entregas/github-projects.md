@@ -1,4 +1,4 @@
-# Tablero en GitHub Projects (Enderson, tarea EN-01)
+# Tablero en GitHub Projects (Oliver, tarea OL-01)
 
 El tablero reemplaza a Trello. Los elementos son **issues** del repositorio, así cada PR los cierra
 con `Closes #<número>` y el tablero se mueve solo.
@@ -6,8 +6,8 @@ con `Closes #<número>` y el tablero se mueve solo.
 ## 1. Crear el proyecto
 
 Brahiam crea el proyecto en su cuenta (Projects → New project → plantilla **Board**), lo nombra
-"FESA Digital", lo enlaza al repositorio `fesa` y agrega a Enderson con permiso **Admin**. Desde ahí
-Enderson hace todo lo demás.
+"FESA Digital", lo enlaza al repositorio `fesa` y agrega a Oliver (`Oliver-UAPA`) con permiso
+**Admin**. Desde ahí Oliver hace todo lo demás.
 
 ## 2. Campos
 
