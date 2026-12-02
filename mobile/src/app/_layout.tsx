@@ -31,7 +31,7 @@ export default function RootLayout() {
             card: colors.background,
             text: colors.foreground,
             border: colors.border,
-            primary: colors.primary,
+            primary: colors.foreground,
           },
         }}
       >

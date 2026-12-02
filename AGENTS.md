@@ -116,10 +116,15 @@ Do not add scripts for things a tool already does in one command.
    data takes `authenticated` or `withRole(...)` from `src/middleware/auth.ts` and uses
    `context.user`. Both are required: the page guard is for navigation, the middleware is the
    protection. Never take the user or the role from the input.
-6. **UI.** On the web, only shadcn/ui components and the theme tokens; in `mobile/`, only the
-   primitives in `mobile/src/components/ui` and the tokens in `mobile/src/core/theme.ts`. No other component library, no colour
-   literal, no custom CSS where a utility exists. Every screen works in light and dark, on a phone,
-   and with the keyboard.
+6. **UI.** On the web, only shadcn/ui components and the theme tokens. In `mobile/`, shadcn does
+   not apply: use the native component when Expo or React Native has one (tabs, stack headers,
+   sheets, pickers, switches, menus, SF Symbols and Material Symbols); otherwise build a custom one
+   as a reusable component in `mobile/src/components/ui` (or the feature's `presentation/` when only
+   that feature uses it), styled only with the tokens in `mobile/src/core/theme.ts`. Screens compose
+   components; they never style one-off controls. No colour
+   literal, no custom CSS where a utility exists. Colour, icons and outlines follow `DESIGN.md`:
+   crimson only for the primary action, focus and links. Every screen works in light and dark, on a
+   phone, and with the keyboard.
 7. **Logging.** Server code logs through `src/server/logger.ts` (or `context.log` inside a request),
    as a structured object plus a short message. Never `console.*`. Never log passwords, tokens,
    cookies or customer data.

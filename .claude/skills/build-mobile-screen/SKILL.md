@@ -59,10 +59,21 @@ Dependencies point inwards: presentation → data → domain. Domain imports not
 
 ## 5. The screen itself
 
+- **Components: native first, then our own.** shadcn is for the web only. Use the native component
+  when one exists (NativeTabs, Stack headers, form sheets, the platform picker, `Switch`, context
+  menus, `expo-symbols`), checked in the current Expo docs. When none exists, build it as a custom
+  component: shared ones in `components/ui`, feature-only ones in the feature's `presentation/`.
+  Any custom component may be as bespoke as the design needs, but it takes every colour, radius,
+  space and state from `core/theme` and `DESIGN.md`, so the app reads as one system. A screen never
+  styles a one-off control inline; it composes components.
+
 - **Text:** Spanish, in `messages/es.json` (same file as the web), read as `m.key()`. Prefix new
   keys with `mobile_` unless the web already has the exact text. Formal address (usted).
 - **Colour and spacing:** only `useTheme()` colours and `spacing` / `radius` from `core/theme`. No
-  hex values in a screen. Light and dark come from the same tokens.
+  hex values in a screen. Light and dark come from the same tokens. Follow `DESIGN.md`: `primary`
+  only for the primary action, focus and links; selection uses `selected`; a coloured icon sits on
+  its own soft tile (`primarySoft`, `successSoft`...); icons are SF Symbols regular / Material
+  weight 300, never bold.
 - **Every screen answers four states:** loading, empty (says what to do next), error (what happened
   and Reintentar) and full. Use `StateView`.
 - **Anatomy:** a title that says where you are; the content immediately; one primary action within

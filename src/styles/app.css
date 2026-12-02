@@ -4,70 +4,109 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn neutral theme. Only tokens live here: components take colour from them, never from literals. */
+/*
+ * FESA design system (see DESIGN.md). Warm neutrals carry every surface, control, selection and
+ * icon; the soft crimson drawn from the logo is spent only on the primary action, focus and links.
+ * Only tokens live here: components take colour from them, never from literals.
+ */
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+
+  /* Soft crimson ramp, hue 27 (logo #E33022, softened). Reference only through the roles below. */
+  --crimson-50: oklch(0.975 0.012 27);
+  --crimson-100: oklch(0.948 0.025 27);
+  --crimson-200: oklch(0.898 0.052 27);
+  --crimson-300: oklch(0.826 0.087 27);
+  --crimson-400: oklch(0.738 0.12 27);
+  --crimson-500: oklch(0.652 0.142 27);
+  --crimson-600: oklch(0.565 0.15 27);
+  --crimson-700: oklch(0.48 0.132 27);
+  --crimson-800: oklch(0.395 0.105 27);
+  --crimson-900: oklch(0.31 0.078 27);
+  --crimson-950: oklch(0.235 0.055 27);
+
+  --background: oklch(0.996 0.003 106);
+  --foreground: oklch(0.293 0.002 106);
+  --card: oklch(0.996 0.003 106);
+  --card-foreground: oklch(0.293 0.002 106);
+  --popover: oklch(0.996 0.003 106);
+  --popover-foreground: oklch(0.293 0.002 106);
+  --primary: var(--crimson-600);
+  --primary-foreground: oklch(0.991 0.004 34);
+  --primary-hover: var(--crimson-700);
+  /* Icon tile: a crimson glyph only ever sits on this wash of its own hue. */
+  --primary-soft: var(--crimson-50);
+  --primary-soft-foreground: var(--crimson-600);
+  --secondary: oklch(0.955 0.003 85);
+  --secondary-foreground: oklch(0.293 0.002 106);
+  --muted: oklch(0.964 0.003 85);
+  --muted-foreground: oklch(0.54 0.002 106);
+  --accent: oklch(0.293 0.002 106 / 5%);
+  --accent-foreground: oklch(0.293 0.002 106);
+  --destructive: oklch(0.501 0.16 22);
+  --destructive-soft: oklch(0.962 0.019 22);
+  --success: oklch(0.499 0.109 150);
+  --success-soft: oklch(0.965 0.022 150);
+  --warning: oklch(0.52 0.11 75);
+  --warning-soft: oklch(0.965 0.021 76);
+  --info: oklch(0.5 0.11 245);
+  --info-soft: oklch(0.963 0.019 241);
+  --border: oklch(0.293 0.002 106 / 9%);
+  --input: oklch(0.293 0.002 106 / 13%);
+  --ring: var(--crimson-400);
   /* Product photos and brand logos are drawn for a white ground, in either scheme. */
   --logo-plate: oklch(1 0 0);
-  --footer: oklch(0.145 0 0);
-  --footer-foreground: oklch(0.985 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --footer: oklch(0.231 0.002 68);
+  --footer-foreground: oklch(0.922 0.003 85);
+  --sidebar: oklch(0.98 0.002 68);
+  --sidebar-foreground: oklch(0.293 0.002 106);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.293 0.002 106 / 7%);
+  --sidebar-accent-foreground: oklch(0.293 0.002 106);
+  --sidebar-border: oklch(0.293 0.002 106 / 8%);
+  --sidebar-ring: var(--crimson-400);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --footer: oklch(0.205 0 0);
-  --footer-foreground: oklch(0.985 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.922 0 0);
-  --sidebar-primary-foreground: oklch(0.205 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: oklch(0.183 0.003 68);
+  --foreground: oklch(0.922 0.003 85);
+  --card: oklch(0.219 0.002 68);
+  --card-foreground: oklch(0.922 0.003 85);
+  --popover: oklch(0.25 0.004 49);
+  --popover-foreground: oklch(0.922 0.003 85);
+  --primary: var(--crimson-600);
+  --primary-foreground: oklch(0.991 0.004 34);
+  --primary-hover: var(--crimson-500);
+  --primary-soft: oklch(0.269 0.049 27);
+  --primary-soft-foreground: var(--crimson-300);
+  --secondary: oklch(0.27 0.003 68);
+  --secondary-foreground: oklch(0.922 0.003 85);
+  --muted: oklch(0.232 0.002 68);
+  --muted-foreground: oklch(0.7 0.002 85);
+  --accent: oklch(1 0 0 / 6%);
+  --accent-foreground: oklch(0.922 0.003 85);
+  --destructive: oklch(0.62 0.15 22);
+  --destructive-soft: oklch(0.239 0.036 20);
+  --success: oklch(0.8 0.088 150);
+  --success-soft: oklch(0.24 0.035 149);
+  --warning: oklch(0.8 0.088 75);
+  --warning-soft: oklch(0.241 0.035 76);
+  --info: oklch(0.799 0.088 245);
+  --info-soft: oklch(0.24 0.035 245);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--crimson-500);
+  --footer: oklch(0.232 0.002 17);
+  --footer-foreground: oklch(0.922 0.003 85);
+  --sidebar: oklch(0.232 0.002 17);
+  --sidebar-foreground: oklch(0.922 0.003 85);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(1 0 0 / 10%);
+  --sidebar-accent-foreground: oklch(0.922 0.003 85);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: var(--crimson-500);
 }
 
 @theme inline {
@@ -84,6 +123,9 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -91,6 +133,13 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -136,6 +185,11 @@
 
   html[data-canvas="end"] {
     background-color: var(--footer);
+  }
+
+  /* Line icons stay fine: a heavy stroke reads louder than the text beside it. */
+  svg.lucide {
+    stroke-width: 1.5;
   }
 
   body {

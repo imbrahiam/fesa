@@ -127,10 +127,10 @@ function LandingPage() {
               </figcaption>
             </figure>
             <RequestPreview className="hidden max-w-none justify-center rounded-3xl border-0 bg-muted/60 shadow-none lg:flex" />
-            <dl className="grid grid-cols-3 content-between gap-6 rounded-3xl bg-primary p-6 text-primary-foreground lg:grid-cols-1 lg:p-8">
+            <dl className="grid grid-cols-3 content-between gap-6 rounded-3xl bg-foreground p-6 text-background lg:grid-cols-1 lg:p-8">
               {stats.map((stat) => (
                 <div key={stat.label()} className="flex flex-col-reverse gap-1">
-                  <dt className="text-primary-foreground/70 text-sm">{stat.label()}</dt>
+                  <dt className="text-background/70 text-sm">{stat.label()}</dt>
                   <dd className="font-semibold text-3xl tracking-tighter lg:text-5xl">
                     <CountUp value={stat.value} prefix="+" />
                   </dd>
@@ -234,9 +234,9 @@ function LandingPage() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-6 pt-10 pb-24">
-        <div className="flex flex-col items-center gap-6 rounded-3xl bg-primary px-6 py-20 text-center text-primary-foreground">
+        <div className="flex flex-col items-center gap-6 rounded-3xl bg-foreground px-6 py-20 text-center text-background">
           <h2 className={sectionTitle}>{m.landing_closing_title()}</h2>
-          <p className="max-w-xl text-lg text-primary-foreground/70">{m.landing_closing_body()}</p>
+          <p className="max-w-xl text-lg text-background/70">{m.landing_closing_body()}</p>
           <Button asChild size="lg" variant="secondary" className="group rounded-full px-6">
             <Link to="/catalog">
               {m.landing_cta_catalog()}

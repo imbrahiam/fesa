@@ -27,7 +27,7 @@ const categoryIcon: Record<CategorySlug, LucideIcon> = {
 const chip =
   'inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 font-medium text-sm outline-offset-4 transition-colors';
 const chipIdle = 'bg-muted/60 hover:bg-muted';
-const chipActive = 'bg-primary text-primary-foreground';
+const chipActive = 'bg-foreground text-background';
 
 /** The URL is the state: every filter is a link or a navigation, so it can be shared and restored. */
 export function CatalogFilters({ search }: { readonly search: CatalogSearch }) {

@@ -12,12 +12,16 @@ description: Build or change any screen or component. Use for new pages, forms, 
   `pnpm dlx shadcn@latest add <name>` (the shadcn MCP in `.mcp.json` lists them). Never hand-write
   what shadcn ships, never add another component library, never edit files in `src/components/ui`
   to restyle one screen: compose and pass `className`.
-- **Colour: theme tokens only** (`bg-background`, `text-muted-foreground`, `border`, `bg-primary`).
-  The theme is neutral. No hex, no `bg-gray-500`, no new accent colour. If it works in light it
-  must work in dark with no `dark:` override, because the token changes, not the class.
+- **Colour: theme tokens only, as `DESIGN.md` says.** Warm neutrals everywhere; the soft crimson
+  (`bg-primary`, `text-primary`, `bg-primary-soft`) only for the one primary action, focus, links
+  and an icon on its own tile. Selected chips, tabs, steppers and big blocks use `bg-foreground
+  text-background` or the neutral fills. Status uses `text-success` on `bg-success-soft` (also
+  `warning`, `info`, `destructive`). No hex, no `bg-gray-500`, no new accent colour. If it works in
+  light it must work in dark with no `dark:` override, because the token changes, not the class.
 - **Text: Spanish, in `messages/es.json`**, read as `m.some_key()`. Keys are English snake_case,
   prefixed by feature. Formal address (usted). Numbers, money and dates through `src/lib/format.ts`.
-- **Icons:** `lucide-react`, and only where they carry meaning.
+- **Icons:** `lucide-react`, only where they carry meaning, at the global 1.5 stroke. Neutral by
+  default; a coloured icon sits on a tile of its own hue, otherwise it stays soft (see `DESIGN.md`).
 
 ## Layout rules of this product
 
