@@ -1,9 +1,9 @@
 import { signInSchema } from '@contracts/auth/auth.schema';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import logo from '@/assets/images/logo.png';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import appIcon from '@/assets/images/icon.png';
 import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
@@ -44,70 +44,88 @@ export function SignInScreen() {
       );
       return;
     }
-    if (router.canGoBack()) router.back();
   }
 
   return (
-    <KeyboardAvoidingView
-      style={[styles.screen, { backgroundColor: colors.background }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <View style={styles.intro}>
-          <Image source={logo} style={styles.logo} contentFit="contain" accessible={false} />
-          <Text variant="title" accessibilityRole="header">
-            {m.auth_login_title()}
-          </Text>
-          <Text tone="mutedForeground">{m.auth_login_subtitle()}</Text>
-        </View>
-        <TextField
-          label={m.auth_email()}
-          value={email}
-          onChangeText={setEmail}
-          error={errors.email}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoComplete="email"
-          textContentType="emailAddress"
-          returnKeyType="next"
-        />
-        <TextField
-          label={m.auth_password()}
-          value={password}
-          onChangeText={setPassword}
-          error={errors.password}
-          secureTextEntry={!revealed}
-          trailing={
-            <IconButton
-              icon={
-                revealed
-                  ? { ios: 'eye.slash', android: 'visibility_off' }
-                  : { ios: 'eye', android: 'visibility' }
-              }
-              label={revealed ? m.mobile_hide_password() : m.mobile_show_password()}
-              onPress={() => setRevealed((value) => !value)}
+    <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
+      <KeyboardAvoidingView
+        style={styles.screen}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <View style={styles.intro}>
+            <Image
+              source={appIcon}
+              style={[styles.icon, { borderColor: colors.border }]}
+              accessible={false}
             />
-          }
-          autoComplete="current-password"
-          textContentType="password"
-          returnKeyType="go"
-          onSubmitEditing={() => void submit()}
-        />
-        {formError ? (
-          <Text tone="destructive" accessibilityRole="alert">
-            {formError}
-          </Text>
-        ) : null}
-        <Button label={m.auth_submit_login()} pending={pending} onPress={() => void submit()} />
-      </ScrollView>
-    </KeyboardAvoidingView>
+            <Text variant="headline" accessibilityRole="header" style={styles.centred}>
+              {m.auth_login_title()}
+            </Text>
+            <Text tone="mutedForeground" style={styles.centred}>
+              {m.auth_login_subtitle()}
+            </Text>
+          </View>
+          <TextField
+            label={m.auth_email()}
+            value={email}
+            onChangeText={setEmail}
+            error={errors.email}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
+          />
+          <TextField
+            label={m.auth_password()}
+            value={password}
+            onChangeText={setPassword}
+            error={errors.password}
+            secureTextEntry={!revealed}
+            trailing={
+              <IconButton
+                icon={
+                  revealed
+                    ? { ios: 'eye.slash', android: 'visibility_off' }
+                    : { ios: 'eye', android: 'visibility' }
+                }
+                label={revealed ? m.mobile_hide_password() : m.mobile_show_password()}
+                onPress={() => setRevealed((value) => !value)}
+              />
+            }
+            autoComplete="current-password"
+            textContentType="password"
+            returnKeyType="go"
+            onSubmitEditing={() => void submit()}
+          />
+          {formError ? (
+            <Text tone="destructive" accessibilityRole="alert">
+              {formError}
+            </Text>
+          ) : null}
+          <Button label={m.auth_submit_login()} pending={pending} onPress={() => void submit()} />
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
+const iconSize = 72;
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.lg },
-  intro: { gap: spacing.sm, marginBottom: spacing.sm },
-  logo: { width: 48, height: 48, marginBottom: spacing.md },
+  // Centred in the space the keyboard leaves, so the form never sits under it.
+  content: { flexGrow: 1, justifyContent: 'center', padding: spacing.lg, gap: spacing.lg },
+  intro: { alignItems: 'center', gap: spacing.sm, marginBottom: spacing.lg },
+  // The app icon, drawn the way the launcher draws it.
+  icon: {
+    width: iconSize,
+    height: iconSize,
+    borderRadius: iconSize * 0.25,
+    borderWidth: StyleSheet.hairlineWidth,
+    marginBottom: spacing.md,
+  },
+  centred: { textAlign: 'center', maxWidth: 300 },
 });
