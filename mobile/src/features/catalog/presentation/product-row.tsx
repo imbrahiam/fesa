@@ -1,6 +1,5 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { Text } from '@/components/ui/text';
 import { spacing, useTheme } from '@/core/theme';
 import { formatCurrency } from '@/lib/format';
@@ -12,11 +11,14 @@ import {
 } from '../domain/product';
 import { ProductImage } from './product-image';
 
-export const productThumb = 72;
+export const productThumb = 64;
+
+const availabilityInk = { warning: 'warning', neutral: 'mutedForeground' } as const;
 
 /**
- * Name leads, the price people compare sits top-right, supporting facts go small below. Only a
- * state that needs attention shows a badge; "available" is the quiet default.
+ * Name leads, the price people compare sits top-right, supporting facts go small below on one
+ * line, so every row keeps the same rhythm. Only a state that needs attention takes colour;
+ * "available" is the quiet default and is not written.
  */
 export function ProductRow({ product }: { readonly product: ProductSummary }) {
   const { colors } = useTheme();
@@ -36,17 +38,15 @@ export function ProductRow({ product }: { readonly product: ProductSummary }) {
           </Text>
           <Text variant="figure">{formatCurrency(product.referencePrice)}</Text>
         </View>
-        <Text variant="caption" tone="mutedForeground">
+        <Text variant="caption" tone="mutedForeground" numberOfLines={1}>
           {product.sku} · {categoryLabel[product.category]()}
+          {product.availability === 'available' ? null : (
+            <Text variant="caption" tone={availabilityInk[availabilityTone[product.availability]]}>
+              {' · '}
+              {availabilityLabel[product.availability]()}
+            </Text>
+          )}
         </Text>
-        {product.availability === 'available' ? null : (
-          <View style={styles.badge}>
-            <StatusBadge
-              label={availabilityLabel[product.availability]()}
-              tone={availabilityTone[product.availability]}
-            />
-          </View>
-        )}
       </View>
     </Pressable>
   );
@@ -55,12 +55,12 @@ export function ProductRow({ product }: { readonly product: ProductSummary }) {
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
   },
-  body: { flex: 1, gap: 3, paddingTop: 2 },
+  body: { flex: 1, gap: 2 },
   line: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
   name: { flex: 1 },
-  badge: { marginTop: spacing.xs },
 });

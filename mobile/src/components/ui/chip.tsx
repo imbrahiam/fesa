@@ -25,7 +25,7 @@ export function Chip({ label, selected = false, onPress }: Props) {
           : { borderColor: colors.input, backgroundColor: pressed ? colors.muted : 'transparent' },
       ]}
     >
-      <Text variant="label" tone={selected ? 'selectedForeground' : 'foreground'}>
+      <Text variant="control" tone={selected ? 'selectedForeground' : 'foreground'}>
         {label}
       </Text>
     </Pressable>
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   chip: {
     borderWidth: 1,
     borderRadius: radius.full,
-    minHeight: 36,
+    minHeight: 34,
     justifyContent: 'center',
     paddingHorizontal: spacing.md + 2,
   },

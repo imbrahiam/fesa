@@ -38,27 +38,31 @@ export function ProductDetailScreen({ productId }: { readonly productId: number 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ProductImage uri={item.imageUrl} label={item.name} />
+        <ProductImage uri={item.imageUrl} label={item.name} aspectRatio={4 / 3} />
         <View style={styles.identity}>
           <Text variant="caption" tone="mutedForeground">
             {item.sku} · {categoryLabel[item.category]()}
           </Text>
-          <Text variant="title" accessibilityRole="header">
+          <Text variant="headline" accessibilityRole="header">
             {item.name}
           </Text>
-          <StatusBadge
-            label={availabilityLabel[item.availability]()}
-            tone={availabilityTone[item.availability]}
-          />
-        </View>
-        <View style={[styles.price, { borderColor: colors.border }]}>
-          <Text tone="mutedForeground">{m.catalog_reference_price()}</Text>
-          <Text variant="heading" style={styles.figure}>
-            {formatCurrency(item.referencePrice)}
-          </Text>
+          <View style={styles.priceLine}>
+            <View>
+              <Text variant="heading" style={styles.figure}>
+                {formatCurrency(item.referencePrice)}
+              </Text>
+              <Text variant="caption" tone="mutedForeground">
+                {m.catalog_reference_price()}
+              </Text>
+            </View>
+            <StatusBadge
+              label={availabilityLabel[item.availability]()}
+              tone={availabilityTone[item.availability]}
+            />
+          </View>
         </View>
         {item.description ? (
-          <View style={styles.section}>
+          <View style={[styles.section, { borderTopColor: colors.border }]}>
             <Text variant="label">{m.mobile_product_description()}</Text>
             <Text tone="mutedForeground">{item.description}</Text>
           </View>
@@ -84,14 +88,17 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.xl },
   identity: { gap: spacing.sm },
-  price: {
+  priceLine: {
+    marginTop: spacing.sm,
     flexDirection: 'row',
-    alignItems: 'baseline',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    paddingVertical: spacing.lg,
+    gap: spacing.md,
   },
   figure: { fontVariant: ['tabular-nums'] },
-  section: { gap: spacing.sm },
+  section: {
+    gap: spacing.sm,
+    paddingTop: spacing.xl,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
 });

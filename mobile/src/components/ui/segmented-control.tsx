@@ -29,7 +29,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
             style={[
               styles.segment,
               selected && {
-                backgroundColor: colors.card,
+                backgroundColor: colors.raised,
                 borderColor: colors.border,
               },
             ]}

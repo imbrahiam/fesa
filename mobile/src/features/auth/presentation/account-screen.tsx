@@ -1,6 +1,6 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
 import { ScreenHeader } from '@/components/ui/screen-header';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
@@ -13,17 +13,8 @@ import { initials } from '../domain/initials';
 import { roleLabel } from '../domain/role';
 import { SignInPrompt } from './sign-in-prompt';
 
-/** Label left, value right, sharing one edge. */
-function InfoRow({ label, value }: { readonly label: string; readonly value: string }) {
-  return (
-    <View style={styles.row}>
-      <Text tone="mutedForeground">{label}</Text>
-      <Text numberOfLines={1} style={styles.value}>
-        {value}
-      </Text>
-    </View>
-  );
-}
+const avatarSize = 56;
+const rowHeight = 52;
 
 export function AccountScreen() {
   const { colors } = useTheme();
@@ -39,7 +30,7 @@ export function AccountScreen() {
       ) : user ? (
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.identity}>
-            <View style={[styles.avatar, { backgroundColor: colors.muted }]}>
+            <View style={[styles.avatar, { backgroundColor: colors.secondary }]}>
               <Text variant="heading" tone="mutedForeground">
                 {initials(user.name)}
               </Text>
@@ -51,17 +42,30 @@ export function AccountScreen() {
               </Text>
             </View>
           </View>
-          <View style={[styles.group, { borderColor: colors.border }]}>
-            <InfoRow label={m.settings_role()} value={roleLabel[user.role]()} />
+
+          {/* One group: facts first, the action last, split by hairlines inside only. */}
+          <View
+            style={[styles.group, { borderColor: colors.border, backgroundColor: colors.card }]}
+          >
+            <View style={[styles.row, { borderBottomColor: colors.border }, styles.divided]}>
+              <Text tone="mutedForeground">{m.settings_role()}</Text>
+              <Text>{roleLabel[user.role]()}</Text>
+            </View>
+            <Pressable
+              accessibilityRole="button"
+              onPress={async () => {
+                await authClient.signOut();
+                queryClient.clear();
+              }}
+              style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.muted }]}
+            >
+              <Text>{m.user_menu_sign_out()}</Text>
+              <Icon
+                name={{ ios: 'rectangle.portrait.and.arrow.right', android: 'logout' }}
+                tone="mutedForeground"
+              />
+            </Pressable>
           </View>
-          <Button
-            label={m.user_menu_sign_out()}
-            variant="secondary"
-            onPress={async () => {
-              await authClient.signOut();
-              queryClient.clear();
-            }}
-          />
         </ScrollView>
       ) : (
         <SignInPrompt />
@@ -69,8 +73,6 @@ export function AccountScreen() {
     </SafeAreaView>
   );
 }
-
-const avatarSize = 56;
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
@@ -87,12 +89,12 @@ const styles = StyleSheet.create({
   identityText: { flex: 1, gap: 2 },
   group: { borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.xxl, overflow: 'hidden' },
   row: {
-    minHeight: 52,
+    minHeight: rowHeight,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.lg,
     paddingHorizontal: spacing.lg,
   },
-  value: { flexShrink: 1, textAlign: 'right' },
+  divided: { borderBottomWidth: StyleSheet.hairlineWidth },
 });

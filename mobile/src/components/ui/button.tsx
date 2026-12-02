@@ -13,7 +13,11 @@ export function Button({ label, variant = 'primary', pending = false, disabled, 
   const { colors } = useTheme();
   const inactive = pending || Boolean(disabled);
   const rest =
-    variant === 'primary' ? colors.primary : variant === 'secondary' ? colors.muted : 'transparent';
+    variant === 'primary'
+      ? colors.primary
+      : variant === 'secondary'
+        ? colors.secondary
+        : 'transparent';
   const pressedBackground =
     variant === 'primary'
       ? colors.primaryPressed

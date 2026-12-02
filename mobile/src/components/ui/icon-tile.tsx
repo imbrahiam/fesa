@@ -3,7 +3,7 @@ import { radius, type ThemeColor, useTheme } from '@/core/theme';
 import { Icon, type IconName } from './icon';
 
 const tones = {
-  neutral: { wash: 'muted', glyph: 'mutedForeground' },
+  neutral: { wash: 'secondary', glyph: 'mutedForeground' },
   primary: { wash: 'primarySoft', glyph: 'primarySoftForeground' },
   success: { wash: 'successSoft', glyph: 'success' },
   warning: { wash: 'warningSoft', glyph: 'warning' },

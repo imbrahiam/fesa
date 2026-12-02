@@ -63,5 +63,5 @@ const styles = StyleSheet.create({
   },
   focused: { borderWidth: 1.5 },
   input: { flex: 1, minHeight: touchTarget, paddingHorizontal: spacing.md, fontSize: 16 },
-  multiline: { minHeight: 112, paddingTop: spacing.md, textAlignVertical: 'top' },
+  multiline: { minHeight: 96, paddingTop: spacing.md, textAlignVertical: 'top' },
 });

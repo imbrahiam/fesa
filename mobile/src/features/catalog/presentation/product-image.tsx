@@ -7,19 +7,21 @@ type Props = {
   readonly uri: string | null;
   /** Omit where the product name is already read beside the photo. */
   readonly label?: string;
-  /** Side in points; omit to fill the width as a square. */
+  /** Side in points; omit to fill the width. */
   readonly size?: number;
+  /** Width over height when filling the width. */
+  readonly aspectRatio?: number;
 };
 
 /** Product photos are drawn for white, so they sit on a white plate in both themes. */
-export function ProductImage({ uri, label, size }: Props) {
+export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
   const { colors } = useTheme();
   const corner = size !== undefined && size < 96 ? radius.lg : radius.xxl;
   return (
     <View
       style={[
         styles.plate,
-        size === undefined ? styles.fill : { width: size, height: size },
+        size === undefined ? { width: '100%', aspectRatio } : { width: size, height: size },
         { borderRadius: corner, backgroundColor: colors.plate, borderColor: colors.border },
       ]}
     >
@@ -46,6 +48,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  fill: { width: '100%', aspectRatio: 1 },
   image: { width: '86%', height: '86%' },
 });

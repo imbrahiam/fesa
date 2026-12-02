@@ -23,7 +23,7 @@ export function CatalogScreen() {
 
   const header = (
     <View style={styles.header}>
-      <ScreenHeader title={m.catalog_title()} subtitle={m.catalog_subtitle()} />
+      <ScreenHeader title={m.catalog_title()} />
       <SearchField
         label={m.catalog_search_label()}
         clearLabel={m.mobile_search_clear()}

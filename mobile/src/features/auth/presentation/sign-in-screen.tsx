@@ -107,7 +107,7 @@ export function SignInScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: spacing.lg, paddingTop: spacing.xxl, gap: spacing.lg },
+  content: { padding: spacing.lg, gap: spacing.lg },
   intro: { gap: spacing.sm, marginBottom: spacing.sm },
   logo: { width: 48, height: 48, marginBottom: spacing.md },
 });
