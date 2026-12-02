@@ -16,18 +16,19 @@ Semana 3") es el PR que creó `mobile/`; su título en `main` lleva ese texto.
 
 ## Contenido de la ficha, sección por sección
 
-Copiar el texto en la tabla correspondiente del Word. Lo que está entre corchetes lo completa Luis.
+Copiar el texto en la tabla correspondiente del Word. Los espacios en blanco (`____`) son de la
+clínica y se llenan ese día o justo después; todo lo demás ya está listo.
 
 ### 1. Datos del equipo
 
-| Campo                                 | Valor                                                                                                                         |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Nombre del proyecto                   | Plataforma de Gestión Comercial y Pedidos para FESA, SRL (aplicación móvil y panel web)                                       |
-| Nombre del equipo                     | FESA Digital (Grupo A)                                                                                                        |
-| Integrantes presentes                 | Brahiam Isaí Montero Santillán, Luis Margarin, Oliver Leo, Enderson Estrella (con matrícula, como en la ficha de la Semana 2) |
-| Fecha de la sesión                    | [fecha de la clínica]                                                                                                         |
-| Facilitador o experto invitado        | [nombre del experto]                                                                                                          |
-| Stack tecnológico definido (Semana 2) | Web: React + TypeScript (TanStack Start sobre Vite), Node.js + TypeScript, PostgreSQL (Neon), Git + GitHub y Trello, Vercel   |
+| Campo                                 | Valor                                                                                                                        |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Nombre del proyecto                   | Plataforma de Gestión Comercial y Pedidos para FESA, SRL (aplicación móvil y panel web)                                      |
+| Nombre del equipo                     | FESA Digital (Grupo A)                                                                                                       |
+| Integrantes presentes                 | Brahiam Isaí Montero Santillán (100093435), Luis Margarin (100076383), Oliver Leo (100070779), Enderson Estrella (100071565) |
+| Fecha de la sesión                    | ____                                                                                                                         |
+| Facilitador o experto invitado        | ____                                                                                                                         |
+| Stack tecnológico definido (Semana 2) | Web: React + TypeScript (TanStack Start sobre Vite), Node.js + TypeScript, PostgreSQL (Neon), Git + GitHub y Trello, Vercel  |
 
 ### 2. Resumen de la exposición (llenar antes de exponer; guion de 5 minutos)
 
@@ -93,21 +94,23 @@ Copiar el texto en la tabla correspondiente del Word. Lo que está entre corchet
 
 ### 3. Diagnóstico recibido (durante o justo después de la clínica)
 
-Una fila por criterio. Anotar lo que diga el experto con sus palabras, el color que el equipo le
-asigna y una nota de qué se hará.
+Se llena con lo que diga el experto, con sus palabras. Semáforo: 🟢 adecuado, 🟡 con ajustes, 🔴 a
+replantear. Si algo queda en 🟡 o 🔴, el ajuste va en la sección 4.
 
-| Criterio               | Qué preguntar o escuchar                                         | Nota del equipo sugerida si es 🟡 o 🔴                          |
-| ---------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------- |
-| Viabilidad técnica     | ¿Expo + Node + PostgreSQL es adecuado? ¿Riesgo con React Native? | Se reutiliza el servidor; la app ya compila y corre en Expo Go. |
-| Realismo del alcance   | ¿15 historias caben en 8 semanas?                                | Prioridad MoSCoW; reportes y registro pueden pasar a una v2.    |
-| Coherencia del backlog | ¿Las historias son claras y priorizadas?                         | Criterios de aceptación por historia en `docs/backlog.md`.      |
-| Riesgos identificados  | ¿Faltan riesgos?                                                 | Curva de React Native, disponibilidad de FESA, push.            |
-| Arquitectura propuesta | ¿Clean por módulos es demasiado o adecuado?                      | Tres capas simples por módulo, sin inyección de dependencias.   |
-| Preparación del equipo | ¿Roles claros? ¿Compromiso?                                      | Responsables por capa y tablero con fechas.                     |
+| Criterio                                                  | Observación del experto | Semáforo | Notas del equipo |
+| --------------------------------------------------------- | ----------------------- | -------- | ---------------- |
+| Viabilidad técnica: ¿el stack es adecuado?                |                         |          |                  |
+| Realismo del alcance: ¿es alcanzable en 8 semanas?        |                         |          |                  |
+| Coherencia del backlog: ¿las HU son claras y priorizadas? |                         |          |                  |
+| Riesgos identificados: ¿el equipo reconoce sus riesgos?   |                         |          |                  |
+| Arquitectura propuesta: ¿es adecuada para el proyecto?    |                         |          |                  |
+| Preparación del equipo: ¿roles definidos? ¿compromiso?    |                         |          |                  |
 
-**Recomendaciones textuales:** copiar todo lo que diga el experto, aunque no encaje en la tabla.
+**Recomendaciones textuales del experto:** \_\_\_\_
 
 ### 4. Ajustes decididos
+
+Ya decididos antes de la clínica. Si el experto pide otro cambio, se agrega aquí.
 
 **4.1 Stack:** ¿Mantienen el stack? **Parcialmente.**
 
@@ -143,31 +146,88 @@ asigna y una nota de qué se hará.
   del proyecto (GitHub Projects).
   Luis: calidad (pruebas en móvil), documentación, servidor de pruebas y APK.
 
-### 5. Aprendizajes (cada integrante)
+### 5. Aprendizajes de las charlas técnicas (cada integrante)
 
-Cada quien responde las cuatro preguntas con lo que escuchó (tarea EQ-02) y se las envía a Luis.
-Integrante 1: Brahiam Montero · 2: Enderson Estrella · 3: Oliver Leo · 4: Luis Margarin. La fila
-del integrante 5 queda "No aplica (equipo de 4)".
+Cada quien responde con lo que escuchó en las charlas y se lo envía a Luis antes del 12 dic
+(tarea EQ-02). Respuestas individuales, en primera persona.
+
+**Integrante 1: Brahiam Isaí Montero Santillán**
+
+- De la charla de arquitectura, ¿qué aprendiste? \_\_\_\_
+- De la charla de buenas prácticas, ¿qué aplicarás en tu código? \_\_\_\_
+- De los errores comunes presentados, ¿cuál crees que podría afectar a tu equipo? \_\_\_\_
+- ¿Qué te llevas de la clínica técnica en general? \_\_\_\_
+
+**Integrante 2: Enderson Estrella**
+
+- De la charla de arquitectura, ¿qué aprendiste? \_\_\_\_
+- De la charla de buenas prácticas, ¿qué aplicarás en tu código? \_\_\_\_
+- De los errores comunes presentados, ¿cuál crees que podría afectar a tu equipo? \_\_\_\_
+- ¿Qué te llevas de la clínica técnica en general? \_\_\_\_
+
+**Integrante 3: Oliver Leo**
+
+- De la charla de arquitectura, ¿qué aprendiste? \_\_\_\_
+- De la charla de buenas prácticas, ¿qué aplicarás en tu código? \_\_\_\_
+- De los errores comunes presentados, ¿cuál crees que podría afectar a tu equipo? \_\_\_\_
+- ¿Qué te llevas de la clínica técnica en general? \_\_\_\_
+
+**Integrante 4: Luis Margarin**
+
+- De la charla de arquitectura, ¿qué aprendiste? \_\_\_\_
+- De la charla de buenas prácticas, ¿qué aplicarás en tu código? \_\_\_\_
+- De los errores comunes presentados, ¿cuál crees que podría afectar a tu equipo? \_\_\_\_
+- ¿Qué te llevas de la clínica técnica en general? \_\_\_\_
+
+**Integrante 5:** no aplica (equipo de 4 integrantes).
 
 ### 6. Compromisos para la Semana 4
 
-| #   | Tarea                                                          | Responsable | Fecha límite |
-| --- | -------------------------------------------------------------- | ----------- | ------------ |
-| 1   | Actualizar backlog con los ajustes acordados (GitHub Projects) | Oliver      | 6 dic        |
-| 2   | Crear/ajustar repositorio con la estructura definida           | Brahiam     | 2 dic ☑      |
-| 3   | Documentar la arquitectura final del proyecto                  | Luis        | 13 dic       |
-| 4   | Leer material de Moodle sobre diseño de base de datos          | Todos       | 9 dic        |
-| 5   | Estados y transiciones de una solicitud                        | Enderson    | 8 dic        |
-| 6   | Diagrama ER, diccionario de datos y script de la base          | Oliver      | 12 dic       |
-| 7   | Prototipo navegable e inventario de pantallas                  | Brahiam     | 12 dic       |
+| #   | Tarea                                                          | Responsable | Fecha límite | ¿Completado? |
+| --- | -------------------------------------------------------------- | ----------- | ------------ | ------------ |
+| 1   | Actualizar backlog con los ajustes acordados (GitHub Projects) | Oliver      | 6 dic        | ☐            |
+| 2   | Crear/ajustar repositorio con la estructura definida           | Brahiam     | 2 dic        | ☑            |
+| 3   | Documentar la arquitectura final del proyecto                  | Luis        | 13 dic       | ☐            |
+| 4   | Leer material de Moodle sobre diseño de base de datos          | Todos       | 9 dic        | ☐            |
+| 5   | Definir estados y transiciones de una solicitud                | Enderson    | 8 dic        | ☐            |
+| 6   | Diagrama ER, diccionario de datos y script de la base          | Oliver      | 12 dic       | ☐            |
+| 7   | Prototipo navegable e inventario de pantallas                  | Brahiam     | 12 dic       | ☐            |
 
-Firmas: los cuatro integrantes, con fecha.
+Marcar ☑ al entregar la ficha lo que ya esté hecho.
 
-### 7. Notas adicionales
+**Firma de compromiso del equipo:**
 
-Lo que el experto deje por escrito o cualquier observación que no cupo arriba. Si no hubo, escribir
-"Sin notas adicionales".
+| Integrante                     | Firma | Fecha |
+| ------------------------------ | ----- | ----- |
+| Brahiam Isaí Montero Santillán |       |       |
+| Enderson Estrella              |       |       |
+| Oliver Leo                     |       |       |
+| Luis Margarin                  |       |       |
 
-### 8. Lista de verificación
+### 7. Notas adicionales de la clínica
 
-Marcar cada casilla al terminar. Las firmas van en la sección 6 y en "Aprobación del equipo".
+\_\_\_\_ (si no hubo, escribir "Sin notas adicionales").
+
+### 8. Lista de verificación antes de entregar
+
+- [ ] Sección 1: datos del equipo completos (fecha y facilitador incluidos).
+- [ ] Sección 2: resumen de la exposición completo.
+- [ ] Sección 3: diagnóstico registrado con semáforo y notas.
+- [ ] Sección 4: ajustes decididos (stack, alcance, arquitectura, roles).
+- [ ] Sección 5: aprendizajes de los 4 integrantes (mínimo 3).
+- [ ] Sección 6: compromisos con responsables y fechas.
+- [ ] Sección 7: notas adicionales (si aplica).
+- [ ] Backlog actualizado adjunto: `docs/backlog.md` en PDF y captura del tablero.
+- [ ] Ficha firmada por los 4 integrantes (sección 6 y aprobación).
+- [ ] Ficha completa, organizada y sin errores de ortografía.
+
+### Aprobación del equipo
+
+| Integrante                     | Firma |
+| ------------------------------ | ----- |
+| Brahiam Isaí Montero Santillán |       |
+| Enderson Estrella              |       |
+| Oliver Leo                     |       |
+| Luis Margarin                  |       |
+
+En la fila del integrante 5 de ambas tablas del Word: "No aplica".

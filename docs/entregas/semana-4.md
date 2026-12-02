@@ -10,64 +10,330 @@
 | 4. Prototipo navegable (APK o enlace al proyecto)       | Brahiam, Luis | BR-01, LU-03 | 14 dic              |
 | 5. Enlace al repositorio con los commits de la semana   | Brahiam       | BR-02        | 15 dic              |
 
-Las tareas completas están en [`../tareas.md`](../tareas.md).
+Las tareas completas están en [`../tareas.md`](../tareas.md). Abajo está el contenido de cada sección
+de la ficha, en el orden que pide el enunciado. Las tablas `customers`, `requests`, `request_items`,
+`request_status_history` y `push_tokens` son el modelo propuesto: Oliver lo valida, lo ajusta con las
+reglas de Enderson (EN-02, `docs/reglas-de-negocio.md`) y lo crea en `src/server/db/schema.ts`. Si
+cambia algo al implementarlo, se corrige también aquí. Los espacios `____` se llenan al terminar.
 
-## Base de datos (Oliver)
+---
 
-Ya existen en `src/server/db/schema.ts`: `categories`, `products`, `users`, `sessions`, `accounts` y
-`verifications`. Falta lo que piden las historias de solicitudes, clientes y avisos. Modelo propuesto
-para partir (Oliver lo valida y lo ajusta con las reglas de EN-02):
+## 1. Mapeo de historias de usuario a entidades
 
-| Tabla                    | Atributos principales                                                                                                           | Historias           |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `customers`              | id, business_name, tax_id (RNC, único), phone, address, city, active, created_at                                                | HU-14               |
-| `users` (cambio)         | customer_id → customers, nulo para personal de FESA                                                                             | HU-01, HU-08        |
-| `requests`               | id, reference (única), customer_id → customers, created_by → users, type (quote/order), status, comment, created_at, updated_at | HU-06, HU-07, HU-08 |
-| `request_items`          | id, request_id → requests, product_id → products, product_name, reference_price, quantity (> 0); único (request_id, product_id) | HU-06               |
-| `request_status_history` | id, request_id → requests, from_status, to_status, changed_by → users, note, created_at (solo inserción)                        | HU-09, HU-12        |
-| `push_tokens`            | id, user_id → users, token (único), platform, created_at                                                                        | HU-10               |
+| Historia | Qué necesita guardar                                          | Entidades                                        |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------ |
+| HU-01    | Usuario, contraseña cifrada y sesión abierta                  | users, accounts, sessions                        |
+| HU-02    | Crear el usuario y su contraseña; verificar el correo         | users, accounts, verifications                   |
+| HU-03    | Rol de cada usuario                                           | users (role)                                     |
+| HU-04    | Productos con nombre, código y categoría                      | products, categories                             |
+| HU-05    | Foto, descripción, disponibilidad y precio de referencia      | products                                         |
+| HU-06    | Solicitud con tipo, comentario y varias líneas con cantidades | requests, request_items, products                |
+| HU-07    | Referencia única por solicitud                                | requests (reference)                             |
+| HU-08    | Solicitudes de la empresa del cliente con su estado           | requests, customers, users                       |
+| HU-09    | Cada cambio de estado con quién y cuándo                      | request_status_history, users                    |
+| HU-10    | Dispositivos del usuario a los que se envía el aviso          | push_tokens, users                               |
+| HU-11    | Solicitudes pendientes buscables por referencia o cliente     | requests, customers                              |
+| HU-12    | Nuevo estado y observación                                    | requests (status), request_status_history (note) |
+| HU-13    | Alta, edición y baja lógica de productos                      | products (active), categories                    |
+| HU-14    | Empresas cliente y sus usuarios                               | customers, users (customer_id)                   |
+| HU-15    | Conteo por estado y por fecha                                 | requests (status, created_at)                    |
 
-**Relaciones:** un cliente tiene muchos usuarios y muchas solicitudes; una solicitud tiene muchas
-líneas y muchos cambios de estado; un producto aparece en muchas líneas; una categoría tiene muchos
-productos; un usuario tiene muchos tokens de aviso.
+## 2. Diagrama entidad-relación
 
-**Normalización (para la ficha):** 1FN: cada línea de producto es una fila de `request_items`, no
-una lista dentro de `requests`. 2FN: los datos del cliente viven en `customers` y no se repiten en
-cada solicitud. 3FN: el nombre de la categoría vive en `categories`, no en `products`. Se guarda a
-propósito el nombre y precio del producto en `request_items`: es el valor histórico del momento de la
-solicitud, no una copia redundante (si el catálogo cambia, la solicitud no se reescribe).
+El diagrama se entrega aparte como `EquipoA_DiagramaER.png` o PDF (dbdiagram.io, Draw.io o a mano). Debe
+mostrar las 11 tablas, sus atributos principales (PK, FK y los de negocio) y la cardinalidad de cada
+relación:
 
-**Script:** la migración que genera `pnpm db:generate` en `drizzle/` es el script de creación. Para
-Moodle se entregan esos `.sql` (o la salida de `docker compose exec db pg_dump -U fesa --schema-only fesa`)
-y una captura de `pnpm db:migrate` y `pnpm db:seed` sin errores. El seed debe dejar al menos 3 filas
-en **cada** tabla, incluidas `sessions` y `verifications` (o explicar en la ficha que las administra
-Better Auth y mostrar las 3 filas tras iniciar sesión con los tres usuarios de prueba).
+| Relación                                    | Cardinalidad | Lectura                                                        |
+| ------------------------------------------- | ------------ | -------------------------------------------------------------- |
+| categories → products                       | 1 : N        | Una categoría agrupa muchos productos; un producto, una sola   |
+| customers → users                           | 1 : N        | Una empresa tiene muchos usuarios; el personal de FESA ninguna |
+| customers → requests                        | 1 : N        | Una empresa hace muchas solicitudes                            |
+| users → requests (created_by)               | 1 : N        | Un usuario crea muchas solicitudes                             |
+| requests → request_items                    | 1 : N        | Una solicitud tiene una o más líneas                           |
+| products → request_items                    | 1 : N        | Un producto aparece en muchas líneas                           |
+| requests → request_status_history           | 1 : N        | Una solicitud tiene muchos cambios de estado                   |
+| users → request_status_history (changed_by) | 1 : N        | Un usuario registra muchos cambios                             |
+| users → push_tokens                         | 1 : N        | Un usuario puede tener varios teléfonos                        |
+| users → sessions                            | 1 : N        | Un usuario puede tener varias sesiones abiertas                |
+| users → accounts                            | 1 : N        | Un usuario tiene una forma de ingreso por proveedor            |
 
-## Prototipo (Brahiam)
+`verifications` no tiene relaciones: guarda códigos temporales por correo.
 
-Ya funciona en `mobile/` con navegación real (Expo Router):
+Referencia para dibujarlo (se ve como diagrama en GitHub):
 
-| Pantalla            | Ruta                   | Tipo               | Tablas que usa                   |
-| ------------------- | ---------------------- | ------------------ | -------------------------------- |
-| Catálogo            | `/` (pestaña)          | Lista con búsqueda | products, categories             |
-| Detalle de producto | `/product/[productId]` | Detalle            | products, categories             |
-| Inicio de sesión    | `/sign-in`             | **Formulario**     | users, accounts, sessions        |
-| Nueva solicitud     | `/requests/new`        | **Formulario**     | requests, request_items          |
-| Mis solicitudes     | `/requests` (pestaña)  | Lista              | requests, request_status_history |
-| Cuenta              | `/account` (pestaña)   | Perfil             | users, customers                 |
+```mermaid
+erDiagram
+  categories ||--o{ products : agrupa
+  customers ||--o{ users : emplea
+  customers ||--o{ requests : hace
+  users ||--o{ requests : crea
+  requests ||--|{ request_items : contiene
+  products ||--o{ request_items : aparece_en
+  requests ||--o{ request_status_history : registra
+  users ||--o{ request_status_history : cambia
+  users ||--o{ push_tokens : recibe
+  users ||--o{ sessions : abre
+  users ||--o{ accounts : ingresa_con
+```
 
-**Mapa de navegación:** Pestañas (Catálogo · Solicitudes · Cuenta) → Catálogo → Detalle → (sin
-sesión) Inicio de sesión → Detalle → Nueva solicitud → Confirmación → Mis solicitudes.
+## 3. Diccionario de datos
 
-**Componentes reutilizables** (`mobile/src/components/ui`): `Text`, `Button` (con estado de envío),
-`TextField` (etiqueta, ayuda y error), `Chip` (filtros y opciones), `StateView` (cargando, vacío y
-error). Por módulo: `ProductRow`, `SignInPrompt`.
+Todas las tablas usan PostgreSQL. `created_at` y `updated_at` son `timestamptz` con valor por defecto
+`now()`. PK = clave primaria, FK = clave foránea, UQ = único.
 
-**Cómo verlo:** ver "Empezar" en el [`README`](../../README.md). Para Moodle: APK de LU-03 o el enlace
-al repositorio con esas instrucciones.
+**categories**: categorías del catálogo.
 
-## Validación cruzada (Luis, con Oliver y Brahiam)
+| Columna | Tipo         | Nulo | Clave | Restricción / valor por defecto | Descripción                    |
+| ------- | ------------ | ---- | ----- | ------------------------------- | ------------------------------ |
+| id      | integer      | No   | PK    | identidad generada              | Identificador                  |
+| slug    | varchar(60)  | No   | UQ    |                                 | Nombre corto para la URL       |
+| name    | varchar(100) | No   |       |                                 | Nombre visible de la categoría |
 
-Recorrer la tabla de pantallas: cada tabla que una pantalla usa debe existir en el diagrama ER, y
-cada tabla del ER debe tener al menos una pantalla o proceso que la use (`push_tokens` la usa el
-aviso de HU-10, `verifications` la usa Better Auth). Anotar cualquier diferencia en la ficha.
+**products**: productos del catálogo.
+
+| Columna         | Tipo          | Nulo | Clave | Restricción / valor por defecto                   | Descripción                               |
+| --------------- | ------------- | ---- | ----- | ------------------------------------------------- | ----------------------------------------- |
+| id              | integer       | No   | PK    | identidad generada                                | Identificador                             |
+| sku             | varchar(40)   | No   | UQ    |                                                   | Código del producto                       |
+| name            | varchar(150)  | No   |       | índice                                            | Nombre                                    |
+| description     | text          | No   |       | `''`                                              | Descripción                               |
+| category_id     | integer       | No   | FK    | → categories.id; índice                           | Categoría                                 |
+| reference_price | numeric(12,2) | No   |       | `>= 0`                                            | Precio de referencia (lo confirma ventas) |
+| image_key       | text          | Sí   |       |                                                   | Ruta de la foto en el almacenamiento      |
+| availability    | enum          | No   |       | `available`, `limited`, `on_request`; `available` | Disponibilidad                            |
+| active          | boolean       | No   |       | `true`                                            | Falso = desactivado (no se borra)         |
+| created_at      | timestamptz   | No   |       | `now()`                                           | Fecha de alta                             |
+| updated_at      | timestamptz   | No   |       | `now()`, se actualiza al editar                   | Última modificación                       |
+
+**customers** (nueva): empresas cliente de FESA.
+
+| Columna       | Tipo         | Nulo | Clave | Restricción / valor por defecto  | Descripción                   |
+| ------------- | ------------ | ---- | ----- | -------------------------------- | ----------------------------- |
+| id            | integer      | No   | PK    | identidad generada               | Identificador                 |
+| business_name | varchar(150) | No   |       |                                  | Razón social                  |
+| tax_id        | varchar(11)  | No   | UQ    | solo dígitos (RNC 9 o cédula 11) | RNC de la empresa             |
+| phone         | varchar(20)  | Sí   |       |                                  | Teléfono de contacto          |
+| address       | text         | Sí   |       |                                  | Dirección de entrega          |
+| city          | varchar(80)  | Sí   |       |                                  | Ciudad o provincia            |
+| active        | boolean      | No   |       | `true`                           | Falso = ya no puede solicitar |
+| created_at    | timestamptz  | No   |       | `now()`                          | Fecha de registro             |
+
+**users**: personas que ingresan (clientes y personal de FESA). Forma definida por Better Auth.
+
+| Columna        | Tipo         | Nulo | Clave | Restricción / valor por defecto          | Descripción                                |
+| -------------- | ------------ | ---- | ----- | ---------------------------------------- | ------------------------------------------ |
+| id             | text         | No   | PK    | generado por Better Auth                 | Identificador                              |
+| name           | varchar(120) | No   |       |                                          | Nombre completo                            |
+| email          | varchar(254) | No   | UQ    |                                          | Correo para ingresar                       |
+| email_verified | boolean      | No   |       | `false`                                  | Correo verificado                          |
+| image          | text         | Sí   |       |                                          | Foto de perfil                             |
+| role           | enum         | No   |       | `customer`, `sales`, `admin`; `customer` | Rol que define los módulos                 |
+| customer_id    | integer      | Sí   | FK    | → customers.id (nueva)                   | Empresa del cliente; nulo para el personal |
+| created_at     | timestamptz  | No   |       | `now()`                                  | Fecha de alta                              |
+| updated_at     | timestamptz  | No   |       | `now()`, se actualiza al editar          | Última modificación                        |
+
+**sessions**: sesiones abiertas (web y teléfono).
+
+| Columna    | Tipo        | Nulo | Clave | Restricción / valor por defecto     | Descripción             |
+| ---------- | ----------- | ---- | ----- | ----------------------------------- | ----------------------- |
+| id         | text        | No   | PK    |                                     | Identificador           |
+| user_id    | text        | No   | FK    | → users.id, se borra con el usuario | Dueño de la sesión      |
+| token      | text        | No   | UQ    |                                     | Token de la sesión      |
+| expires_at | timestamptz | No   |       |                                     | Vencimiento             |
+| ip_address | text        | Sí   |       |                                     | IP desde donde se abrió |
+| user_agent | text        | Sí   |       |                                     | Navegador o app         |
+| created_at | timestamptz | No   |       | `now()`                             | Inicio                  |
+| updated_at | timestamptz | No   |       | `now()`                             | Última renovación       |
+
+**accounts**: formas de ingreso de cada usuario (con contraseña, `provider_id = credential`).
+
+| Columna                  | Tipo        | Nulo | Clave | Restricción / valor por defecto     | Descripción                         |
+| ------------------------ | ----------- | ---- | ----- | ----------------------------------- | ----------------------------------- |
+| id                       | text        | No   | PK    |                                     | Identificador                       |
+| user_id                  | text        | No   | FK    | → users.id, se borra con el usuario | Usuario                             |
+| account_id               | text        | No   | UQ\*  | \*único junto con provider_id       | Identificador en el proveedor       |
+| provider_id              | text        | No   | UQ\*  |                                     | Proveedor (`credential`)            |
+| password                 | text        | Sí   |       | cifrada, nunca en texto plano       | Contraseña cifrada                  |
+| access_token             | text        | Sí   |       |                                     | Token de un proveedor externo       |
+| refresh_token            | text        | Sí   |       |                                     | Token de renovación                 |
+| id_token                 | text        | Sí   |       |                                     | Token de identidad                  |
+| access_token_expires_at  | timestamptz | Sí   |       |                                     | Vencimiento del token de acceso     |
+| refresh_token_expires_at | timestamptz | Sí   |       |                                     | Vencimiento del token de renovación |
+| scope                    | text        | Sí   |       |                                     | Permisos concedidos                 |
+| created_at               | timestamptz | No   |       | `now()`                             | Alta                                |
+| updated_at               | timestamptz | No   |       | `now()`                             | Última modificación                 |
+
+**verifications**: códigos temporales (verificar correo, recuperar contraseña).
+
+| Columna    | Tipo        | Nulo | Clave | Restricción / valor por defecto | Descripción             |
+| ---------- | ----------- | ---- | ----- | ------------------------------- | ----------------------- |
+| id         | text        | No   | PK    |                                 | Identificador           |
+| identifier | text        | No   |       | índice                          | Correo al que pertenece |
+| value      | text        | No   |       |                                 | Código                  |
+| expires_at | timestamptz | No   |       |                                 | Vencimiento             |
+| created_at | timestamptz | No   |       | `now()`                         | Alta                    |
+| updated_at | timestamptz | No   |       | `now()`                         | Última modificación     |
+
+**requests** (nueva): solicitudes de cotización o pedido.
+
+| Columna     | Tipo        | Nulo | Clave | Restricción / valor por defecto             | Descripción                  |
+| ----------- | ----------- | ---- | ----- | ------------------------------------------- | ---------------------------- |
+| id          | integer     | No   | PK    | identidad generada                          | Identificador                |
+| reference   | varchar(20) | No   | UQ    | formato de EN-02, p. ej. `COT-2026-0001`    | Referencia que ve el cliente |
+| customer_id | integer     | No   | FK    | → customers.id; índice                      | Empresa que solicita         |
+| created_by  | text        | No   | FK    | → users.id                                  | Usuario que la envió         |
+| type        | enum        | No   |       | `quote`, `order`                            | Cotización o pedido          |
+| status      | enum        | No   |       | estados de EN-02; inicial `pending`; índice | Estado actual                |
+| comment     | text        | Sí   |       | máximo 500 caracteres                       | Comentario del cliente       |
+| created_at  | timestamptz | No   |       | `now()`                                     | Fecha de envío               |
+| updated_at  | timestamptz | No   |       | `now()`, se actualiza al cambiar            | Último cambio                |
+
+**request_items** (nueva): líneas de producto de cada solicitud.
+
+| Columna         | Tipo          | Nulo | Clave | Restricción / valor por defecto           | Descripción                                  |
+| --------------- | ------------- | ---- | ----- | ----------------------------------------- | -------------------------------------------- |
+| id              | integer       | No   | PK    | identidad generada                        | Identificador                                |
+| request_id      | integer       | No   | FK    | → requests.id, se borra con la solicitud  | Solicitud                                    |
+| product_id      | integer       | No   | FK    | → products.id; único junto con request_id | Producto                                     |
+| product_name    | varchar(150)  | No   |       |                                           | Nombre del producto al momento de solicitar  |
+| reference_price | numeric(12,2) | No   |       | `>= 0`                                    | Precio de referencia al momento de solicitar |
+| quantity        | integer       | No   |       | `> 0` y `<= 100000`                       | Cantidad pedida                              |
+
+**request_status_history** (nueva): cada cambio de estado. Solo se insertan filas, nunca se editan.
+
+| Columna     | Tipo        | Nulo | Clave | Restricción / valor por defecto | Descripción           |
+| ----------- | ----------- | ---- | ----- | ------------------------------- | --------------------- |
+| id          | integer     | No   | PK    | identidad generada              | Identificador         |
+| request_id  | integer     | No   | FK    | → requests.id; índice           | Solicitud             |
+| from_status | enum        | Sí   |       | nulo en el registro inicial     | Estado anterior       |
+| to_status   | enum        | No   |       |                                 | Estado nuevo          |
+| changed_by  | text        | No   | FK    | → users.id                      | Quién hizo el cambio  |
+| note        | text        | Sí   |       | máximo 500 caracteres           | Observación de ventas |
+| created_at  | timestamptz | No   |       | `now()`                         | Cuándo se hizo        |
+
+**push_tokens** (nueva): teléfonos a los que se envían avisos.
+
+| Columna    | Tipo        | Nulo | Clave | Restricción / valor por defecto     | Descripción             |
+| ---------- | ----------- | ---- | ----- | ----------------------------------- | ----------------------- |
+| id         | integer     | No   | PK    | identidad generada                  | Identificador           |
+| user_id    | text        | No   | FK    | → users.id, se borra con el usuario | Dueño del teléfono      |
+| token      | text        | No   | UQ    |                                     | Token de avisos de Expo |
+| platform   | enum        | No   |       | `android`, `ios`                    | Sistema del teléfono    |
+| created_at | timestamptz | No   |       | `now()`                             | Registro                |
+
+## 4. Verificación de normalización
+
+| Forma | Regla                                                         | Cómo la cumple el modelo                                                                                                                          |
+| ----- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1FN   | Valores atómicos, sin listas ni grupos repetidos en una celda | Cada producto de una solicitud es una fila de `request_items`, no una lista dentro de `requests`.                                                 |
+| 2FN   | Cada atributo depende de toda la clave                        | Todas las tablas tienen clave simple (`id`); en `request_items` la cantidad depende de la línea completa.                                         |
+| 3FN   | Sin dependencias transitivas entre atributos no clave         | Los datos de la empresa viven en `customers` y no se repiten en cada solicitud; el nombre de la categoría vive en `categories`, no en `products`. |
+
+**Excepción a propósito:** `request_items` guarda `product_name` y `reference_price`. No es redundancia:
+es el valor histórico del momento de la solicitud. Si el catálogo cambia después, la solicitud no se
+reescribe.
+
+## 5. Script de creación de la base de datos
+
+- **Cómo se crea:** el esquema está en `src/server/db/schema.ts`; `pnpm db:generate` escribe el SQL
+  en `drizzle/` y `pnpm db:migrate` lo aplica. `pnpm db:seed` carga los datos de prueba.
+- **Qué se entrega:** los archivos `.sql` de `drizzle/` (o la salida de
+  `docker compose exec db pg_dump -U fesa --schema-only fesa`) y una captura de `pnpm db:migrate` y
+  `pnpm db:seed` sin errores.
+- **Datos de prueba:** al menos 3 filas en cada una de las 11 tablas. Mostrarlo con una consulta como
+  `SELECT 'requests', count(*) FROM requests UNION ALL ...`. `sessions` se llena al iniciar sesión con
+  los tres usuarios de prueba; `verifications` y `push_tokens` las carga el seed.
+- **En la ficha:** pegar un fragmento del SQL (una tabla con sus restricciones) y la captura.
+
+## 6. Inventario de pantallas
+
+| Pantalla               | Canal | Historias    | Entidades que muestra o modifica                | Estado       |
+| ---------------------- | ----- | ------------ | ----------------------------------------------- | ------------ |
+| Catálogo               | App   | HU-04        | products, categories                            | Implementada |
+| Detalle de producto    | App   | HU-05        | products, categories                            | Implementada |
+| Inicio de sesión       | App   | HU-01        | users, accounts, sessions                       | Implementada |
+| Nueva solicitud        | App   | HU-06, HU-07 | requests, request_items                         | Implementada |
+| Mis solicitudes        | App   | HU-08        | requests                                        | Implementada |
+| Cuenta                 | App   | HU-01, HU-14 | users (y customers cuando exista)               | Implementada |
+| Detalle de solicitud   | App   | HU-09        | requests, request_items, request_status_history | Sprint 2     |
+| Crear cuenta           | App   | HU-02        | users, accounts, verifications                  | Sprint 3     |
+| Solicitudes pendientes | Web   | HU-11, HU-12 | requests, customers, request_status_history     | Sprint 2     |
+| Productos              | Web   | HU-13        | products, categories                            | Sprint 3     |
+| Clientes y usuarios    | Web   | HU-03, HU-14 | customers, users                                | Sprint 3     |
+| Reportes               | Web   | HU-15        | requests                                        | Sprint 4     |
+
+## 7. Mapa de navegación
+
+App (barra inferior con tres pestañas: **Catálogo · Solicitudes · Cuenta**):
+
+```text
+Catálogo ──► Detalle de producto ──► (sin sesión) Inicio de sesión ──► Detalle de producto
+                    │
+                    └──► (con sesión) Nueva solicitud ──► Confirmación con referencia ──► Mis solicitudes
+Solicitudes ──► (sin sesión) Inicio de sesión
+            └──► (con sesión) Mis solicitudes ──► Detalle de solicitud (Sprint 2)
+Cuenta ──► (sin sesión) Inicio de sesión
+       └──► (con sesión) Datos del usuario ──► Cerrar sesión
+```
+
+Redibujarlo como diagrama (Draw.io o Figma) para la ficha. Las rutas reales están en `mobile/src/app/`.
+
+## 8. Descripción de las pantallas implementadas
+
+| Pantalla            | Ruta                   | Qué hace                                                                                                                                          |
+| ------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catálogo            | `/` (pestaña)          | Lista los productos con foto, precio y disponibilidad; busca por nombre o código y filtra por categoría; botón "Cargar más" al final de la lista. |
+| Detalle de producto | `/product/[productId]` | Foto grande, descripción, código, disponibilidad y precio de referencia; botón para solicitar.                                                    |
+| Inicio de sesión    | `/sign-in`             | **Formulario** de correo y contraseña con validación y mensaje de error; guarda la sesión de forma segura.                                        |
+| Nueva solicitud     | `/requests/new`        | **Formulario**: tipo (cotización o pedido), producto, cantidad y comentario, con validación; muestra la referencia al enviar.                     |
+| Mis solicitudes     | `/requests` (pestaña)  | Lista de solicitudes del cliente; si no hay, invita a ir al catálogo.                                                                             |
+| Cuenta              | `/account` (pestaña)   | Nombre, correo y rol del usuario; cerrar sesión.                                                                                                  |
+
+Las seis funcionan en modo claro y oscuro. Para la ficha: una captura de cada una (Expo Go o el APK).
+El envío de la solicitud y la lista se conectan a la base cuando Enderson publique la API (Sprint 1).
+
+## 9. Componentes reutilizables
+
+| Componente     | Ubicación                                  | Uso                                                     |
+| -------------- | ------------------------------------------ | ------------------------------------------------------- |
+| `Text`         | `mobile/src/components/ui`                 | Textos con la escala tipográfica y los colores del tema |
+| `Button`       | `mobile/src/components/ui`                 | Acción principal y secundaria, con estado de envío      |
+| `TextField`    | `mobile/src/components/ui`                 | Campo con etiqueta, ayuda y mensaje de error            |
+| `Chip`         | `mobile/src/components/ui`                 | Filtros del catálogo y opciones del formulario          |
+| `StateView`    | `mobile/src/components/ui`                 | Estados de cargando, vacío y error                      |
+| `ProductRow`   | `mobile/src/features/catalog/presentation` | Fila de producto en el catálogo                         |
+| `SignInPrompt` | `mobile/src/features/auth/presentation`    | Invitación a iniciar sesión en pestañas privadas        |
+
+Los colores, espacios y tamaños vienen de un solo archivo de tema (`mobile/src/core/theme.ts`).
+
+## 10. Validación cruzada entre la base de datos y el prototipo
+
+| Comprobación                                        | Resultado                                                                                                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cada pantalla usa solo tablas que existen en el ER  | Sí: ver la columna "Entidades" del inventario (sección 6).                                                                                              |
+| Cada tabla del ER tiene una pantalla o proceso      | Sí. `verifications` la usa el registro (HU-02) y la recuperación de contraseña; `push_tokens`, el aviso de HU-10 al iniciar sesión en el teléfono.      |
+| Cada campo de los formularios tiene una columna     | Inicio de sesión → users.email, accounts.password. Nueva solicitud → requests.type, request_items.product_id, request_items.quantity, requests.comment. |
+| Las validaciones del formulario coinciden con la BD | Cantidad entera > 0 y ≤ 100 000 (`quantity`); comentario ≤ 500 caracteres (`comment`).                                                                  |
+| Diferencias encontradas                             | ____ (anotar las que aparezcan al implementar; si no hay, "Ninguna").                                                                                   |
+
+## 11. Lista de verificación y firmas
+
+- [ ] Mapeo de historias a entidades completo.
+- [ ] Diagrama ER con entidades, atributos principales y cardinalidad (imagen o PDF aparte).
+- [ ] Diccionario de datos con todas las columnas del script.
+- [ ] Normalización verificada (1FN, 2FN, 3FN).
+- [ ] Script ejecutado sin errores, con al menos 3 registros por tabla (captura).
+- [ ] Inventario de pantallas y mapa de navegación.
+- [ ] Al menos 3 pantallas con navegación real y un formulario; el proyecto compila y corre.
+- [ ] Capturas de las pantallas implementadas y tabla de componentes reutilizables.
+- [ ] Validación cruzada sin diferencias pendientes.
+- [ ] Enlace al repositorio con los commits de la semana.
+- [ ] Ficha firmada por los 4 integrantes.
+
+| Integrante                     | Firma | Fecha |
+| ------------------------------ | ----- | ----- |
+| Brahiam Isaí Montero Santillán |       |       |
+| Enderson Estrella              |       |       |
+| Oliver Leo                     |       |       |
+| Luis Margarin                  |       |       |
