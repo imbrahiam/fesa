@@ -110,7 +110,18 @@ confirmation. An error is danger text with an icon and a sentence.
 - **Contrast:** AA everywhere (4.5:1 for text, 3:1 for icons and outlines that carry meaning).
   Every pair in this file was checked.
 
-## 5. Changing the system
+## 5. Components per platform
+
+- **Web:** shadcn/ui only, themed by these tokens. Missing pieces are added from shadcn, not
+  hand-written.
+- **App:** no shadcn. A native component comes first (tabs, headers, sheets, pickers, switches,
+  menus, system symbols), since it brings the platform's behaviour and accessibility. Where no native
+  component exists, a custom one is built. It can be fully custom, but it is still a reusable
+  component in `mobile/src/components/ui` or in its feature, and it takes every value from
+  `theme.ts`. Native or custom, everything shares this one system: the same colours, shapes, icon
+  rules and states.
+
+## 6. Changing the system
 
 Only the lead changes tokens. Add a colour only when it has a named job that no existing role
 covers. Update this file, `app.css` and `theme.ts` together, and check the contrast of every new
