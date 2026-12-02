@@ -1,3 +1,4 @@
+import { expo } from '@better-auth/expo';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { tanstackStartCookies } from 'better-auth/tanstack-start';
@@ -12,6 +13,8 @@ const log = logger.child({ module: 'auth' });
 export const auth = betterAuth({
   baseURL: env.BETTER_AUTH_URL,
   secret: env.BETTER_AUTH_SECRET,
+  // The mobile app signs in from its own scheme. In development, `expo()` also trusts Expo Go.
+  trustedOrigins: ['fesa://'],
   database: drizzleAdapter(db, {
     provider: 'pg',
     usePlural: true,
@@ -32,5 +35,5 @@ export const auth = betterAuth({
   },
   telemetry: { enabled: false },
   // Must stay last: it writes the session cookie through TanStack Start.
-  plugins: [tanstackStartCookies()],
+  plugins: [expo(), tanstackStartCookies()],
 });

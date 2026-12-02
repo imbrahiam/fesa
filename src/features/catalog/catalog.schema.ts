@@ -16,23 +16,30 @@ export const catalogSearchSchema = z.object({
 });
 export type CatalogSearch = z.infer<typeof catalogSearchSchema>;
 
-export type Availability = 'available' | 'limited' | 'on_request';
+export const availabilities = ['available', 'limited', 'on_request'] as const;
+export type Availability = (typeof availabilities)[number];
 
-export interface ProductSummary {
-  id: number;
-  sku: string;
-  name: string;
-  description: string;
-  category: CategorySlug;
-  referencePrice: number;
-  availability: Availability;
+/**
+ * What a client receives for a product. Web and mobile parse responses with these schemas, so the
+ * shape is checked at the boundary instead of trusted.
+ */
+export const productSummarySchema = z.object({
+  id: z.number().int(),
+  sku: z.string(),
+  name: z.string(),
+  description: z.string(),
+  category: z.enum(categorySlugs),
+  referencePrice: z.number(),
+  availability: z.enum(availabilities),
   /** Absent until the product has a photo. */
-  imageUrl: string | null;
-}
+  imageUrl: z.string().nullable(),
+});
+export type ProductSummary = z.infer<typeof productSummarySchema>;
 
-export interface ProductPage {
-  items: ProductSummary[];
-  total: number;
-  page: number;
-  pageCount: number;
-}
+export const productPageSchema = z.object({
+  items: z.array(productSummarySchema),
+  total: z.number().int(),
+  page: z.number().int(),
+  pageCount: z.number().int(),
+});
+export type ProductPage = z.infer<typeof productPageSchema>;
