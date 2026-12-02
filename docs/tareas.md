@@ -36,7 +36,9 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] `git switch main && git pull` y `pnpm install`
 - [ ] Instalar Expo Go en el teléfono (App Store o Google Play)
 - [ ] `pnpm db:up`, `pnpm dev --host` y, en otra terminal, `pnpm -F @fesa/mobile start`
-- [ ] Escanear el QR, buscar en el catálogo, abrir un producto e ingresar con `cliente@fesa.test`
+- [ ] Escanear el QR e ingresar con `cliente@fesa.test` / `fesa-demo-2026` (sin sesión la app solo
+      muestra el ingreso)
+- [ ] Buscar en el catálogo, filtrar por categoría, abrir un producto y tocar su foto
 - **Criterio de aceptación:** `pnpm check` pasa en mi equipo y veo el catálogo con fotos en mi teléfono.
 
 ### [EQ-02] Mis aprendizajes de la clínica técnica (sección 5 de la ficha)
@@ -124,12 +126,12 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 ### [BR-01] Prototipo navegable e inventario de pantallas
 
 - **Asignado:** Brahiam · **Etiquetas:** entrega académica, frontend · **Iteración:** Semanas 3-4 · **Vence:** 12 dic
-- **Descripción:** La app ya navega entre Catálogo, Detalle, Inicio de sesión, Nueva solicitud
-  (formulario), Mis solicitudes y Cuenta. Falta pulir y documentar.
+- **Descripción:** La app navega entre Inicio de sesión, Catálogo, Detalle, Foto ampliada, Nueva
+  solicitud (formulario), Mis solicitudes y Cuenta, con el sistema de diseño de `DESIGN.md`.
 - [x] Al menos tres pantallas con navegación real y un formulario
-- [ ] Inventario de pantallas, mapa de navegación y componentes reutilizables para la ficha (a Luis)
-- [ ] Capturas en claro y oscuro de cada pantalla
-- [ ] Ícono y pantalla de inicio con el logo de FESA (Oliver entrega el arte a 1024 px; hoy son los de Expo)
+- [x] Inventario de pantallas, mapa de navegación y componentes reutilizables (en `entregas/semana-4.md`)
+- [x] Ícono, ícono adaptable y pantalla de inicio con el logo de FESA
+- [ ] Capturas en claro y oscuro de cada pantalla, para la ficha (a Luis)
 - **Criterio de aceptación:** la app compila y abre en Expo Go sin errores.
 
 ### [LU-03] APK del prototipo

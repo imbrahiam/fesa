@@ -91,15 +91,17 @@ flowchart LR
 ```
 mobile/                        App móvil (Expo). Responsable: Brahiam.
   src/app/                     Rutas de Expo Router: solo validan parámetros y muestran una pantalla.
-    (tabs)/                    Pestañas: Catálogo, Solicitudes, Cuenta.
+    sign-in.tsx                Inicio de sesión: la única pantalla sin sesión.
+    (tabs)/                    Pestañas (con sesión): Catálogo, Solicitudes, Cuenta.
     product/[productId].tsx    Detalle de producto.
-    requests/new.tsx           Formulario de solicitud (protegido).
-    sign-in.tsx                Inicio de sesión.
+    photo/[productId].tsx      Foto del producto a pantalla completa.
+    requests/new.tsx           Formulario de solicitud.
   src/features/<módulo>/
     domain/                    Tipos y reglas, sin React ni red. Con pruebas.
     data/                      Llamadas a la API y consultas (TanStack Query).
     presentation/              Pantallas y componentes del módulo.
-  src/components/ui/           Componentes base: Text, Button, TextField, Chip, StateView.
+  src/components/ui/           Componentes compartidos (botones, campos, menú de filtro, estados...).
+                               Reglas de diseño en DESIGN.md.
   src/core/                    Configuración, cliente HTTP, sesión, caché y tema.
 src/                           Servidor y panel web.
   routes/api/v1/               API para la app móvil (Enderson).
