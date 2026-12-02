@@ -32,7 +32,9 @@ mobile/src/
     domain/                  Types and rules. Pure TypeScript: no React, no fetch. Tested.
     data/                    <feature>.api.ts (HTTP via core/http) and <feature>.queries.ts.
     presentation/            Screens and components of the feature.
-  components/ui/             Shared primitives: Text, Button, TextField, Chip, StateView.
+  components/ui/             Shared components: Text, Button, IconButton, TextField, SearchField,
+                             SegmentedControl, Chip, StatusBadge, Icon, IconTile, ScreenHeader,
+                             BottomBar, StateView. Use these before building a new one.
   core/                      config (API URL), http, auth-client, query-client, theme.
 ```
 

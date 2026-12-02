@@ -87,7 +87,7 @@ confirmation. An error is danger text with an icon and a sentence.
 ## 3. Shape, type and space
 
 - **One shape per kind of control.** Buttons, chips and tabs are pills on the web; in the app,
-  buttons are 8 pt rounded rectangles and chips are pills. Inputs and rows are rounded rectangles.
+  buttons and fields are 12 pt rounded rectangles and chips are pills. Inputs and rows are rounded rectangles.
   Avatars and icon buttons are circles.
 - **Corners grow with the container:** control < row < card < sheet. Nested corners are concentric.
   The web base radius is `0.625rem`; the app uses `radius` in `theme.ts`.

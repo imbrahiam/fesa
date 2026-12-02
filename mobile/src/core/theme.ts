@@ -4,7 +4,8 @@ import { useColorScheme } from 'react-native';
  * The only place colours are written. They mirror the web tokens (`src/styles/app.css`) and follow
  * `DESIGN.md`: warm neutrals for every surface, control and selection; the soft crimson from the
  * logo only for the primary action, focus and links. Light and dark change together, so screens
- * never branch on the scheme.
+ * never branch on the scheme. `plate` stays white in both: product photos are drawn for a white
+ * ground.
  */
 const palettes = {
   light: {
@@ -12,6 +13,7 @@ const palettes = {
     surface: '#F9F8F7',
     foreground: '#2C2C2B',
     card: '#FEFEFC',
+    plate: '#FFFFFF',
     muted: '#F4F3F1',
     mutedForeground: '#6F6F6D',
     primary: '#BE4B43',
@@ -38,6 +40,7 @@ const palettes = {
     surface: '#1E1D1D',
     foreground: '#E6E5E3',
     card: '#1B1A19',
+    plate: '#FFFFFF',
     muted: '#1E1D1C',
     mutedForeground: '#9F9E9D',
     primary: '#BE4B43',
@@ -64,7 +67,8 @@ const palettes = {
 export type ThemeColor = keyof typeof palettes.light;
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
-export const radius = { sm: 6, md: 8, lg: 10, full: 999 } as const;
+/** Corners grow with the container: thumb (md) < control (xl) < card and sheet (xxl). */
+export const radius = { sm: 6, md: 8, lg: 10, xl: 12, xxl: 16, full: 999 } as const;
 /** Platform minimum touch target (44 pt iOS, 48 dp Android): the larger of the two. */
 export const touchTarget = 48;
 

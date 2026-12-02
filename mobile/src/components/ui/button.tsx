@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   base: {
     minHeight: touchTarget,
     paddingHorizontal: spacing.lg,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

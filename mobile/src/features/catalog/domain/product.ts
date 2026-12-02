@@ -25,7 +25,7 @@ export const availabilityLabel: Record<Availability, () => string> = {
 
 /** Only scarcity is coloured; the normal state stays quiet. */
 export const availabilityTone = {
-  available: 'mutedForeground',
+  available: 'neutral',
   limited: 'warning',
-  on_request: 'mutedForeground',
-} as const satisfies Record<Availability, string>;
+  on_request: 'neutral',
+} as const satisfies Record<Availability, 'neutral' | 'warning'>;

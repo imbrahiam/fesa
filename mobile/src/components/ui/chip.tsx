@@ -18,14 +18,14 @@ export function Chip({ label, selected = false, onPress }: Props) {
       disabled={!onPress}
       onPress={onPress}
       hitSlop={8}
-      style={[
+      style={({ pressed }) => [
         styles.chip,
         selected
           ? { backgroundColor: colors.selected, borderColor: colors.selected }
-          : { borderColor: colors.border },
+          : { borderColor: colors.input, backgroundColor: pressed ? colors.muted : 'transparent' },
       ]}
     >
-      <Text variant="caption" tone={selected ? 'selectedForeground' : 'foreground'}>
+      <Text variant="label" tone={selected ? 'selectedForeground' : 'foreground'}>
         {label}
       </Text>
     </Pressable>
@@ -36,7 +36,8 @@ const styles = StyleSheet.create({
   chip: {
     borderWidth: 1,
     borderRadius: radius.full,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs + 2,
+    minHeight: 36,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.md + 2,
   },
 });

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { parseRequestForm, type RequestForm } from './request-form';
+import {
+  parseRequestForm,
+  REQUEST_QUANTITY_MAX,
+  type RequestForm,
+  stepQuantity,
+} from './request-form';
 
 const valid: RequestForm = { type: 'quote', productId: 7, quantity: '25', comment: ' Urgente ' };
 
@@ -26,5 +31,22 @@ describe('parseRequestForm', () => {
   it('marks a comment over the limit', () => {
     const result = parseRequestForm({ ...valid, comment: 'x'.repeat(501) });
     expect(result.ok ? [] : [...result.fields]).toEqual(['comment']);
+  });
+});
+
+describe('stepQuantity', () => {
+  it('adds and subtracts one', () => {
+    expect(stepQuantity('4', 1)).toBe('5');
+    expect(stepQuantity('4', -1)).toBe('3');
+  });
+
+  it('never goes below one or above the maximum', () => {
+    expect(stepQuantity('1', -1)).toBe('1');
+    expect(stepQuantity(String(REQUEST_QUANTITY_MAX), 1)).toBe(String(REQUEST_QUANTITY_MAX));
+  });
+
+  it('starts from zero when the text is not a whole number', () => {
+    expect(stepQuantity('', 1)).toBe('1');
+    expect(stepQuantity('diez', 1)).toBe('1');
   });
 });

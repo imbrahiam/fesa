@@ -1,8 +1,11 @@
 import { signInSchema } from '@contracts/auth/auth.schema';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import logo from '@/assets/images/logo.png';
 import { Button } from '@/components/ui/button';
+import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
 import { authClient } from '@/core/auth-client';
@@ -15,6 +18,7 @@ export function SignInScreen() {
   const { colors } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [revealed, setRevealed] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -49,10 +53,13 @@ export function SignInScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Text variant="title" accessibilityRole="header">
-          {m.auth_login_title()}
-        </Text>
-        <Text tone="mutedForeground">{m.auth_login_subtitle()}</Text>
+        <View style={styles.intro}>
+          <Image source={logo} style={styles.logo} contentFit="contain" accessible={false} />
+          <Text variant="title" accessibilityRole="header">
+            {m.auth_login_title()}
+          </Text>
+          <Text tone="mutedForeground">{m.auth_login_subtitle()}</Text>
+        </View>
         <TextField
           label={m.auth_email()}
           value={email}
@@ -70,7 +77,18 @@ export function SignInScreen() {
           value={password}
           onChangeText={setPassword}
           error={errors.password}
-          secureTextEntry
+          secureTextEntry={!revealed}
+          trailing={
+            <IconButton
+              icon={
+                revealed
+                  ? { ios: 'eye.slash', android: 'visibility_off' }
+                  : { ios: 'eye', android: 'visibility' }
+              }
+              label={revealed ? m.mobile_hide_password() : m.mobile_show_password()}
+              onPress={() => setRevealed((value) => !value)}
+            />
+          }
           autoComplete="current-password"
           textContentType="password"
           returnKeyType="go"
@@ -89,5 +107,7 @@ export function SignInScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: spacing.lg, gap: spacing.lg },
+  content: { padding: spacing.lg, paddingTop: spacing.xxl, gap: spacing.lg },
+  intro: { gap: spacing.sm, marginBottom: spacing.sm },
+  logo: { width: 48, height: 48, marginBottom: spacing.md },
 });

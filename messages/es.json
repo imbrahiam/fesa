@@ -200,7 +200,6 @@
   "auth_hide_password": "Ocultar contraseña",
   "catalog_search_clear": "Borrar la búsqueda",
   "mobile_loading": "Cargando",
-  "mobile_load_more": "Cargar más",
   "mobile_tab_account": "Cuenta",
   "mobile_product_not_found_title": "Producto no disponible",
   "mobile_product_not_found_description": "No encontramos este producto. Puede que ya no esté en el catálogo.",
@@ -224,5 +223,11 @@
   "mobile_request_error": "No pudimos registrar la solicitud. Inténtelo de nuevo.",
   "mobile_request_created_title": "Solicitud registrada",
   "mobile_request_created_description": "Su referencia es {reference}. Quedó pendiente de revisión.",
-  "mobile_request_view_all": "Ver mis solicitudes"
+  "mobile_request_view_all": "Ver mis solicitudes",
+  "mobile_search_clear": "Borrar búsqueda",
+  "mobile_show_password": "Mostrar contraseña",
+  "mobile_hide_password": "Ocultar contraseña",
+  "mobile_quantity_decrease": "Restar uno",
+  "mobile_quantity_increase": "Sumar uno",
+  "mobile_product_description": "Descripción"
 }

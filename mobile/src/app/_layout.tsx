@@ -36,7 +36,14 @@ export default function RootLayout() {
         }}
       >
         <StatusBar style="auto" />
-        <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
+        <Stack
+          screenOptions={{
+            headerBackButtonDisplayMode: 'minimal',
+            // The bar sits on the page colour; Material's elevation shadow reads harsh.
+            headerShadowVisible: false,
+            headerStyle: { backgroundColor: colors.background },
+          }}
+        >
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="product/[productId]" options={{ title: '' }} />
           <Stack.Protected guard={user !== null}>
@@ -46,10 +53,7 @@ export default function RootLayout() {
             />
           </Stack.Protected>
           <Stack.Protected guard={user === null}>
-            <Stack.Screen
-              name="sign-in"
-              options={{ title: m.nav_sign_in(), presentation: 'modal' }}
-            />
+            <Stack.Screen name="sign-in" options={{ title: '', presentation: 'modal' }} />
           </Stack.Protected>
         </Stack>
       </ThemeProvider>

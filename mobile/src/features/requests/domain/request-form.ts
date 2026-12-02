@@ -1,6 +1,7 @@
 import {
   type CreateRequestInput,
   createRequestSchema,
+  REQUEST_QUANTITY_MAX,
   type RequestType,
 } from '@contracts/requests/requests.schema';
 
@@ -8,6 +9,7 @@ export {
   type CreatedRequest,
   type CreateRequestInput,
   REQUEST_COMMENT_MAX,
+  REQUEST_QUANTITY_MAX,
   type RequestType,
   requestTypes,
 } from '@contracts/requests/requests.schema';
@@ -44,4 +46,13 @@ export function parseRequestForm(form: RequestForm): RequestFormResult {
     else if (root === 'items') fields.add('product');
   }
   return { ok: false, fields };
+}
+
+/**
+ * The quantity after a tap on − or +, kept between 1 and the contract's maximum. Text that is not a
+ * whole number counts as 0, so + gives 1.
+ */
+export function stepQuantity(quantity: string, delta: 1 | -1): string {
+  const current = /^\d+$/.test(quantity.trim()) ? Number(quantity.trim()) : 0;
+  return String(Math.min(REQUEST_QUANTITY_MAX, Math.max(1, current + delta)));
 }

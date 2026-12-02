@@ -1,45 +1,41 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
+import { ScreenHeader } from '@/components/ui/screen-header';
+import { SearchField } from '@/components/ui/search-field';
 import { StateView } from '@/components/ui/state-view';
-import { Text } from '@/components/ui/text';
-import { TextField } from '@/components/ui/text-field';
 import { spacing, useTheme } from '@/core/theme';
+import { useDebouncedValue } from '@/lib/use-debounced-value';
 import { m } from '@/paraglide/messages';
 import { catalogQueries } from '../data/catalog.queries';
 import { type CategorySlug, categoryLabel, categorySlugs } from '../domain/product';
-import { ProductRow } from './product-row';
+import { ProductRow, productThumb } from './product-row';
 
 export function CatalogScreen() {
   const { colors } = useTheme();
   const [draft, setDraft] = useState('');
-  const [q, setQ] = useState<string | undefined>();
+  const q = useDebouncedValue(draft.trim()) || undefined;
   const [category, setCategory] = useState<CategorySlug | undefined>();
   const catalog = useInfiniteQuery(catalogQueries.list({ q, category }));
   const products = catalog.data?.pages.flatMap((page) => page.items) ?? [];
 
   const header = (
     <View style={styles.header}>
-      <Text variant="title" accessibilityRole="header">
-        {m.catalog_title()}
-      </Text>
-      <Text tone="mutedForeground">{m.catalog_subtitle()}</Text>
-      <TextField
+      <ScreenHeader title={m.catalog_title()} subtitle={m.catalog_subtitle()} />
+      <SearchField
         label={m.catalog_search_label()}
+        clearLabel={m.mobile_search_clear()}
         placeholder={m.catalog_search_placeholder()}
         value={draft}
         onChangeText={setDraft}
-        onSubmitEditing={() => setQ(draft.trim() || undefined)}
-        returnKeyType="search"
-        autoCorrect={false}
-        clearButtonMode="while-editing"
       />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
+        accessibilityLabel={m.catalog_filter_label()}
+        style={styles.chipsRail}
         contentContainerStyle={styles.chips}
       >
         <Chip
@@ -75,6 +71,7 @@ export function CatalogScreen() {
           ) : catalog.isError ? (
             <StateView
               kind="error"
+              icon={{ ios: 'wifi.exclamationmark', android: 'wifi_off' }}
               title={m.error_title()}
               description={m.error_description()}
               actionLabel={m.error_retry()}
@@ -83,33 +80,32 @@ export function CatalogScreen() {
           ) : (
             <StateView
               kind="empty"
+              icon={{ ios: 'magnifyingglass', android: 'search_off' }}
               title={m.catalog_empty_title()}
               description={m.catalog_empty_description()}
               actionLabel={m.catalog_empty_reset()}
               onAction={() => {
                 setDraft('');
-                setQ(undefined);
                 setCategory(undefined);
               }}
             />
           )
         }
         ListFooterComponent={
-          catalog.hasNextPage ? (
-            <View style={styles.footer}>
-              <Button
-                label={m.mobile_load_more()}
-                variant="secondary"
-                pending={catalog.isFetchingNextPage}
-                onPress={() => void catalog.fetchNextPage()}
-              />
-            </View>
+          catalog.isFetchingNextPage ? (
+            <ActivityIndicator color={colors.mutedForeground} style={styles.footer} />
           ) : undefined
         }
+        onEndReached={() => {
+          if (catalog.hasNextPage && !catalog.isFetchingNextPage) void catalog.fetchNextPage();
+        }}
+        onEndReachedThreshold={0.6}
         refreshing={catalog.isRefetching && !catalog.isFetchingNextPage}
         onRefresh={() => void catalog.refetch()}
         keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
         contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.list}
       />
     </SafeAreaView>
   );
@@ -117,8 +113,14 @@ export function CatalogScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  list: { flexGrow: 1, paddingBottom: spacing.xl },
   header: { padding: spacing.lg, gap: spacing.md },
-  chips: { gap: spacing.sm },
-  separator: { height: StyleSheet.hairlineWidth, marginLeft: spacing.lg },
-  footer: { padding: spacing.lg },
+  // The rail runs to both screen edges so the last chip reads as scrollable, not cut.
+  chipsRail: { marginHorizontal: -spacing.lg },
+  chips: { gap: spacing.sm, paddingHorizontal: spacing.lg },
+  separator: {
+    height: StyleSheet.hairlineWidth,
+    marginLeft: spacing.lg + productThumb + spacing.md,
+  },
+  footer: { padding: spacing.xl },
 });
