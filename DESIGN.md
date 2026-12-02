@@ -12,19 +12,19 @@ the same values. Change a colour in both or in neither.
 
 The logo red (`#E33022`) softened: same family, less chroma, so it never glares. Hue 27 in OKLCH.
 
-| Step | Hex       | OKLCH              | Role                                                    |
-| ---- | --------- | ------------------ | ------------------------------------------------------- |
-| 50   | `#FFF4F2` | 0.975 0.012 27     | Icon tile behind a crimson glyph (light)                |
-| 100  | `#FFE7E4` | 0.948 0.025 27     |                                                         |
-| 200  | `#FED1CB` | 0.898 0.052 27     | Coloured outline, when one is ever needed (light)       |
-| 300  | `#FAB1A8` | 0.826 0.087 27     | Crimson glyph on its dark tile                          |
-| 400  | `#EC8B81` | 0.738 0.12 27      | Focus ring (light)                                      |
-| 500  | `#D9695F` | 0.652 0.142 27     | Focus ring and pressed primary (dark)                   |
-| 600  | `#BE4B43` | 0.565 0.15 27      | **Primary**: filled button, link, glyph on its 50 tile  |
-| 700  | `#9A3932` | 0.48 0.132 27      | Pressed or hovered primary (light)                      |
-| 800  | `#752B26` | 0.395 0.105 27     |                                                         |
-| 900  | `#511E1A` | 0.31 0.078 27      |                                                         |
-| 950  | `#34120F` | 0.235 0.055 27     |                                                         |
+| Step | Hex       | OKLCH          | Role                                                   |
+| ---- | --------- | -------------- | ------------------------------------------------------ |
+| 50   | `#FFF4F2` | 0.975 0.012 27 | Icon tile behind a crimson glyph (light)               |
+| 100  | `#FFE7E4` | 0.948 0.025 27 |                                                        |
+| 200  | `#FED1CB` | 0.898 0.052 27 | Coloured outline, when one is ever needed (light)      |
+| 300  | `#FAB1A8` | 0.826 0.087 27 | Crimson glyph on its dark tile                         |
+| 400  | `#EC8B81` | 0.738 0.12 27  | Focus ring (light)                                     |
+| 500  | `#D9695F` | 0.652 0.142 27 | Focus ring and pressed primary (dark)                  |
+| 600  | `#BE4B43` | 0.565 0.15 27  | **Primary**: filled button, link, glyph on its 50 tile |
+| 700  | `#9A3932` | 0.48 0.132 27  | Pressed or hovered primary (light)                     |
+| 800  | `#752B26` | 0.395 0.105 27 |                                                        |
+| 900  | `#511E1A` | 0.31 0.078 27  |                                                        |
+| 950  | `#34120F` | 0.235 0.055 27 |                                                        |
 
 Crimson is spent on exactly these: the one primary action of a screen, focus rings, links, and an
 icon that sits on its own crimson tile. Everything else is neutral. That includes selected chips,
@@ -36,17 +36,17 @@ mode too, because it still stands 3.8:1 from the page.
 
 ### Neutrals: warm, never pure
 
-| Role                     | Light                | Dark                  | Token (web / app)                        |
-| ------------------------ | -------------------- | --------------------- | ---------------------------------------- |
-| Page                     | `#FEFEFC`            | `#131211`             | `background`                             |
-| Chrome (sidebar)         | `#F9F8F7`            | `#1E1D1D`             | `sidebar` / `surface`                    |
-| Card                     | `#FEFEFC` + hairline | `#1B1A19` + hairline  | `card`                                   |
-| Sunken (fields, wells)   | `#F4F3F1`            | `#1E1D1C`             | `muted`                                  |
-| Text                     | `#2C2C2B`            | `#E6E5E3`             | `foreground`                             |
-| Secondary text           | `#6F6F6D` (5.0:1)    | `#9F9E9D` (6.5:1)     | `muted-foreground` / `mutedForeground`   |
-| Hairline                 | ink at 9%            | white at 8%           | `border`                                 |
-| Field border             | ink at 13%           | white at 14%          | `input`                                  |
-| Selected (chip, filter)  | ink fill, page text  | soft white, page text | `foreground` / `selected`                |
+| Role                    | Light                | Dark                  | Token (web / app)                      |
+| ----------------------- | -------------------- | --------------------- | -------------------------------------- |
+| Page                    | `#FEFEFC`            | `#131211`             | `background`                           |
+| Chrome (sidebar)        | `#F9F8F7`            | `#1E1D1D`             | `sidebar` / `surface`                  |
+| Card                    | `#FEFEFC` + hairline | `#1B1A19` + hairline  | `card`                                 |
+| Sunken (fields, wells)  | `#F4F3F1`            | `#1E1D1C`             | `muted`                                |
+| Text                    | `#2C2C2B`            | `#E6E5E3`             | `foreground`                           |
+| Secondary text          | `#6F6F6D` (5.0:1)    | `#9F9E9D` (6.5:1)     | `muted-foreground` / `mutedForeground` |
+| Hairline                | ink at 9%            | white at 8%           | `border`                               |
+| Field border            | ink at 13%           | white at 14%          | `input`                                |
+| Selected (chip, filter) | ink fill, page text  | soft white, page text | `foreground` / `selected`              |
 
 No `#FFFFFF` surfaces and no `#000000` text. The pure white `logo-plate` exists only behind product
 photos and brand logos, which are drawn for white.
@@ -56,12 +56,12 @@ photos and brand logos, which are drawn for white.
 Status colours are tuned to the same softness. Each has a strong colour for text and icons, and a soft
 wash for its background. Status is always said in words too; colour only reinforces it.
 
-| Meaning | Light text / wash        | Dark text / wash         |
-| ------- | ------------------------ | ------------------------ |
-| Success | `#2B7440` / `#EAF8EC`    | `#95CEA0` / `#132416`    |
-| Warning | `#8D5E00` / `#FCF2E4`    | `#DFB67D` / `#291D0B`    |
-| Info    | `#1F689D` / `#E8F5FF`    | `#8DC4F3` / `#10212F`    |
-| Danger  | `#AC3037` / `#FFEEED`    | `#D15B5C` / `#2E1818`    |
+| Meaning | Light text / wash     | Dark text / wash      |
+| ------- | --------------------- | --------------------- |
+| Success | `#2B7440` / `#EAF8EC` | `#95CEA0` / `#132416` |
+| Warning | `#8D5E00` / `#FCF2E4` | `#DFB67D` / `#291D0B` |
+| Info    | `#1F689D` / `#E8F5FF` | `#8DC4F3` / `#10212F` |
+| Danger  | `#AC3037` / `#FFEEED` | `#D15B5C` / `#2E1818` |
 
 The danger red belongs to the same family as the brand red, so danger is never a filled button
 beside the primary. A destructive action is a quiet button with danger text that asks for
