@@ -3,22 +3,15 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { spacing, useTheme } from '@/core/theme';
 import { formatCurrency } from '@/lib/format';
-import {
-  availabilityLabel,
-  availabilityTone,
-  categoryLabel,
-  type ProductSummary,
-} from '../domain/product';
+import { availabilityLabel, availabilityTone, type ProductSummary } from '../domain/product';
 import { ProductImage } from './product-image';
 
-export const productThumb = 64;
-
+const thumb = 64;
 const availabilityInk = { warning: 'warning', neutral: 'mutedForeground' } as const;
 
 /**
- * Name leads, the price people compare sits top-right, supporting facts go small below on one
- * line, so every row keeps the same rhythm. Only a state that needs attention takes colour;
- * "available" is the quiet default and is not written.
+ * Two columns that share the row's top and bottom edges: what it is on the left (name, code), what
+ * it costs on the right (price, and availability only when it needs attention).
  */
 export function ProductRow({ product }: { readonly product: ProductSummary }) {
   const { colors } = useTheme();
@@ -30,23 +23,22 @@ export function ProductRow({ product }: { readonly product: ProductSummary }) {
       }
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.muted }]}
     >
-      <ProductImage uri={product.imageUrl} size={productThumb} />
-      <View style={styles.body}>
-        <View style={styles.line}>
-          <Text variant="label" numberOfLines={2} style={styles.name}>
-            {product.name}
-          </Text>
-          <Text variant="figure">{formatCurrency(product.referencePrice)}</Text>
-        </View>
-        <Text variant="caption" tone="mutedForeground" numberOfLines={1}>
-          {product.sku} · {categoryLabel[product.category]()}
-          {product.availability === 'available' ? null : (
-            <Text variant="caption" tone={availabilityInk[availabilityTone[product.availability]]}>
-              {' · '}
-              {availabilityLabel[product.availability]()}
-            </Text>
-          )}
+      <ProductImage uri={product.imageUrl} size={thumb} />
+      <View style={styles.main}>
+        <Text variant="label" numberOfLines={2}>
+          {product.name}
         </Text>
+        <Text variant="caption" tone="mutedForeground">
+          {product.sku}
+        </Text>
+      </View>
+      <View style={styles.side}>
+        <Text variant="figure">{formatCurrency(product.referencePrice)}</Text>
+        {product.availability === 'available' ? null : (
+          <Text variant="caption" tone={availabilityInk[availabilityTone[product.availability]]}>
+            {availabilityLabel[product.availability]()}
+          </Text>
+        )}
       </View>
     </Pressable>
   );
@@ -58,9 +50,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    paddingVertical: spacing.sm,
   },
-  body: { flex: 1, gap: 2 },
-  line: { flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' },
-  name: { flex: 1 },
+  main: { flex: 1, gap: spacing.xs },
+  side: { alignItems: 'flex-end', gap: spacing.xs },
 });

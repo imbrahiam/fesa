@@ -33,8 +33,8 @@ mobile/src/
     data/                    <feature>.api.ts (HTTP via core/http) and <feature>.queries.ts.
     presentation/            Screens and components of the feature.
   components/ui/             Shared components: Text, Button, IconButton, TextField, SearchField,
-                             SegmentedControl, Chip, StatusBadge, Icon, IconTile, ScreenHeader,
-                             BottomBar, StateView. Use these before building a new one.
+                             FilterMenu (native dropdown), SegmentedControl, InfoList, Icon,
+                             IconTile, ScreenTitle, BottomBar, StateView. Use these first.
   core/                      config (API URL), http, auth-client, query-client, theme.
 ```
 

@@ -3,7 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { spacing, useTheme } from '@/core/theme';
 
-/** Holds a screen's primary action within thumb reach, above the home indicator. */
+/** Holds a screen's primary action within thumb reach, above the home indicator. No rule above it:
+ * the button itself is the edge. */
 export function BottomBar({ children }: { readonly children: ReactNode }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -13,7 +14,6 @@ export function BottomBar({ children }: { readonly children: ReactNode }) {
         styles.bar,
         {
           backgroundColor: colors.background,
-          borderTopColor: colors.border,
           paddingBottom: insets.bottom + spacing.md,
         },
       ]}
@@ -25,7 +25,6 @@ export function BottomBar({ children }: { readonly children: ReactNode }) {
 
 const styles = StyleSheet.create({
   bar: {
-    borderTopWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     gap: spacing.sm,

@@ -87,7 +87,7 @@ confirmation. An error is danger text with an icon and a sentence.
 ## 3. Shape, type and space
 
 - **One shape per kind of control.** Buttons, chips and tabs are pills on the web; in the app,
-  buttons and fields are 12 pt rounded rectangles and chips are pills. Inputs and rows are rounded rectangles.
+  buttons and fields are 12 pt rounded rectangles. Inputs and rows are rounded rectangles.
   Avatars and icon buttons are circles.
 - **Corners grow with the container:** control < row < card < sheet. Nested corners are concentric.
   The web base radius is `0.625rem`; the app uses `radius` in `theme.ts`.
@@ -121,7 +121,24 @@ confirmation. An error is danger text with an icon and a sentence.
   `theme.ts`. Native or custom, everything shares this one system: the same colours, shapes, icon
   rules and states.
 
-## 6. Changing the system
+## 6. Layout in the app
+
+- **Nothing is public.** Without a session the only screen is sign in, with the app icon, and no tab
+  bar. The tabs appear once the person is signed in.
+- **Titles are quiet.** The tab bar already says where you are, so a tab's title is small and
+  centred under the camera (`ScreenTitle`); pushed screens use the same centred native header.
+- **Space separates, lines don't.** No divider between list rows, no rule above the bottom action,
+  no outline on photos. Groups of facts sit on one soft surface (`InfoList`) as label and value.
+  Idle fields are a fill only; the outline appears for focus or error.
+- **Words over marks.** No middle dots or status dots between facts. Each fact has its label, or
+  sits in its own column (name and code left, price and availability right).
+- **Filters are menus.** A filter is one icon beside the search field that opens the platform's
+  own dropdown (`FilterMenu`); while a filter is on, the button fills with ink. The menu itself
+  takes the system's colours (on Android, the wallpaper palette).
+- **One rhythm.** 16 pt screen margins, 8 pt between a label and its control, 24 pt between groups,
+  and 8 pt of vertical padding inside list rows.
+
+## 7. Changing the system
 
 Only the lead changes tokens. Add a colour only when it has a named job that no existing role
 covers. Update this file, `app.css` and `theme.ts` together, and check the contrast of every new

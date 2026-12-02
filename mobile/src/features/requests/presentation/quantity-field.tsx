@@ -16,7 +16,7 @@ type Props = {
 export function QuantityField({ value, onChange, error }: Props) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
-  const borderColor = error ? colors.destructive : focused ? colors.ring : colors.input;
+  const borderColor = error ? colors.destructive : focused ? colors.ring : 'transparent';
   return (
     <View style={styles.field}>
       <Text variant="label">{m.mobile_request_quantity()}</Text>
@@ -55,7 +55,7 @@ export function QuantityField({ value, onChange, error }: Props) {
 }
 
 const styles = StyleSheet.create({
-  field: { gap: spacing.sm - 2 },
+  field: { gap: spacing.sm },
   box: {
     minHeight: touchTarget,
     borderWidth: 1,

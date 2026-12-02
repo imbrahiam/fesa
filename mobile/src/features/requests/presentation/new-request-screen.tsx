@@ -8,7 +8,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
-import { spacing, useTheme } from '@/core/theme';
+import { radius, spacing, useTheme } from '@/core/theme';
 import { catalogQueries } from '@/features/catalog/data/catalog.queries';
 import { ProductImage } from '@/features/catalog/presentation/product-image';
 import { formatCurrency } from '@/lib/format';
@@ -72,24 +72,28 @@ export function NewRequestScreen({ productId }: { readonly productId: number | u
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <View style={[styles.product, { borderColor: colors.border }]}>
-          {item ? (
-            <>
-              <ProductImage uri={item.imageUrl} size={56} />
-              <View style={styles.productText}>
-                <Text variant="label" numberOfLines={2}>
-                  {item.name}
-                </Text>
-                <Text variant="caption" tone="mutedForeground">
-                  {item.sku} · {formatCurrency(item.referencePrice)}
-                </Text>
-              </View>
-            </>
-          ) : (
-            <Text tone={invalid.has('product') ? 'destructive' : 'mutedForeground'}>
-              {m.mobile_request_no_product()}
-            </Text>
-          )}
+        <View style={styles.group}>
+          <Text variant="label">{m.mobile_request_product()}</Text>
+          <View style={[styles.product, { backgroundColor: colors.muted }]}>
+            {item ? (
+              <>
+                <ProductImage uri={item.imageUrl} size={48} />
+                <View style={styles.productText}>
+                  <Text variant="label" numberOfLines={2}>
+                    {item.name}
+                  </Text>
+                  <Text variant="caption" tone="mutedForeground">
+                    {item.sku}
+                  </Text>
+                </View>
+                <Text variant="figure">{formatCurrency(item.referencePrice)}</Text>
+              </>
+            ) : (
+              <Text tone={invalid.has('product') ? 'destructive' : 'mutedForeground'}>
+                {m.mobile_request_no_product()}
+              </Text>
+            )}
+          </View>
         </View>
 
         <View style={styles.group}>
@@ -140,9 +144,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    paddingBottom: spacing.lg,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    padding: spacing.sm,
+    paddingRight: spacing.lg,
+    borderRadius: radius.xl,
   },
   productText: { flex: 1, gap: 2 },
-  group: { gap: spacing.sm - 2 },
+  group: { gap: spacing.sm },
 });

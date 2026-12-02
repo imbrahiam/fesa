@@ -13,7 +13,10 @@ type Props = {
   readonly aspectRatio?: number;
 };
 
-/** Product photos are drawn for white, so they sit on a white plate in both themes. */
+/**
+ * Product photos are drawn for white, so they sit on a white plate in both themes. No outline: on
+ * the light page the photo simply floats.
+ */
 export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
   const { colors } = useTheme();
   const corner = size !== undefined && size < 96 ? radius.lg : radius.xxl;
@@ -22,7 +25,7 @@ export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
       style={[
         styles.plate,
         size === undefined ? { width: '100%', aspectRatio } : { width: size, height: size },
-        { borderRadius: corner, backgroundColor: colors.plate, borderColor: colors.border },
+        { borderRadius: corner, backgroundColor: colors.plate },
       ]}
     >
       {uri ? (
@@ -43,7 +46,6 @@ export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
 
 const styles = StyleSheet.create({
   plate: {
-    borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',

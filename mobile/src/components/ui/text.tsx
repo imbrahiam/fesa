@@ -12,7 +12,7 @@ const variants = StyleSheet.create({
   control: { fontSize: 14, lineHeight: 18, fontWeight: '500' },
   caption: { fontSize: 13, lineHeight: 18 },
   /** Prices and counts: figures line up in columns. */
-  figure: { fontSize: 15, lineHeight: 20, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  figure: { fontSize: 15, lineHeight: 20, fontWeight: '500', fontVariant: ['tabular-nums'] },
 });
 
 type Props = TextProps & {

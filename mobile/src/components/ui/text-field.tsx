@@ -15,7 +15,8 @@ type Props = TextInputProps & {
 export function TextField({ label, hint, error, multiline, trailing, ...props }: Props) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
-  const borderColor = error ? colors.destructive : focused ? colors.ring : colors.input;
+  // Idle fields are a fill only; the outline appears to say focus or error.
+  const borderColor = error ? colors.destructive : focused ? colors.ring : 'transparent';
 
   return (
     <View style={styles.field}>
@@ -53,7 +54,7 @@ export function TextField({ label, hint, error, multiline, trailing, ...props }:
 }
 
 const styles = StyleSheet.create({
-  field: { gap: spacing.sm - 2 },
+  field: { gap: spacing.sm },
   box: {
     minHeight: touchTarget,
     borderWidth: 1,

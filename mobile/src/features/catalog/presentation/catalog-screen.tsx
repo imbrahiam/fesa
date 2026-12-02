@@ -1,9 +1,9 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { ActivityIndicator, FlatList, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Chip } from '@/components/ui/chip';
-import { ScreenHeader } from '@/components/ui/screen-header';
+import { FilterMenu } from '@/components/ui/filter-menu';
+import { ScreenTitle } from '@/components/ui/screen-title';
 import { SearchField } from '@/components/ui/search-field';
 import { StateView } from '@/components/ui/state-view';
 import { spacing, useTheme } from '@/core/theme';
@@ -11,60 +11,51 @@ import { useDebouncedValue } from '@/lib/use-debounced-value';
 import { m } from '@/paraglide/messages';
 import { catalogQueries } from '../data/catalog.queries';
 import { type CategorySlug, categoryLabel, categorySlugs } from '../domain/product';
-import { ProductRow, productThumb } from './product-row';
+import { ProductRow } from './product-row';
+
+type CategoryChoice = CategorySlug | 'all';
+
+const categoryOptions: readonly { value: CategoryChoice; label: string }[] = [
+  { value: 'all', label: m.catalog_filter_all() },
+  ...categorySlugs.map((slug) => ({ value: slug, label: categoryLabel[slug]() })),
+];
 
 export function CatalogScreen() {
   const { colors } = useTheme();
   const [draft, setDraft] = useState('');
   const q = useDebouncedValue(draft.trim()) || undefined;
-  const [category, setCategory] = useState<CategorySlug | undefined>();
+  const [choice, setChoice] = useState<CategoryChoice>('all');
+  const category = choice === 'all' ? undefined : choice;
   const catalog = useInfiniteQuery(catalogQueries.list({ q, category }));
   const products = catalog.data?.pages.flatMap((page) => page.items) ?? [];
 
-  const header = (
-    <View style={styles.header}>
-      <ScreenHeader title={m.catalog_title()} />
-      <SearchField
-        label={m.catalog_search_label()}
-        clearLabel={m.mobile_search_clear()}
-        placeholder={m.catalog_search_placeholder()}
-        value={draft}
-        onChangeText={setDraft}
-      />
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        accessibilityLabel={m.catalog_filter_label()}
-        style={styles.chipsRail}
-        contentContainerStyle={styles.chips}
-      >
-        <Chip
-          label={m.catalog_filter_all()}
-          selected={category === undefined}
-          onPress={() => setCategory(undefined)}
-        />
-        {categorySlugs.map((slug) => (
-          <Chip
-            key={slug}
-            label={categoryLabel[slug]()}
-            selected={category === slug}
-            onPress={() => setCategory(slug)}
-          />
-        ))}
-      </ScrollView>
-    </View>
-  );
-
   return (
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.background }]}>
+      <ScreenTitle title={m.catalog_title()} />
       <FlatList
         data={products}
         keyExtractor={(product) => String(product.id)}
         renderItem={({ item }) => <ProductRow product={item} />}
-        ListHeaderComponent={header}
-        ItemSeparatorComponent={() => (
-          <View style={[styles.separator, { backgroundColor: colors.border }]} />
-        )}
+        ListHeaderComponent={
+          <View style={styles.filters}>
+            <View style={styles.search}>
+              <SearchField
+                label={m.catalog_search_label()}
+                clearLabel={m.mobile_search_clear()}
+                placeholder={m.catalog_search_placeholder()}
+                value={draft}
+                onChangeText={setDraft}
+              />
+            </View>
+            <FilterMenu
+              label={m.mobile_category_label()}
+              options={categoryOptions}
+              value={choice}
+              resetValue="all"
+              onChange={setChoice}
+            />
+          </View>
+        }
         ListEmptyComponent={
           catalog.isPending ? (
             <StateView kind="loading" />
@@ -86,7 +77,7 @@ export function CatalogScreen() {
               actionLabel={m.catalog_empty_reset()}
               onAction={() => {
                 setDraft('');
-                setCategory(undefined);
+                setChoice('all');
               }}
             />
           )
@@ -104,7 +95,6 @@ export function CatalogScreen() {
         onRefresh={() => void catalog.refetch()}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
-        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.list}
       />
     </SafeAreaView>
@@ -114,13 +104,14 @@ export function CatalogScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { flexGrow: 1, paddingBottom: spacing.xl },
-  header: { padding: spacing.lg, gap: spacing.md },
-  // The rail runs to both screen edges so the last chip reads as scrollable, not cut.
-  chipsRail: { marginHorizontal: -spacing.lg },
-  chips: { gap: spacing.sm, paddingHorizontal: spacing.lg },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    marginLeft: spacing.lg + productThumb + spacing.md,
+  filters: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.md,
   },
+  search: { flex: 1 },
   footer: { padding: spacing.xl },
 });

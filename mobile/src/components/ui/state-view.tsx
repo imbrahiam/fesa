@@ -16,8 +16,6 @@ type Props =
       readonly tone?: 'neutral' | 'success';
       readonly description: string;
       readonly actionLabel?: string;
-      /** The action is the screen's one way forward (sign in), so it takes the primary colour. */
-      readonly primaryAction?: boolean;
       readonly onAction?: () => void;
     };
 
@@ -44,7 +42,7 @@ export function StateView(props: Props) {
         <View style={styles.action}>
           <Button
             label={props.actionLabel}
-            variant={props.kind === 'error' || props.primaryAction ? 'primary' : 'secondary'}
+            variant={props.kind === 'error' ? 'primary' : 'secondary'}
             onPress={props.onAction}
           />
         </View>

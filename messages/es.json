@@ -204,7 +204,6 @@
   "mobile_product_not_found_title": "Producto no disponible",
   "mobile_product_not_found_description": "No encontramos este producto. Puede que ya no esté en el catálogo.",
   "mobile_request_this_product": "Solicitar cotización",
-  "mobile_sign_in_to_request": "Ingrese para solicitar",
   "mobile_requests_title": "Mis solicitudes",
   "mobile_requests_empty_title": "Aún no tiene solicitudes",
   "mobile_requests_empty_description": "Elija productos en el catálogo y envíe su primera cotización o pedido.",
@@ -229,5 +228,8 @@
   "mobile_hide_password": "Ocultar contraseña",
   "mobile_quantity_decrease": "Restar uno",
   "mobile_quantity_increase": "Sumar uno",
-  "mobile_product_description": "Descripción"
+  "mobile_product_description": "Descripción",
+  "mobile_category_label": "Categoría",
+  "mobile_product_code": "Código",
+  "mobile_product_availability": "Disponibilidad"
 }
