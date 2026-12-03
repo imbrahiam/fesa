@@ -13,7 +13,11 @@ export function Button({ label, variant = 'primary', pending = false, disabled, 
   const { colors } = useTheme();
   const inactive = pending || Boolean(disabled);
   const rest =
-    variant === 'primary' ? colors.primary : variant === 'secondary' ? colors.muted : 'transparent';
+    variant === 'primary'
+      ? colors.primary
+      : variant === 'secondary'
+        ? colors.secondary
+        : 'transparent';
   const pressedBackground =
     variant === 'primary'
       ? colors.primaryPressed
@@ -48,7 +52,7 @@ const styles = StyleSheet.create({
   base: {
     minHeight: touchTarget,
     paddingHorizontal: spacing.lg,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

@@ -36,19 +36,31 @@ export default function RootLayout() {
         }}
       >
         <StatusBar style="auto" />
-        <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="product/[productId]" options={{ title: '' }} />
+        <Stack
+          screenOptions={{
+            headerBackButtonDisplayMode: 'minimal',
+            // The bar sits on the page colour; Material's elevation shadow reads harsh.
+            headerShadowVisible: false,
+            // Same voice as the tab titles: small, centred, semibold.
+            headerTitleAlign: 'center',
+            headerTitleStyle: { fontSize: 15, fontWeight: '600' },
+            headerStyle: { backgroundColor: colors.background },
+          }}
+        >
+          {/* Nothing in the app is public: without a session the only screen is sign in. */}
+          <Stack.Protected guard={user === null}>
+            <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+          </Stack.Protected>
           <Stack.Protected guard={user !== null}>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="product/[productId]" options={{ title: '' }} />
+            <Stack.Screen
+              name="photo/[productId]"
+              options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }}
+            />
             <Stack.Screen
               name="requests/new"
               options={{ title: m.mobile_new_request_title(), presentation: 'modal' }}
-            />
-          </Stack.Protected>
-          <Stack.Protected guard={user === null}>
-            <Stack.Screen
-              name="sign-in"
-              options={{ title: m.nav_sign_in(), presentation: 'modal' }}
             />
           </Stack.Protected>
         </Stack>

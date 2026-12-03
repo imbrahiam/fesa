@@ -256,6 +256,7 @@ reescribe.
 | Nueva solicitud        | App   | HU-06, HU-07 | requests, request_items                         | Implementada |
 | Mis solicitudes        | App   | HU-08        | requests                                        | Implementada |
 | Cuenta                 | App   | HU-01, HU-14 | users (y customers cuando exista)               | Implementada |
+| Foto ampliada          | App   | HU-05        | products                                        | Implementada |
 | Detalle de solicitud   | App   | HU-09        | requests, request_items, request_status_history | Sprint 2     |
 | Crear cuenta           | App   | HU-02        | users, accounts, verifications                  | Sprint 3     |
 | Solicitudes pendientes | Web   | HU-11, HU-12 | requests, customers, request_status_history     | Sprint 2     |
@@ -265,45 +266,53 @@ reescribe.
 
 ## 7. Mapa de navegación
 
-App (barra inferior con tres pestañas: **Catálogo · Solicitudes · Cuenta**):
+Nada es público: sin sesión la única pantalla es el inicio de sesión, sin barra de pestañas. Al
+ingresar aparece la barra con tres pestañas: **Catálogo · Solicitudes · Cuenta**.
 
 ```text
-Catálogo ──► Detalle de producto ──► (sin sesión) Inicio de sesión ──► Detalle de producto
-                    │
-                    └──► (con sesión) Nueva solicitud ──► Confirmación con referencia ──► Mis solicitudes
-Solicitudes ──► (sin sesión) Inicio de sesión
-            └──► (con sesión) Mis solicitudes ──► Detalle de solicitud (Sprint 2)
-Cuenta ──► (sin sesión) Inicio de sesión
-       └──► (con sesión) Datos del usuario ──► Cerrar sesión
+Inicio de sesión ──► Catálogo (pestaña)
+Catálogo ──► Detalle de producto ──► Foto ampliada
+                    └──► Nueva solicitud ──► Confirmación con referencia ──► Mis solicitudes
+Solicitudes (pestaña) ──► Mis solicitudes ──► Detalle de solicitud (Sprint 2)
+Cuenta (pestaña) ──► Cerrar sesión ──► Inicio de sesión
 ```
 
 Redibujarlo como diagrama (Draw.io o Figma) para la ficha. Las rutas reales están en `mobile/src/app/`.
 
 ## 8. Descripción de las pantallas implementadas
 
-| Pantalla            | Ruta                   | Qué hace                                                                                                                                          |
-| ------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Catálogo            | `/` (pestaña)          | Lista los productos con foto, precio y disponibilidad; busca por nombre o código y filtra por categoría; botón "Cargar más" al final de la lista. |
-| Detalle de producto | `/product/[productId]` | Foto grande, descripción, código, disponibilidad y precio de referencia; botón para solicitar.                                                    |
-| Inicio de sesión    | `/sign-in`             | **Formulario** de correo y contraseña con validación y mensaje de error; guarda la sesión de forma segura.                                        |
-| Nueva solicitud     | `/requests/new`        | **Formulario**: tipo (cotización o pedido), producto, cantidad y comentario, con validación; muestra la referencia al enviar.                     |
-| Mis solicitudes     | `/requests` (pestaña)  | Lista de solicitudes del cliente; si no hay, invita a ir al catálogo.                                                                             |
-| Cuenta              | `/account` (pestaña)   | Nombre, correo y rol del usuario; cerrar sesión.                                                                                                  |
+| Pantalla            | Ruta                   | Qué hace                                                                                                                                                        |
+| ------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inicio de sesión    | `/sign-in`             | Primera pantalla sin sesión. **Formulario** de correo y contraseña (con mostrar u ocultar) con validación y mensaje de error; guarda la sesión de forma segura. |
+| Catálogo            | `/` (pestaña)          | Lista los productos con foto, código, precio y disponibilidad; busca mientras se escribe y filtra por categoría con un menú nativo; carga más al bajar.         |
+| Detalle de producto | `/product/[productId]` | Foto, nombre y datos con etiqueta (precio de referencia, disponibilidad, código, categoría), descripción y botón para solicitar.                                |
+| Foto ampliada       | `/photo/[productId]`   | La foto del producto a pantalla completa, con zoom por pellizco y doble toque.                                                                                  |
+| Nueva solicitud     | `/requests/new`        | **Formulario**: tipo (cotización o pedido), producto, cantidad y comentario, con validación; muestra la referencia al enviar.                                   |
+| Mis solicitudes     | `/requests` (pestaña)  | Lista de solicitudes del cliente; si no hay, invita a ir al catálogo.                                                                                           |
+| Cuenta              | `/account` (pestaña)   | Avatar con iniciales, nombre, correo y rol del usuario; cerrar sesión.                                                                                          |
 
-Las seis funcionan en modo claro y oscuro. Para la ficha: una captura de cada una (Expo Go o el APK).
+Las siete funcionan en modo claro y oscuro. Para la ficha: una captura de cada una (Expo Go o el APK).
 El envío de la solicitud y la lista se conectan a la base cuando Enderson publique la API (Sprint 1).
 
 ## 9. Componentes reutilizables
 
-| Componente     | Ubicación                                  | Uso                                                     |
-| -------------- | ------------------------------------------ | ------------------------------------------------------- |
-| `Text`         | `mobile/src/components/ui`                 | Textos con la escala tipográfica y los colores del tema |
-| `Button`       | `mobile/src/components/ui`                 | Acción principal y secundaria, con estado de envío      |
-| `TextField`    | `mobile/src/components/ui`                 | Campo con etiqueta, ayuda y mensaje de error            |
-| `Chip`         | `mobile/src/components/ui`                 | Filtros del catálogo y opciones del formulario          |
-| `StateView`    | `mobile/src/components/ui`                 | Estados de cargando, vacío y error                      |
-| `ProductRow`   | `mobile/src/features/catalog/presentation` | Fila de producto en el catálogo                         |
-| `SignInPrompt` | `mobile/src/features/auth/presentation`    | Invitación a iniciar sesión en pestañas privadas        |
+| Componente         | Ubicación                                   | Uso                                                     |
+| ------------------ | ------------------------------------------- | ------------------------------------------------------- |
+| `Text`             | `mobile/src/components/ui`                  | Textos con la escala tipográfica y los colores del tema |
+| `Button`           | `mobile/src/components/ui`                  | Acción principal y secundaria, con estado de envío      |
+| `IconButton`       | `mobile/src/components/ui`                  | Acción con solo un icono (mostrar contraseña, sumar)    |
+| `TextField`        | `mobile/src/components/ui`                  | Campo con etiqueta, ayuda y mensaje de error            |
+| `SearchField`      | `mobile/src/components/ui`                  | Búsqueda con icono y botón para borrar                  |
+| `FilterMenu`       | `mobile/src/components/ui`                  | Filtro como icono que abre el menú desplegable nativo   |
+| `SegmentedControl` | `mobile/src/components/ui`                  | Elegir entre pocas opciones (cotización o pedido)       |
+| `InfoList`         | `mobile/src/components/ui`                  | Datos como etiqueta y valor (detalle, cuenta)           |
+| `Icon`, `IconTile` | `mobile/src/components/ui`                  | Iconos del sistema en trazo fino; icono sobre su fondo  |
+| `ScreenTitle`      | `mobile/src/components/ui`                  | Título pequeño y centrado de cada pestaña               |
+| `BottomBar`        | `mobile/src/components/ui`                  | Acción principal fija abajo, al alcance del pulgar      |
+| `StateView`        | `mobile/src/components/ui`                  | Estados de cargando, vacío y error                      |
+| `ProductRow`       | `mobile/src/features/catalog/presentation`  | Fila de producto en el catálogo                         |
+| `ProductImage`     | `mobile/src/features/catalog/presentation`  | Foto del producto que se funde con el tema              |
+| `QuantityField`    | `mobile/src/features/requests/presentation` | Cantidad con botones de restar y sumar                  |
 
 Los colores, espacios y tamaños vienen de un solo archivo de tema (`mobile/src/core/theme.ts`).
 
