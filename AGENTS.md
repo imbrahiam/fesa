@@ -2,7 +2,21 @@
 
 These rules bind every AI agent and every person working in this repository. Read this file fully
 before the first change. `README.md` describes the architecture (Spanish); `docs/tareas.md` holds
-the assigned work (Spanish).
+the assigned work (Spanish); `docs/especificacion.md` holds the technical spec every task builds
+against: roles, request states, API contracts, file and function names, and test conventions.
+
+## Starting a task
+
+1. Find the task's card in `docs/tareas.md` by its ID (for example `EN-04`) and check that it is
+   assigned to this clone's member (`git config --get fesa.member`).
+2. Read its **Para el agente** block and every `especificacion.md` section it cites (§2, §4…), then
+   the skill for the task (table below).
+3. Check **Depende de**: if a dependency is not in `main`, say so and stop, unless the card says how
+   to proceed without it.
+4. Build exactly the files, names and behaviour the card and the spec give. Where they do not
+   decide something, ask the person; never invent a name, a state, a permission or an error code.
+   Where the code already contradicts the spec, follow the code and say so in the PR so the lead
+   updates the spec.
 
 You work **for one team member**: the person whose clone you are running in. You do that person's
 assigned work, in that person's area, under that person's name. Nothing else.
