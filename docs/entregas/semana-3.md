@@ -21,14 +21,14 @@ clínica y se llenan ese día o justo después; todo lo demás ya está listo.
 
 ### 1. Datos del equipo
 
-| Campo                                 | Valor                                                                                                                        |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Nombre del proyecto                   | Plataforma de Gestión Comercial y Pedidos para FESA, SRL (aplicación móvil y panel web)                                      |
-| Nombre del equipo                     | FESA Digital (Grupo A)                                                                                                       |
-| Integrantes presentes                 | Brahiam Isaí Montero Santillán (100093435), Luis Margarin (100076383), Oliver Leo (100070779), Enderson Estrella (100071565) |
-| Fecha de la sesión                    | ____                                                                                                                         |
-| Facilitador o experto invitado        | ____                                                                                                                         |
-| Stack tecnológico definido (Semana 2) | Web: React + TypeScript (TanStack Start sobre Vite), Node.js + TypeScript, PostgreSQL (Neon), Git + GitHub y Trello, Vercel  |
+| Campo                                 | Valor                                                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Nombre del proyecto                   | Plataforma de Gestión Comercial y Pedidos para FESA, SRL (aplicación móvil y panel web)                                     |
+| Nombre del equipo                     | FESA Digital (Grupo A)                                                                                                      |
+| Integrantes presentes                 | Brahiam Isaí Montero Santillán, Luis Margarin, Oliver Leo, Enderson Estrella                                                |
+| Fecha de la sesión                    | ____                                                                                                                        |
+| Facilitador o experto invitado        | ____                                                                                                                        |
+| Stack tecnológico definido (Semana 2) | Web: React + TypeScript (TanStack Start sobre Vite), Node.js + TypeScript, PostgreSQL (Neon), Git + GitHub y Trello, Vercel |
 
 ### 2. Resumen de la exposición (llenar antes de exponer; guion de 5 minutos)
 
