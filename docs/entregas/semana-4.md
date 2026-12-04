@@ -60,7 +60,8 @@ relación:
 
 `verifications` no tiene relaciones: guarda códigos temporales por correo.
 
-Referencia para dibujarlo (se ve como diagrama en GitHub):
+Para dibujarlo en [dbdiagram.io](https://dbdiagram.io/d): pegar [`diagrama-er.dbml`](diagrama-er.dbml)
+(11 tablas, enums, relaciones y grupos por color) y exportar como PNG o PDF. Vista rápida en GitHub:
 
 ```mermaid
 erDiagram
@@ -269,15 +270,43 @@ reescribe.
 Nada es público: sin sesión la única pantalla es el inicio de sesión, sin barra de pestañas. Al
 ingresar aparece la barra con tres pestañas: **Catálogo · Solicitudes · Cuenta**.
 
-```text
-Inicio de sesión ──► Catálogo (pestaña)
-Catálogo ──► Detalle de producto ──► Foto ampliada
-                    └──► Nueva solicitud ──► Confirmación con referencia ──► Mis solicitudes
-Solicitudes (pestaña) ──► Mis solicitudes ──► Detalle de solicitud (Sprint 2)
-Cuenta (pestaña) ──► Cerrar sesión ──► Inicio de sesión
+```mermaid
+flowchart LR
+  login["<b>Inicio de sesión</b><br/><small>/sign-in</small>"]
+
+  subgraph tabs["Barra de pestañas (solo con sesión)"]
+    direction TB
+    cat["<b>Catálogo</b><br/><small>/ · pestaña</small>"]
+    mine["<b>Mis solicitudes</b><br/><small>/requests · pestaña</small>"]
+    acct["<b>Cuenta</b><br/><small>/account · pestaña</small>"]
+  end
+
+  prod["<b>Detalle de producto</b><br/><small>/product/[productId]</small>"]
+  photo["<b>Foto ampliada</b><br/><small>/photo/[productId]</small>"]
+  newreq["<b>Nueva solicitud</b><br/><small>/requests/new · formulario</small>"]
+  ok["<b>Confirmación</b><br/><small>referencia, fecha y estado</small>"]
+  det["<b>Detalle de solicitud</b><br/><small>historial · Sprint 2</small>"]
+
+  login -- "Ingresar" --> cat
+  cat --> prod
+  prod -- "Tocar la foto" --> photo
+  prod -- "Solicitar" --> newreq
+  newreq -- "Enviar" --> ok
+  ok -- "Ver mis solicitudes" --> mine
+  mine -.-> det
+  acct -- "Cerrar sesión" --> login
+
+  classDef start fill:#1B3A5C,stroke:#1B3A5C,color:#FFFFFF
+  classDef action fill:#FBEFF1,stroke:#A03844,color:#7A2431
+  classDef future fill:#FFFFFF,stroke:#8FA3B8,color:#5B6B7C,stroke-dasharray:5 4
+  class login start
+  class newreq,ok action
+  class det future
 ```
 
-Redibujarlo como diagrama (Draw.io o Figma) para la ficha. Las rutas reales están en `mobile/src/app/`.
+La fuente con el estilo de exportación está en [`mapa-navegacion.mmd`](mapa-navegacion.mmd); para la imagen de la
+ficha: `npx @mermaid-js/mermaid-cli@12.2.0 -i docs/entregas/mapa-navegacion.mmd -o mapa.png -s 3 -b white`.
+Las rutas reales están en `mobile/src/app/`.
 
 ## 8. Descripción de las pantallas implementadas
 

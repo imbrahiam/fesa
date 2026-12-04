@@ -1,0 +1,219 @@
+// FESA Digital (Grupo A) · Modelo entidad-relación · PostgreSQL 18
+// Pegar en https://dbdiagram.io/d · 11 tablas, misma forma que drizzle/ y docs/entregas/semana-4.md
+
+Project fesa_digital {
+  database_type: 'PostgreSQL'
+  Note: 'Plataforma de Gestión Comercial y Pedidos para FESA, SRL'
+}
+
+Enum availability {
+  available
+  limited
+  on_request
+}
+
+Enum user_role {
+  customer
+  sales
+  admin
+}
+
+Enum request_type {
+  quote [note: 'Cotización']
+  order [note: 'Pedido']
+}
+
+Enum request_status {
+  pending
+  in_review
+  quoted
+  confirmed
+  dispatched
+  delivered
+  cancelled
+}
+
+Enum push_platform {
+  android
+  ios
+}
+
+// ---------- Catálogo ----------
+
+Table categories [headercolor: #4A6F8C] {
+  id integer [pk, increment]
+  slug varchar(60) [not null, unique, note: 'Nombre corto para la URL']
+  name varchar(100) [not null]
+}
+
+Table products [headercolor: #4A6F8C] {
+  id integer [pk, increment]
+  sku varchar(40) [not null, unique, note: 'Código del producto']
+  name varchar(150) [not null]
+  description text [not null, default: '']
+  category_id integer [not null]
+  reference_price "numeric(12,2)" [not null, note: '>= 0; lo confirma ventas']
+  image_key text [note: 'Ruta de la foto en el almacenamiento']
+  availability availability [not null, default: 'available']
+  active boolean [not null, default: true, note: 'Falso = desactivado; no se borra']
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    category_id
+    name
+  }
+}
+
+// ---------- Clientes y acceso ----------
+
+Table customers [headercolor: #1B3A5C] {
+  id integer [pk, increment]
+  business_name varchar(150) [not null, note: 'Razón social']
+  tax_id varchar(11) [not null, unique, note: 'RNC (9 dígitos) o cédula (11)']
+  phone varchar(20)
+  address text
+  city varchar(80)
+  active boolean [not null, default: true]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table users [headercolor: #1B3A5C] {
+  id text [pk, note: 'Generado por Better Auth']
+  name varchar(120) [not null]
+  email varchar(254) [not null, unique]
+  email_verified boolean [not null, default: false]
+  image text
+  role user_role [not null, default: 'customer']
+  customer_id integer [note: 'Nulo para el personal de FESA']
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+Table sessions [headercolor: #1B3A5C] {
+  id text [pk]
+  user_id text [not null]
+  token text [not null, unique]
+  expires_at timestamptz [not null]
+  ip_address text
+  user_agent text
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+Table accounts [headercolor: #1B3A5C] {
+  id text [pk]
+  user_id text [not null]
+  account_id text [not null]
+  provider_id text [not null, note: 'credential']
+  password text [note: 'Cifrada; nunca en texto plano']
+  access_token text
+  refresh_token text
+  id_token text
+  access_token_expires_at timestamptz
+  refresh_token_expires_at timestamptz
+  scope text
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    (provider_id, account_id) [unique]
+  }
+}
+
+Table verifications [headercolor: #1B3A5C, note: 'Sin relaciones: códigos temporales por correo'] {
+  id text [pk]
+  identifier text [not null, note: 'Correo']
+  value text [not null]
+  expires_at timestamptz [not null]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+Table push_tokens [headercolor: #1B3A5C] {
+  id integer [pk, increment]
+  user_id text [not null]
+  token text [not null, unique, note: 'ExponentPushToken[...]']
+  platform push_platform [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+// ---------- Solicitudes ----------
+
+Table requests [headercolor: #A03844] {
+  id integer [pk, increment]
+  reference varchar(20) [not null, unique, note: 'COT-2026-0001 / PED-2026-0001']
+  customer_id integer [not null]
+  created_by text [not null]
+  type request_type [not null]
+  status request_status [not null, default: 'pending']
+  comment text [note: 'Máximo 500 caracteres']
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    customer_id
+    status
+  }
+}
+
+Table request_items [headercolor: #A03844] {
+  id integer [pk, increment]
+  request_id integer [not null]
+  product_id integer [not null]
+  product_name varchar(150) [not null, note: 'Valor histórico al solicitar']
+  reference_price "numeric(12,2)" [not null, note: 'Valor histórico al solicitar; >= 0']
+  quantity integer [not null, note: '> 0 y <= 100 000']
+
+  indexes {
+    (request_id, product_id) [unique]
+  }
+}
+
+Table request_status_history [headercolor: #A03844, note: 'Solo se insertan filas'] {
+  id integer [pk, increment]
+  request_id integer [not null]
+  from_status request_status [note: 'Nulo en el registro inicial']
+  to_status request_status [not null]
+  changed_by text [not null]
+  note text [note: 'Observación de ventas; máximo 500']
+  created_at timestamptz [not null, default: `now()`]
+
+  indexes {
+    request_id
+  }
+}
+
+// ---------- Relaciones (todas 1:N) ----------
+
+Ref: products.category_id > categories.id
+Ref: users.customer_id > customers.id
+Ref: requests.customer_id > customers.id
+Ref: requests.created_by > users.id
+Ref: request_items.request_id > requests.id [delete: cascade]
+Ref: request_items.product_id > products.id
+Ref: request_status_history.request_id > requests.id
+Ref: request_status_history.changed_by > users.id
+Ref: push_tokens.user_id > users.id [delete: cascade]
+Ref: sessions.user_id > users.id [delete: cascade]
+Ref: accounts.user_id > users.id [delete: cascade]
+
+TableGroup catalogo [color: #4A6F8C] {
+  categories
+  products
+}
+
+TableGroup clientes_y_acceso [color: #1B3A5C] {
+  customers
+  users
+  sessions
+  accounts
+  verifications
+  push_tokens
+}
+
+TableGroup solicitudes [color: #A03844] {
+  requests
+  request_items
+  request_status_history
+}

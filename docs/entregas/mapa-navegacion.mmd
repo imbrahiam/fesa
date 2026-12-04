@@ -1,0 +1,51 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Helvetica Neue, Helvetica, Arial, sans-serif"
+    fontSize: 15px
+    primaryColor: "#F4F6F9"
+    primaryBorderColor: "#1B3A5C"
+    primaryTextColor: "#1B3A5C"
+    lineColor: "#4A6F8C"
+    edgeLabelBackground: "#FFFFFF"
+    clusterBkg: "#FAFBFC"
+    clusterBorder: "#C9D3DE"
+  flowchart:
+    curve: basis
+    nodeSpacing: 46
+    rankSpacing: 62
+    padding: 14
+    wrappingWidth: 320
+---
+flowchart LR
+  login["<b>Inicio de sesión</b><br/><small>/sign-in</small>"]
+
+  subgraph tabs["Barra de pestañas (solo con sesión)"]
+    direction TB
+    cat["<b>Catálogo</b><br/><small>/ · pestaña</small>"]
+    mine["<b>Mis solicitudes</b><br/><small>/requests · pestaña</small>"]
+    acct["<b>Cuenta</b><br/><small>/account · pestaña</small>"]
+  end
+
+  prod["<b>Detalle de producto</b><br/><small>/product/[productId]</small>"]
+  photo["<b>Foto ampliada</b><br/><small>/photo/[productId]</small>"]
+  newreq["<b>Nueva solicitud</b><br/><small>/requests/new · formulario</small>"]
+  ok["<b>Confirmación</b><br/><small>referencia, fecha y estado</small>"]
+  det["<b>Detalle de solicitud</b><br/><small>historial · Sprint 2</small>"]
+
+  login -- "Ingresar" --> cat
+  cat --> prod
+  prod -- "Tocar la foto" --> photo
+  prod -- "Solicitar" --> newreq
+  newreq -- "Enviar" --> ok
+  ok -- "Ver mis solicitudes" --> mine
+  mine -.-> det
+  acct -- "Cerrar sesión" --> login
+
+  classDef start fill:#1B3A5C,stroke:#1B3A5C,color:#FFFFFF
+  classDef action fill:#FBEFF1,stroke:#A03844,color:#7A2431
+  classDef future fill:#FFFFFF,stroke:#8FA3B8,color:#5B6B7C,stroke-dasharray:5 4
+  class login start
+  class newreq,ok action
+  class det future
