@@ -198,7 +198,7 @@ en el repositorio, como ya hace el catálogo.
 
 ## 5. Funciones de servidor del panel web
 
-Siguen `.claude/skills/add-server-function/SKILL.md`: contrato en `*.schema.ts`, función en
+Siguen `AGENTS.md`: contrato en `*.schema.ts`, función en
 `*.functions.ts`, consultas en `src/server/<módulo>/<módulo>.repository.ts` y, cuando hay
 transacción o regla, servicio en `src/server/<módulo>/<módulo>.service.ts`.
 
@@ -225,7 +225,7 @@ transacción o regla, servicio en `src/server/<módulo>/<módulo>.service.ts`.
 
 ## 6. App móvil
 
-Sigue `.claude/skills/build-mobile-screen/SKILL.md`. Cada módulo en
+Sigue `AGENTS.md`. Cada módulo en
 `mobile/src/features/<módulo>/{domain,data,presentation}`; rutas en `mobile/src/app/`.
 
 | Pantalla o pieza                            | Ruta o archivo                                                                                                                                                        | Tarjeta |
@@ -250,7 +250,7 @@ Sigue `.claude/skills/build-mobile-screen/SKILL.md`. Cada módulo en
 
 ## 7. Panel web
 
-Sigue `.claude/skills/add-route/SKILL.md` y `.claude/skills/build-ui/SKILL.md`. Las rutas ya existen
+Sigue `AGENTS.md`. Las rutas ya existen
 como marcador (`ModulePlaceholder`) en `src/routes/dashboard/`; se reemplaza el marcador, no se crea
 otra ruta.
 

@@ -40,9 +40,9 @@ if (!member || !members.includes(member)) {
 
 const major = Number(process.versions.node.split('.')[0]);
 if (major !== 26)
-  fail(`Node 26 is required (found ${process.versions.node}). See AGENTS.md, "Setup".`);
+  fail(`Node 26 is required (found ${process.versions.node}). See README.md, "Empezar".`);
 if (!has('docker', 'compose', 'version')) {
-  fail('Docker with Compose is required and must be running. See AGENTS.md, "Setup".');
+  fail('Docker with Compose is required and must be running. See README.md, "Empezar".');
 }
 
 // Commits must carry the person who owns the work, so `git blame` names a teammate, not a tool.

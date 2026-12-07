@@ -130,7 +130,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 ### [OL-04] Script de la base de datos con datos de prueba
 
 - **Asignado:** Oliver · **Etiquetas:** entrega académica, base de datos, RF-04 a RF-12 · **Iteración:** Semanas 3-4 · **Vence:** 12 dic
-- **Descripción:** Seguir `.claude/skills/change-database/SKILL.md`. El script es la migración que
+- **Descripción:** Seguir `AGENTS.md`. El script es la migración que
   genera Drizzle; el seed carga los datos.
 - [ ] En `src/server/db/schema.ts`: `customers`, `requests`, `request_items`, `request_status_history`, `push_tokens` y `users.customer_id`
 - [ ] Restricciones: cantidad > 0, referencia única, claves foráneas, historial solo de inserción
@@ -139,7 +139,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] PR con captura de `pnpm db:migrate` y `pnpm db:seed` sin errores
 - **Criterio de aceptación:** la base vacía queda creada y poblada con dos comandos, sin errores.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/change-database/SKILL.md`; el diccionario de `entregas/semana-4.md` §3
+  - **Lee:** `AGENTS.md`; el diccionario de `entregas/semana-4.md` §3
     (columna por columna: tipo, nulo, clave, restricción); `especificacion.md` §2 (enum
     `request_status`) y §3 (referencia).
   - **Archivos:** `src/server/db/schema.ts` (enums `request_type`, `request_status`,
@@ -212,7 +212,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Pruebas contra PostgreSQL real
 - **Criterio de aceptación:** la respuesta cumple `productSummarySchema`; un id inactivo da 404.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/add-server-function/SKILL.md`, `especificacion.md` §4 (errores y tabla
+  - **Lee:** `AGENTS.md`, `especificacion.md` §4 (errores y tabla
     de rutas), `src/server/catalog/catalog.repository.ts` (reutiliza su `select` y el mapeo de
     `imageUrl`; extrae una función común en lugar de copiarlo).
   - **Archivos:** `src/server/catalog/catalog.repository.ts` (`findProduct(id)` que devuelve
@@ -235,7 +235,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Registro estructurado de cada solicitud creada (sin datos del cliente)
 - **Criterio de aceptación:** dos solicitudes simultáneas nunca comparten referencia; sin sesión responde 401.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/add-server-function/SKILL.md`, `especificacion.md` §1, §2 (historial
+  - **Lee:** `AGENTS.md`, `especificacion.md` §1, §2 (historial
     inicial), §3 (referencia) y §4 (sesión en rutas API, errores).
   - **Archivos:** `src/server/auth/api-session.ts` (`requireApiUser`),
     `src/features/requests/request-reference.ts` y su `.test.ts` (`formatReference`),
@@ -260,7 +260,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Pruebas del dominio (`request-form.ts`)
 - **Criterio de aceptación:** con EN-04 integrado, una solicitud enviada desde el teléfono aparece en la base.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/build-mobile-screen/SKILL.md`, `especificacion.md` §6 (borrador y sus
+  - **Lee:** `AGENTS.md`, `especificacion.md` §6 (borrador y sus
     reglas), `DESIGN.md`, la pantalla actual `features/requests/presentation/new-request-screen.tsx`.
   - **Archivos:** `mobile/src/features/requests/domain/request-draft.ts` y su `.test.ts`
     (reductor: `add`, `setQuantity`, `remove`, `clear`; convierte a `CreateRequestInput`),
@@ -367,7 +367,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Detalle con línea de tiempo del historial
 - **Criterio de aceptación:** el historial coincide con los cambios registrados.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/build-mobile-screen/SKILL.md`, `especificacion.md` §2 (textos de
+  - **Lee:** `AGENTS.md`, `especificacion.md` §2 (textos de
     estado), §4 (contratos de lista y detalle) y §6.
   - **Archivos:** `mobile/src/features/requests/data/requests.api.ts` (`fetchRequests`,
     `fetchRequest`, `cancelRequest`) y `requests.queries.ts`; `requests-screen.tsx` con filtro por
@@ -386,7 +386,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Cambio de estado con observación obligatoria; la fila se actualiza sin recargar
 - **Criterio de aceptación:** el cambio se ve de inmediato en el panel y en la app.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/add-route/SKILL.md`, `.claude/skills/build-ui/SKILL.md`,
+  - **Lee:** `AGENTS.md`,
     `especificacion.md` §2, §5 y §7; la referencia de forma es `src/routes/_site/catalog.tsx`.
   - **Archivos:** `src/routes/dashboard/requests.tsx` (reemplaza `ModulePlaceholder`; `q`, `status`
     y `page` en la URL con `validateSearch`), `src/features/requests/requests.queries.ts`,
@@ -439,7 +439,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Tocar el aviso abre la solicitud; registro de cuenta desde la app
 - **Criterio de aceptación:** sin permiso la app funciona igual.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/build-mobile-screen/SKILL.md`, `especificacion.md` §6 y §8, backlog
+  - **Lee:** `AGENTS.md`, `especificacion.md` §6 y §8, backlog
     HU-02 y HU-10, la documentación vigente de `expo-notifications`.
   - **Archivos:** `mobile/src/features/notifications/` (domain: cuándo pedir permiso; data: obtener el
     token y `POST /api/v1/push-tokens`; presentation: pantalla previa que explica el aviso), manejo
@@ -457,7 +457,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Cambiar rol, crear/editar/desactivar productos y clientes, vincular usuarios; todo con `withRole('admin')`
 - **Criterio de aceptación:** solo un administrador puede ejecutarlas (probado).
 - **Para el agente:**
-  - **Lee:** `.claude/skills/add-server-function/SKILL.md`, `especificacion.md` §1 y §5 (nombres de
+  - **Lee:** `AGENTS.md`, `especificacion.md` §1 y §5 (nombres de
     funciones, archivos y middleware de cada una).
   - **Archivos:** `src/features/{users,products,customers}/*.schema.ts` y `*.functions.ts`,
     repositorios en `src/server/{users,products,customers}/`, pruebas `*.db.test.ts`.
@@ -473,7 +473,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] `/dashboard/users`, `/dashboard/products` y `/dashboard/customers`
 - **Criterio de aceptación:** cada formulario valida con el contrato compartido y muestra el error junto al campo.
 - **Para el agente:**
-  - **Lee:** `.claude/skills/add-route/SKILL.md`, `.claude/skills/build-ui/SKILL.md`,
+  - **Lee:** `AGENTS.md`,
     `especificacion.md` §1 (ventas ve, solo admin edita) y §7.
   - **Archivos:** las tres rutas en `src/routes/dashboard/` (reemplazan `ModulePlaceholder`),
     `*.queries.ts` y componentes en `src/features/{users,products,customers}/components/`.

@@ -59,6 +59,6 @@ const foreign = foreignPaths(paths, member, config);
 if (foreign.length > 0) {
   const list = foreign.map(({ path, owner }) => `  ${path}  (owner: ${owner})`).join('\n');
   fail(
-    `${member} may not change these paths:\n${list}\n\nLeave them out of the commit and ask their owner for the change (see AGENTS.md, "Ownership").`,
+    `${member} may not change these paths:\n${list}\n\nLeave them out of the commit and ask their owner for the change (see ownership.json).`,
   );
 }
