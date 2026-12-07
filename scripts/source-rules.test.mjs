@@ -3,7 +3,7 @@
  * rule it guards; when one fails, fix the code, not the test.
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean);
@@ -27,6 +27,18 @@ const uiCode = code.filter(
     path !== 'mobile/src/core/theme.ts' &&
     path !== 'src/lib/theme.ts',
 );
+
+describe('routes', () => {
+  it('registers every route file in src/routeTree.gen.ts (run pnpm build or pnpm dev to regenerate)', () => {
+    const tree = read('src/routeTree.gen.ts');
+    const files = readdirSync('src/routes', { recursive: true, encoding: 'utf8' })
+      .filter(
+        (path) => /\.(ts|tsx)$/.test(path) && !path.split('/').some((part) => part.startsWith('-')),
+      )
+      .map((path) => `./routes/${path.replace(/\.(ts|tsx)$/, '')}`);
+    expect(files.filter((route) => !tree.includes(`from '${route}'`))).toEqual([]);
+  });
+});
 
 describe('colour comes only from the theme tokens', () => {
   it('has no hex colour literal outside the token files', () => {
