@@ -28,5 +28,10 @@ jobs:
       - name: Ownership and branch name
         if: github.event_name == 'pull_request'
         run: node scripts/check-ownership.mjs --ci
+      - name: Applied migrations stay unchanged
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only --diff-filter=MDR "origin/${{ github.base_ref }}...HEAD" -- drizzle)
+          if [ -n "$changed" ]; then echo "Write a new migration instead of editing: $changed"; exit 1; fi
       - run: pnpm check
       - run: pnpm build
