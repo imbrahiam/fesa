@@ -5,6 +5,7 @@ título del bloque es el título del issue; **Asignado**, **Etiquetas**, **Itera
 y **Vence** van en sus campos; el resto se pega tal cual como descripción (la lista de casillas queda
 como checklist). Cómo montar el tablero: [`entregas/github-projects.md`](entregas/github-projects.md).
 Las historias de usuario están en [`backlog.md`](backlog.md).
+Qué tarea espera a cuál, y qué se puede hacer ya: [`dependencias.md`](dependencias.md).
 
 Cada tarea tiene un solo responsable y solo esa persona (o su asistente de IA) la trabaja. El PR que
 la resuelve dice `Closes #<número del issue>`.
