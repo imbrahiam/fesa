@@ -26,8 +26,9 @@ y se detiene, salvo que la tarjeta indique cómo seguir.
 | Oliver Leo        | Diseño UI/UX            | Base de datos              | `oliver/`       |
 | Luis Margarin     | Calidad y documentación | Gestión, calidad y entrega | `luis/`         |
 
-**Calendario** (ajustar si el curso lo cambia): Semanas 3 y 4 (clínica, base de datos y prototipo):
-1–15 dic · Sprint 1: 16–29 dic · Sprint 2: 30 dic–12 ene · Sprint 3: 13–26 ene · Sprint 4: 27 ene–9 feb.
+**Calendario** (ajustado el 9 dic a las fechas de Moodle): Semanas 3 y 4: 1–15 dic · Semanas 5 y 6
+(primer incremento y beta): 9–18 dic, con el Sprint 1 y la mitad del Sprint 2 adelantados (ver abajo)
+· Sprint 3: 13–26 ene · Sprint 4: 27 ene–9 feb.
 
 ---
 
@@ -166,7 +167,7 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [x] Al menos tres pantallas con navegación real y un formulario
 - [x] Inventario de pantallas, mapa de navegación y componentes reutilizables (en `entregas/semana-4.md`)
 - [x] Ícono, ícono adaptable y pantalla de inicio con el logo de FESA
-- [ ] Capturas en claro y oscuro de cada pantalla, para la ficha (a Luis)
+- [x] Capturas de las cuatro pantallas de la ficha, tomadas del APK (9 dic)
 - **Criterio de aceptación:** la app compila y abre en Expo Go sin errores.
 - **Para el agente:** solo queda la casilla de capturas. Siete pantallas (`entregas/semana-4.md` §8)
   en claro y oscuro, tomadas en el simulador o en Expo Go con la sesión de `cliente@fesa.test`, con
@@ -175,6 +176,8 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 ### [LU-03] APK del prototipo
 
 - **Asignado:** Luis · **Etiquetas:** entrega · **Iteración:** Semanas 3-4 · **Vence:** 14 dic
+- **Estado (9 dic):** Brahiam generó `EquipoA_Prototipo_FESA.apk` localmente para la Semana 4; esta
+  tarjeta queda para el APK con servidor público, que es la beta (LU-12).
 - **Descripción:** El perfil `preview` de `mobile/eas.json` ya produce un APK.
 - [ ] Crear una cuenta gratuita en expo.dev; dentro de `mobile/`: `pnpm dlx eas-cli@27.11.0 login`
 - [ ] `pnpm dlx eas-cli@27.11.0 build -p android --profile preview`, con `EXPO_PUBLIC_API_URL` apuntando al servidor público (LU-05). Si aún no existe, se entrega el enlace al repositorio con las instrucciones de Expo Go
@@ -187,8 +190,9 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - **Asignado:** Luis · **Etiquetas:** entrega académica, documentación · **Iteración:** Semanas 3-4 · **Vence:** 13 dic
 - **Descripción:** Armar `Ficha_BD_Prototipo_Semana_4.docx` con lo que entregan Oliver (OL-02 a
   OL-04) y Brahiam (BR-01), según [`entregas/semana-4.md`](entregas/semana-4.md).
-- [ ] Validación cruzada: cada pantalla usa tablas que existen y cada tabla tiene una pantalla
-- [ ] Lista de verificación marcada y firmas de todos
+- **Estado (9 dic):** hecha por Brahiam; la ficha está completa, con capturas y firmas.
+- [x] Validación cruzada: cada pantalla usa tablas que existen y cada tabla tiene una pantalla
+- [x] Lista de verificación marcada y firmas de todos
 - **Criterio de aceptación:** todas las secciones completas y revisadas por el líder el 14 dic.
 
 ### [BR-02] Revisar y entregar en Moodle
@@ -198,6 +202,88 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 - [ ] Integrar los PR y comprobar que `main` está en verde
 - [ ] Subir los entregables de las Semanas 3 y 4 con el enlace al repositorio
 - **Criterio de aceptación:** todo entregado antes del 15 dic, 23:58.
+
+---
+
+## Semanas 5 y 6 · Primer incremento y beta (cierres: 16 y 18 de diciembre)
+
+Qué se entrega y de dónde sale cada sección: [`entregas/semana-5.md`](entregas/semana-5.md) y
+[`entregas/semana-6.md`](entregas/semana-6.md). **Las fichas e informes los llena el asistente del
+líder** a partir del repositorio; a cada uno le toca solo esto:
+
+1. Cerrar sus tarjetas con un PR integrado en `main`, en la fecha de la tabla.
+2. Llenar en cada PR el bloque **Bitácora** de la plantilla (EQ-04).
+3. Enviar a Brahiam su autoevaluación y coevaluación (EQ-03).
+
+Las tarjetas de código ya existen más abajo; aquí solo se adelanta su fecha. Una tarjeta está
+**terminada** cuando su PR está integrado en `main` con CI en verde y se cumple su criterio de
+aceptación.
+
+| Fecha  | Oliver | Enderson | Brahiam                  | Luis                    |
+| ------ | ------ | -------- | ------------------------ | ----------------------- |
+| 10 dic | OL-04  | EN-02    |                          |                         |
+| 11 dic |        | EN-03    |                          | LU-09                   |
+| 12 dic |        | EN-04    |                          | LU-05                   |
+| 13 dic |        | EN-05    | BR-03                    |                         |
+| 14 dic |        | EN-06    | BR-04                    | LU-06                   |
+| 15 dic |        |          | BR-05                    | LU-12 (APK beta), EQ-03 |
+| 16 dic |        |          | BR-09 (entrega Semana 6) |                         |
+| 17 dic |        |          |                          | LU-10, LU-11            |
+| 18 dic |        |          | BR-09 (entrega Semana 5) |                         |
+
+**OL-04 es lo primero:** sin las tablas nuevas en `main`, Enderson no puede empezar EN-04.
+
+### [EQ-03] Autoevaluación individual y coevaluación del equipo (Semana 6)
+
+- **Asignado:** cada integrante · **Etiquetas:** entrega académica · **Vence:** 15 dic
+- [ ] Qué hice esta semana (tarjetas y PR), qué me costó y qué haría distinto (3 a 5 líneas)
+- [ ] Nota de 1 a 5 para cada compañero en aporte, cumplimiento de fechas y comunicación, con una
+      frase que la justifique
+- [ ] Un riesgo que veo para la defensa
+- **Criterio de aceptación:** las tres partes enviadas a Brahiam por WhatsApp antes del 15 dic a las 20:00.
+
+### [EQ-04] Bitácora en cada PR
+
+- **Asignado:** cada integrante · **Etiquetas:** entrega académica · **Vence:** en cada PR del 9 al 18 dic
+- [ ] Llenar el bloque **Bitácora** de la plantilla del PR: fecha y hora, cambios, problemas
+      encontrados y cómo se resolvieron, decisiones y lo que queda pendiente
+- **Criterio de aceptación:** ningún PR de estas semanas se integra con el bloque vacío.
+
+### [LU-12] APK beta con servidor público
+
+- **Asignado:** Luis · **Etiquetas:** entrega · **Vence:** 15 dic · **Depende de:** LU-05, BR-03
+- [ ] `pnpm dlx eas-cli@27.11.0 build -p android --profile preview` dentro de `mobile/`, con
+      `EXPO_PUBLIC_API_URL` apuntando al servidor de LU-05
+- [ ] Instalarlo en un teléfono Android real fuera de la red de la casa (datos móviles)
+- [ ] Pasar el archivo o el enlace de EAS a Brahiam
+- **Criterio de aceptación:** con datos móviles, `cliente@fesa.test` entra, ve el catálogo con fotos
+  y envía una solicitud que aparece en Mis solicitudes.
+
+### [LU-10] Revisión por pares con otro equipo (Semana 5)
+
+- **Asignado:** Luis · **Etiquetas:** entrega académica, calidad · **Vence:** 17 dic
+- [ ] Acordar con otro equipo del curso un intercambio: ellos prueban nuestro APK y nosotros el suyo
+- [ ] Un issue por error que nos reporten, con etiquetas `revisión-pares` y `bug`, y severidad
+      (crítico, medio o menor) en el título
+- [ ] Un comentario en el issue del tablero con los errores que les reportamos a ellos (resumen)
+- **Criterio de aceptación:** existe al menos un issue `revisión-pares` con el nombre del equipo,
+  la fecha y la severidad; los críticos quedan asignados a su responsable.
+
+### [LU-11] Notas de la clínica de proyectos (Semana 6)
+
+- **Asignado:** Luis · **Etiquetas:** entrega académica · **Vence:** el día de la clínica
+- [ ] Observaciones y recomendaciones del docente o experto, textuales
+- [ ] Semáforo o calificación que nos den, si la hay
+- **Criterio de aceptación:** las notas enviadas a Brahiam el mismo día de la clínica.
+
+### [BR-09] Fichas de las Semanas 5 y 6, informe técnico y entrega
+
+- **Asignado:** Brahiam · **Etiquetas:** entrega académica · **Vence:** 16 y 18 dic
+- [ ] Bajar `Ficha_Version_Beta_Semana_6.docx` de Moodle
+- [ ] Llenar las fichas y el informe técnico según `entregas/semana-5.md` y `entregas/semana-6.md`
+- [ ] README al día con la beta y cómo instalarla
+- [ ] Subir todo a Moodle con el enlace al repositorio
+- **Criterio de aceptación:** Semana 6 entregada antes del 16 dic y Semana 5 antes del 18 dic, a las 23:58.
 
 ---
 
