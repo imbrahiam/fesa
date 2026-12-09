@@ -176,14 +176,8 @@ diciembre**; el líder revisa el 14 y entrega el 15.
 ### [LU-03] APK del prototipo
 
 - **Asignado:** Luis · **Etiquetas:** entrega · **Iteración:** Semanas 3-4 · **Vence:** 14 dic
-- **Estado (9 dic):** Brahiam generó `EquipoA_Prototipo_FESA.apk` localmente para la Semana 4; esta
-  tarjeta queda para el APK con servidor público, que es la beta (LU-12).
-- **Descripción:** El perfil `preview` de `mobile/eas.json` ya produce un APK.
-- [ ] Crear una cuenta gratuita en expo.dev; dentro de `mobile/`: `pnpm dlx eas-cli@27.11.0 login`
-- [ ] `pnpm dlx eas-cli@27.11.0 build -p android --profile preview`, con `EXPO_PUBLIC_API_URL` apuntando al servidor público (LU-05). Si aún no existe, se entrega el enlace al repositorio con las instrucciones de Expo Go
-- [ ] Si EAS pide cambiar `eas.json`, describir el cambio a Brahiam (es su carpeta)
-- [ ] Probar el APK en un teléfono Android y subir el enlace o archivo a Moodle
-- **Criterio de aceptación:** el APK instala y abre el catálogo.
+- **Estado (9 dic):** hecha por Brahiam. `EquipoA_Prototipo_FESA.apk` apunta al servidor público
+  `https://fesa.brahiam.com` (LU-05) y abre el catálogo con fotos.
 
 ### [LU-04] Ficha de base de datos y prototipo (Semana 4)
 
@@ -219,17 +213,17 @@ Las tarjetas de código ya existen más abajo; aquí solo se adelanta su fecha. 
 **terminada** cuando su PR está integrado en `main` con CI en verde y se cumple su criterio de
 aceptación.
 
-| Fecha  | Oliver | Enderson | Brahiam                  | Luis                    |
-| ------ | ------ | -------- | ------------------------ | ----------------------- |
-| 10 dic | OL-04  | EN-02    |                          |                         |
-| 11 dic |        | EN-03    |                          | LU-09                   |
-| 12 dic |        | EN-04    |                          | LU-05                   |
-| 13 dic |        | EN-05    | BR-03                    |                         |
-| 14 dic |        | EN-06    | BR-04                    | LU-06                   |
-| 15 dic |        |          | BR-05                    | LU-12 (APK beta), EQ-03 |
-| 16 dic |        |          | BR-09 (entrega Semana 6) |                         |
-| 17 dic |        |          |                          | LU-10, LU-11            |
-| 18 dic |        |          | BR-09 (entrega Semana 5) |                         |
+| Fecha  | Oliver | Enderson | Brahiam                  | Luis         |
+| ------ | ------ | -------- | ------------------------ | ------------ |
+| 10 dic | OL-04  | EN-02    |                          |              |
+| 11 dic |        | EN-03    |                          | LU-09, LU-13 |
+| 12 dic |        | EN-04    |                          |              |
+| 13 dic |        | EN-05    | BR-03                    |              |
+| 14 dic |        | EN-06    | BR-04                    | LU-06        |
+| 15 dic |        |          | BR-05, APK beta          | LU-12, EQ-03 |
+| 16 dic |        |          | BR-09 (entrega Semana 6) |              |
+| 17 dic |        |          |                          | LU-10, LU-11 |
+| 18 dic |        |          | BR-09 (entrega Semana 5) |              |
 
 **OL-04 es lo primero:** sin las tablas nuevas en `main`, Enderson no puede empezar EN-04.
 
@@ -249,15 +243,24 @@ aceptación.
       encontrados y cómo se resolvieron, decisiones y lo que queda pendiente
 - **Criterio de aceptación:** ningún PR de estas semanas se integra con el bloque vacío.
 
-### [LU-12] APK beta con servidor público
+### [LU-12] Probar la beta en un teléfono real
 
-- **Asignado:** Luis · **Etiquetas:** entrega · **Vence:** 15 dic · **Depende de:** LU-05, BR-03
-- [ ] `pnpm dlx eas-cli@27.11.0 build -p android --profile preview` dentro de `mobile/`, con
-      `EXPO_PUBLIC_API_URL` apuntando al servidor de LU-05
-- [ ] Instalarlo en un teléfono Android real fuera de la red de la casa (datos móviles)
-- [ ] Pasar el archivo o el enlace de EAS a Brahiam
-- **Criterio de aceptación:** con datos móviles, `cliente@fesa.test` entra, ve el catálogo con fotos
-  y envía una solicitud que aparece en Mis solicitudes.
+- **Asignado:** Luis · **Etiquetas:** calidad · **Vence:** 15 dic · **Depende de:** el APK beta que
+  genera Brahiam con BR-03 integrado
+- [ ] Instalar el APK en un teléfono Android real, con datos móviles (fuera del Wi-Fi de la casa)
+- [ ] Recorrer los casos del plan de pruebas (LU-06) con `cliente@fesa.test` / `fesa-demo-2026`
+- [ ] Un issue con etiqueta `bug` por cada error, con severidad (crítico, medio o menor) y pasos
+- **Criterio de aceptación:** cada caso del plan tiene resultado (pasa o issue abierto) y Brahiam
+  recibe el resumen antes del 15 dic a las 20:00.
+
+### [LU-13] Arreglar el Dockerfile para el workspace con la app móvil
+
+- **Asignado:** Luis · **Etiquetas:** entrega · **Vence:** 11 dic
+- **Descripción:** `docker build .` falla con `ERR_PNPM_OUTDATED_LOCKFILE`: el `Dockerfile` copia
+  `package.json`, `pnpm-lock.yaml` y `pnpm-workspace.yaml`, pero no `mobile/package.json`, y el
+  lockfile incluye ese paquete. El servidor público usa hoy una copia corregida fuera del repo.
+- [ ] Agregar `COPY mobile/package.json mobile/` antes de `pnpm install`
+- **Criterio de aceptación:** `docker compose --profile app up --build` levanta la app sin errores.
 
 ### [LU-10] Revisión por pares con otro equipo (Semana 5)
 
@@ -279,7 +282,7 @@ aceptación.
 ### [BR-09] Fichas de las Semanas 5 y 6, informe técnico y entrega
 
 - **Asignado:** Brahiam · **Etiquetas:** entrega académica · **Vence:** 16 y 18 dic
-- [ ] Bajar `Ficha_Version_Beta_Semana_6.docx` de Moodle
+- [x] Bajar `Ficha_Version_Beta_Semana_6.docx` de Moodle
 - [ ] Llenar las fichas y el informe técnico según `entregas/semana-5.md` y `entregas/semana-6.md`
 - [ ] README al día con la beta y cómo instalarla
 - [ ] Subir todo a Moodle con el enlace al repositorio
@@ -361,7 +364,10 @@ aceptación.
     completo con EN-04 corriendo localmente.
   - **Fuera de alcance:** la API; avisos push.
 
-### [LU-05] Servidor público de pruebas (Vercel + Neon)
+### [LU-05] Servidor público de pruebas
+
+- **Estado (9 dic):** hecha por Brahiam en su VPS, no en Vercel + Neon: `https://fesa.brahiam.com`,
+  con Postgres, almacenamiento de fotos y el seed cargado. El texto de abajo queda como referencia.
 
 - **Asignado:** Luis · **Etiquetas:** entrega · **Iteración:** Sprint 1 · **Estimación:** 3
 - [ ] Proyecto en Vercel conectado al repositorio y base en Neon con migraciones y seed

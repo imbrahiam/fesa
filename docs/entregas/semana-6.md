@@ -36,7 +36,6 @@ se declara como riesgo.
 
 ## Riesgos ya conocidos
 
-- La beta depende del servidor público (LU-05): si no está el 12 dic, el APK solo funciona en la red
-  local.
+- La beta depende del servidor público `https://fesa.brahiam.com` (un VPS del líder): si se cae el
+  día de la prueba, la app no carga datos.
 - La administración de roles (HU-03) no tiene pantalla en la beta.
-- La plantilla `Ficha_Version_Beta_Semana_6.docx` aún no está descargada: Brahiam la baja de Moodle.
