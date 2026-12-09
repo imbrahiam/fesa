@@ -22,15 +22,15 @@ Un cliente no puede consultar solicitudes pertenecientes a otra empresa. Cuando 
 
 Una solicitud puede tener uno de los siguientes estados:
 
-| Código | Nombre visible | Descripción | Estado final |
-|---|---|---|---|
-| `pending` | Pendiente de revisión | La solicitud acaba de ser creada y espera atención del personal de ventas. | No |
-| `in_review` | En revisión | El personal de ventas está revisando la solicitud. | No |
-| `quoted` | Cotizada | Se ha preparado una cotización para el cliente. | No |
-| `confirmed` | Confirmada | El cliente aceptó la cotización o se confirmó el pedido. | No |
-| `dispatched` | Despachada | El pedido ha sido despachado. | No |
-| `delivered` | Entregada | El pedido fue entregado. | Sí |
-| `cancelled` | Cancelada | La solicitud fue cancelada. | Sí |
+| Código       | Nombre visible        | Descripción                                                                | Estado final |
+| ------------ | --------------------- | -------------------------------------------------------------------------- | ------------ |
+| `pending`    | Pendiente de revisión | La solicitud acaba de ser creada y espera atención del personal de ventas. | No           |
+| `in_review`  | En revisión           | El personal de ventas está revisando la solicitud.                         | No           |
+| `quoted`     | Cotizada              | Se ha preparado una cotización para el cliente.                            | No           |
+| `confirmed`  | Confirmada            | El cliente aceptó la cotización o se confirmó el pedido.                   | No           |
+| `dispatched` | Despachada            | El pedido ha sido despachado.                                              | No           |
+| `delivered`  | Entregada             | El pedido fue entregado.                                                   | Sí           |
+| `cancelled`  | Cancelada             | La solicitud fue cancelada.                                                | Sí           |
 
 Los estados `delivered` y `cancelled` son finales. Una solicitud que alcance cualquiera de ellos no puede continuar hacia otro estado.
 
@@ -38,16 +38,16 @@ Los estados `delivered` y `cancelled` son finales. Una solicitud que alcance cua
 
 Las únicas transiciones autorizadas son las siguientes:
 
-| Estado inicial | Estado final | Rol autorizado | Condición |
-|---|---|---|---|
-| `pending` | `in_review` | sales, admin | Sin condición adicional. |
-| `pending` | `cancelled` | customer, sales, admin | El cliente solamente puede cancelar una solicitud propia. |
-| `in_review` | `quoted` | sales, admin | La solicitud debe ser de tipo `quote`. |
-| `in_review` | `confirmed` | sales, admin | La solicitud debe ser de tipo `order`. |
-| `quoted` | `confirmed` | sales, admin | El cliente debe haber aceptado la cotización. |
-| `confirmed` | `dispatched` | sales, admin | Sin condición adicional. |
-| `dispatched` | `delivered` | sales, admin | Sin condición adicional. |
-| Cualquier estado no final | `cancelled` | sales, admin | Sin condición adicional. |
+| Estado inicial            | Estado final | Rol autorizado         | Condición                                                 |
+| ------------------------- | ------------ | ---------------------- | --------------------------------------------------------- |
+| `pending`                 | `in_review`  | sales, admin           | Sin condición adicional.                                  |
+| `pending`                 | `cancelled`  | customer, sales, admin | El cliente solamente puede cancelar una solicitud propia. |
+| `in_review`               | `quoted`     | sales, admin           | La solicitud debe ser de tipo `quote`.                    |
+| `in_review`               | `confirmed`  | sales, admin           | La solicitud debe ser de tipo `order`.                    |
+| `quoted`                  | `confirmed`  | sales, admin           | El cliente debe haber aceptado la cotización.             |
+| `confirmed`               | `dispatched` | sales, admin           | Sin condición adicional.                                  |
+| `dispatched`              | `delivered`  | sales, admin           | Sin condición adicional.                                  |
+| Cualquier estado no final | `cancelled`  | sales, admin           | Sin condición adicional.                                  |
 
 Cualquier transición que no aparezca en esta tabla debe ser rechazada por el sistema.
 
@@ -97,10 +97,10 @@ Cada solicitud debe recibir una referencia única que permita identificarla dura
 
 Los formatos son:
 
-| Tipo de solicitud | Prefijo | Formato | Ejemplo |
-|---|---|---|---|
-| Cotización (`quote`) | `COT` | `COT-AAAA-NNNN` | `COT-2026-0001` |
-| Pedido (`order`) | `PED` | `PED-AAAA-NNNN` | `PED-2026-0001` |
+| Tipo de solicitud    | Prefijo | Formato         | Ejemplo         |
+| -------------------- | ------- | --------------- | --------------- |
+| Cotización (`quote`) | `COT`   | `COT-AAAA-NNNN` | `COT-2026-0001` |
+| Pedido (`order`)     | `PED`   | `PED-AAAA-NNNN` | `PED-2026-0001` |
 
 Donde:
 
