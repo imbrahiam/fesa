@@ -32,6 +32,7 @@
     { "pattern": "docs/reglas-de-negocio.md", "owner": "enderson" },
 
     { "pattern": "e2e/**", "owner": "luis" },
+    { "pattern": "playwright.config.ts", "owner": "luis" },
     { "pattern": ".github/workflows/**", "owner": "luis" },
     { "pattern": "Dockerfile", "owner": "luis" },
     { "pattern": ".dockerignore", "owner": "luis" },
