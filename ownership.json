@@ -27,6 +27,9 @@
     { "pattern": "src/routes/api/**", "owner": "enderson" },
     { "pattern": "src/features/*/*.functions.ts", "owner": "enderson" },
     { "pattern": "src/features/*/*.schema.ts", "owner": "enderson" },
+    { "pattern": "src/features/requests/request-status.ts", "owner": "enderson" },
+    { "pattern": "src/features/requests/request-reference.ts", "owner": "enderson" },
+    { "pattern": "docs/reglas-de-negocio.md", "owner": "enderson" },
 
     { "pattern": "e2e/**", "owner": "luis" },
     { "pattern": ".github/workflows/**", "owner": "luis" },
