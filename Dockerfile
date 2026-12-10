@@ -4,6 +4,8 @@ FROM node:26-slim AS build
 WORKDIR /app
 RUN npm install --global pnpm@12.8.1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# The lockfile covers the whole workspace, so every member's manifest must be present to install.
+COPY mobile/package.json mobile/
 # Scripts are skipped: the only one is the git hook installer, and there is no repository here.
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts
