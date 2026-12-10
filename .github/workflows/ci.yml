@@ -28,5 +28,14 @@ jobs:
       - name: Ownership and branch name
         if: github.event_name == 'pull_request'
         run: node scripts/check-ownership.mjs --ci
+      # Same Postgres 18 and media bucket as `pnpm db:up`, so *.db.test.ts run against a real,
+      # migrated and seeded database. Compose rather than job services: the bucket needs
+      # docker/storage.json mounted, and services start before the checkout exists.
+      - name: Database and media bucket
+        run: |
+          cp .env.example .env
+          pnpm db:up
+          pnpm db:migrate
+          pnpm db:seed
       - run: pnpm check
       - run: pnpm build
