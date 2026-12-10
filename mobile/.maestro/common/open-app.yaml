@@ -1,0 +1,16 @@
+# Opens the app in a clean Expo Go and waits for the sign-in screen. Used by every flow.
+appId: host.exp.exponent
+---
+- clearState
+- openLink: ${APP_URL}
+- waitForAnimationToEnd:
+    timeout: 30000
+# A clean Expo Go shows its developer menu over the app once; Android's back key closes it.
+- runFlow:
+    when:
+      visible: Continue
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Ingrese a su cuenta
+    timeout: 60000

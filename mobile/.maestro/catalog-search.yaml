@@ -1,0 +1,45 @@
+# HU-04: CP-04-1, CP-04-2 and CP-04-3 in docs/testing/test-plan.md.
+# Runs the app in Expo Go. APP_URL is the address Expo prints (`pnpm -F @fesa/mobile start`).
+appId: host.exp.exponent
+env:
+  APP_URL: exp://127.0.0.1:8081
+---
+- runFlow: common/open-app.yaml
+- tapOn: Correo electrónico
+- inputText: cliente@fesa.test
+- tapOn: Contraseña
+- inputText: fesa-demo-2026
+- hideKeyboard
+- tapOn: Ingresar
+- extendedWaitUntil:
+    visible: Buscar productos
+    timeout: 15000
+
+# CP-04-1: search by name.
+- tapOn: Busque por nombre o código
+- inputText: martillo
+- extendedWaitUntil:
+    visible: Martillo de uña 16 oz
+    timeout: 10000
+
+# CP-04-2: search by code, ignoring case.
+- tapOn: Borrar búsqueda
+- tapOn: Busque por nombre o código
+- inputText: fer-0001
+- extendedWaitUntil:
+    visible: Martillo de uña 16 oz
+    timeout: 10000
+
+# CP-04-3: no results offers to clear the filters, which brings the list back.
+- tapOn: Borrar búsqueda
+- tapOn: Busque por nombre o código
+- inputText: xyz-no-existe
+- extendedWaitUntil:
+    visible: Sin resultados
+    timeout: 10000
+- tapOn: Quitar filtros
+# The full list is sorted by name, so its first product is back on screen.
+- extendedWaitUntil:
+    visible: Alambre galvanizado calibre 18
+    timeout: 10000
+- assertNotVisible: Sin resultados
