@@ -1,0 +1,47 @@
+# HU-01: CP-01-1, CP-01-2, CP-01-3 and CP-01-5 in docs/testing/test-plan.md.
+# Runs the app in Expo Go. APP_URL is the address Expo prints (`pnpm -F @fesa/mobile start`).
+appId: host.exp.exponent
+env:
+  APP_URL: exp://127.0.0.1:8081
+---
+- runFlow: common/open-app.yaml
+
+# CP-01-3: an address without a domain is rejected before reaching the server.
+- tapOn: Correo electrónico
+- inputText: cliente
+- tapOn: Contraseña
+- inputText: fesa-demo-2026
+- hideKeyboard
+- tapOn: Ingresar
+- assertVisible: Escriba un correo válido.
+
+# CP-01-2: wrong password keeps the email that was typed.
+- tapOn: Correo electrónico
+- eraseText: 30
+- inputText: cliente@fesa.test
+- tapOn: Contraseña
+- eraseText: 30
+- inputText: clave-equivocada
+- hideKeyboard
+- tapOn: Ingresar
+- extendedWaitUntil:
+    visible: El correo o la contraseña no son correctos.
+    timeout: 15000
+- assertVisible: cliente@fesa.test
+
+# CP-01-1: valid credentials open the catalog.
+- tapOn: Contraseña
+- eraseText: 30
+- inputText: fesa-demo-2026
+- hideKeyboard
+- tapOn: Ingresar
+- extendedWaitUntil:
+    visible: Buscar productos
+    timeout: 15000
+
+# CP-01-5: signing out returns to the sign-in screen.
+- tapOn: Cuenta
+- tapOn: Cerrar sesión
+- extendedWaitUntil:
+    visible: Ingrese a su cuenta
+    timeout: 15000
