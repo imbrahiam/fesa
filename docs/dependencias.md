@@ -4,7 +4,7 @@ Mapa de las tareas de código de [`tareas.md`](tareas.md): qué está hecho y qu
 Una flecha `A --> B` significa que B no se puede terminar hasta que A esté en `main`. El líder
 actualiza este archivo cada vez que integra un PR.
 
-**Actualizado:** 9 dic, después de la #23.
+**Actualizado:** 9 dic, después de la #28 (EN-02, LU-06, LU-09 y LU-13 integradas).
 
 ```mermaid
 flowchart LR
@@ -20,7 +20,7 @@ flowchart LR
   end
 
   subgraph Enderson
-    EN02["EN-02 Reglas de negocio · PR #24"]
+    EN02["EN-02 Reglas de negocio"]
     EN03["EN-03 API detalle de producto"]
     EN04["EN-04 API registrar solicitud"]
     EN05["EN-05 API mis solicitudes"]
@@ -71,9 +71,8 @@ flowchart LR
   LU06 --> LU07
   EN06 --> LU07
 
-  class LU05 done
-  class EN02 review
-  class OL04,EN03,LU09,LU13,LU06 ready
+  class LU05,EN02,LU09,LU13,LU06 done
+  class OL04,EN03 ready
   class OL05,OL06,EN04,EN05,EN06,EN07,EN08,EN09,LU07,LU12,BR03,BR04,BR05,BR06,BR07,BR08 blocked
 ```
 
@@ -84,12 +83,12 @@ Colores: verde hecho, azul en revisión, ámbar se puede hacer ya, gris esperand
 | Quién    | Puede avanzar ya                                                     | Esperando                                      |
 | -------- | -------------------------------------------------------------------- | ---------------------------------------------- |
 | Oliver   | **OL-04**, la que más bloquea: de ella dependen EN-04 y lo que sigue | —                                              |
-| Enderson | EN-03 (su PR pasa el CI cuando esté LU-09)                           | EN-04 a EN-09 esperan a OL-04                  |
-| Luis     | **LU-09**, LU-13, LU-06                                              | LU-07 y LU-12 esperan a la API y a la app      |
-| Brahiam  | Revisar e integrar la #24 (EN-02); registro de cuenta de BR-06       | BR-03 en adelante esperan a la API de Enderson |
+| Enderson | **EN-03**, ya sin bloqueos                                           | EN-04 a EN-09 esperan a OL-04                  |
+| Luis     | LU-10 (revisión por pares) y LU-11 (clínica)                         | LU-07 espera a EN-06; LU-12 a BR-03            |
+| Brahiam  | Registro de cuenta de BR-06                                          | BR-03 en adelante esperan a la API de Enderson |
 
-El camino que define la fecha de la beta: **EN-02 → OL-04 → EN-04 → EN-06 → BR-05**. Cada día de
-retraso en uno de esos cinco retrasa la beta un día.
+El camino que define la fecha de la beta: **OL-04 → EN-04 → EN-06 → BR-05**. Cada día de
+retraso en uno de esos cuatro retrasa la beta un día.
 
 ## Cómo se actualiza
 
