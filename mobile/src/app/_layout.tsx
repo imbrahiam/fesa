@@ -52,6 +52,7 @@ export default function RootLayout() {
             {/* Nothing in the app is public: without a session the only screen is sign in. */}
             <Stack.Protected guard={user === null}>
               <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+              <Stack.Screen name="sign-up" options={{ headerShown: false }} />
             </Stack.Protected>
             <Stack.Protected guard={user !== null}>
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

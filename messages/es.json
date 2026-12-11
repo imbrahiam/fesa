@@ -235,6 +235,8 @@
   "mobile_search_clear": "Borrar búsqueda",
   "mobile_show_password": "Mostrar contraseña",
   "mobile_hide_password": "Ocultar contraseña",
+  "mobile_to_sign_up": "¿No tiene cuenta? Regístrese",
+  "mobile_to_sign_in": "¿Ya tiene cuenta? Ingrese",
   "mobile_quantity_decrease": "Restar uno",
   "mobile_quantity_increase": "Sumar uno",
   "mobile_product_description": "Descripción",
