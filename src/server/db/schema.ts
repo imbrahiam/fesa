@@ -68,8 +68,8 @@ export const customers = pgTable(
 );
 
 /**
-- Identity tables. Their shape is the contract of Better Auth (`src/server/auth/auth.ts`): rename
-- or drop a column only together with that configuration.
+ * Identity tables. Their shape is the contract of Better Auth (`src/server/auth/auth.ts`): rename
+ * or drop a column only together with that configuration.
  */
 export const userRole = pgEnum('user_role', ['customer', 'sales', 'admin']);
 
