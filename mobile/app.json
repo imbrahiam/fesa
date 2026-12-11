@@ -12,7 +12,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "do.fesa.app",
+      "package": "do_.fesa.app",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
