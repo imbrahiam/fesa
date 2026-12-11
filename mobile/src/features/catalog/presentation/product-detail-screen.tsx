@@ -7,6 +7,8 @@ import { InfoList, InfoRow } from '@/components/ui/info-list';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
 import { spacing, useTheme } from '@/core/theme';
+import { useRequestDraft } from '@/features/requests/data/request-draft-provider';
+import { RequestDraftButton } from '@/features/requests/presentation/request-draft-button';
 import { formatCurrency } from '@/lib/format';
 import { m } from '@/paraglide/messages';
 import { catalogQueries } from '../data/catalog.queries';
@@ -17,6 +19,7 @@ export function ProductDetailScreen({ productId }: { readonly productId: number 
   const { colors } = useTheme();
   const queryClient = useQueryClient();
   const product = useQuery(catalogQueries.product(productId, queryClient));
+  const { draft, dispatch } = useRequestDraft();
 
   if (product.isPending) return <StateView kind="loading" />;
   if (product.isError) {
@@ -33,6 +36,7 @@ export function ProductDetailScreen({ productId }: { readonly productId: number 
   }
 
   const item = product.data;
+  const inDraft = draft.lines.find((line) => line.product.id === item.id);
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -71,10 +75,29 @@ export function ProductDetailScreen({ productId }: { readonly productId: number 
         ) : null}
       </ScrollView>
       <BottomBar>
+        {inDraft ? (
+          <Text variant="caption" tone="mutedForeground" accessibilityLiveRegion="polite">
+            {m.mobile_request_in_draft({ quantity: inDraft.quantity })}
+          </Text>
+        ) : null}
         <Button
-          label={m.mobile_request_this_product()}
-          onPress={() => router.push({ pathname: '/requests/new', params: { productId: item.id } })}
+          label={m.mobile_request_add_product()}
+          variant={inDraft ? 'secondary' : 'primary'}
+          onPress={() =>
+            dispatch({
+              kind: 'add',
+              quantity: 1,
+              product: {
+                id: item.id,
+                name: item.name,
+                sku: item.sku,
+                referencePrice: item.referencePrice,
+                imageUrl: item.imageUrl,
+              },
+            })
+          }
         />
+        {inDraft ? <RequestDraftButton variant="primary" /> : null}
       </BottomBar>
     </View>
   );

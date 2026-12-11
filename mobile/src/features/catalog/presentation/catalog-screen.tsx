@@ -7,6 +7,7 @@ import { ScreenTitle } from '@/components/ui/screen-title';
 import { SearchField } from '@/components/ui/search-field';
 import { StateView } from '@/components/ui/state-view';
 import { spacing, useTheme } from '@/core/theme';
+import { RequestDraftButton } from '@/features/requests/presentation/request-draft-button';
 import { useDebouncedValue } from '@/lib/use-debounced-value';
 import { m } from '@/paraglide/messages';
 import { catalogQueries } from '../data/catalog.queries';
@@ -97,6 +98,9 @@ export function CatalogScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.list}
       />
+      <View style={styles.draft}>
+        <RequestDraftButton variant="primary" />
+      </View>
     </SafeAreaView>
   );
 }
@@ -114,4 +118,5 @@ const styles = StyleSheet.create({
   },
   search: { flex: 1 },
   footer: { padding: spacing.xl },
+  draft: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
 });
