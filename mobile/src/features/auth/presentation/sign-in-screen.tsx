@@ -1,5 +1,6 @@
 import { signInSchema } from '@contracts/auth/auth.schema';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -106,6 +107,11 @@ export function SignInScreen() {
             </Text>
           ) : null}
           <Button label={m.auth_submit_login()} pending={pending} onPress={() => void submit()} />
+          <Button
+            label={m.mobile_to_sign_up()}
+            variant="ghost"
+            onPress={() => router.replace('/sign-up')}
+          />
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
