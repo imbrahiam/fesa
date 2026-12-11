@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Icon } from '@/components/ui/icon';
 import { radius, useTheme } from '@/core/theme';
@@ -20,6 +21,9 @@ type Props = {
  */
 export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
   const { colors } = useTheme();
+  // A photo that cannot be loaded (no network, bucket unreachable) falls back to the same icon as
+  // a product without one, instead of leaving an empty plate.
+  const [failedUri, setFailedUri] = useState<string | null>(null);
   const corner = size !== undefined && size < 96 ? radius.lg : radius.xxl;
   return (
     <View
@@ -29,12 +33,13 @@ export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
         { borderRadius: corner, backgroundColor: colors.plate },
       ]}
     >
-      {uri ? (
+      {uri && uri !== failedUri ? (
         <Image
           source={uri}
           style={styles.image}
           contentFit="contain"
           transition={200}
+          onError={() => setFailedUri(uri)}
           accessible={label !== undefined}
           {...(label === undefined ? {} : { accessibilityLabel: label })}
         />
