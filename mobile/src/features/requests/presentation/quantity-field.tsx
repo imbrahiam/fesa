@@ -4,22 +4,32 @@ import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
 import { radius, spacing, touchTarget, useTheme } from '@/core/theme';
 import { m } from '@/paraglide/messages';
-import { stepQuantity } from '../domain/request-form';
+import { stepQuantity } from '../domain/request-draft';
 
 type Props = {
   readonly value: string;
   readonly onChange: (value: string) => void;
   readonly error?: string | undefined;
+  /** Read by screen readers; shown above the field unless `hideLabel`. */
+  readonly label?: string;
+  /** For a quantity inside a row whose product name already says what it counts. */
+  readonly hideLabel?: boolean;
 };
 
 /** A count: − and + for small changes, the number itself typed for large ones. */
-export function QuantityField({ value, onChange, error }: Props) {
+export function QuantityField({
+  value,
+  onChange,
+  error,
+  label = m.mobile_request_quantity(),
+  hideLabel = false,
+}: Props) {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
   const borderColor = error ? colors.destructive : focused ? colors.focus : 'transparent';
   return (
     <View style={styles.field}>
-      <Text variant="label">{m.mobile_request_quantity()}</Text>
+      {hideLabel ? null : <Text variant="label">{label}</Text>}
       <View
         style={[styles.box, { borderColor, backgroundColor: focused ? colors.card : colors.muted }]}
       >
@@ -29,7 +39,7 @@ export function QuantityField({ value, onChange, error }: Props) {
           onPress={() => onChange(stepQuantity(value, -1))}
         />
         <TextInput
-          accessibilityLabel={m.mobile_request_quantity()}
+          accessibilityLabel={label}
           value={value}
           onChangeText={onChange}
           onFocus={() => setFocused(true)}

@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { queryClient } from '@/core/query-client';
 import { useTheme } from '@/core/theme';
 import { useSessionUser } from '@/features/auth/data/session';
+import { RequestDraftProvider } from '@/features/requests/data/request-draft-provider';
 import { m } from '@/paraglide/messages';
 
 void SplashScreen.preventAutoHideAsync();
@@ -22,49 +23,55 @@ export default function RootLayout() {
   const navigationTheme = scheme === 'dark' ? DarkTheme : DefaultTheme;
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider
-        value={{
-          ...navigationTheme,
-          colors: {
-            ...navigationTheme.colors,
-            background: colors.background,
-            card: colors.background,
-            text: colors.foreground,
-            border: colors.border,
-            primary: colors.foreground,
-          },
-        }}
-      >
-        <StatusBar style="auto" />
-        <Stack
-          screenOptions={{
-            headerBackButtonDisplayMode: 'minimal',
-            // The bar sits on the page colour; Material's elevation shadow reads harsh.
-            headerShadowVisible: false,
-            // Same voice as the tab titles: small, centred, semibold.
-            headerTitleAlign: 'center',
-            headerTitleStyle: { fontSize: 15, fontWeight: '600' },
-            headerStyle: { backgroundColor: colors.background },
+      <RequestDraftProvider>
+        <ThemeProvider
+          value={{
+            ...navigationTheme,
+            colors: {
+              ...navigationTheme.colors,
+              background: colors.background,
+              card: colors.background,
+              text: colors.foreground,
+              border: colors.border,
+              primary: colors.foreground,
+            },
           }}
         >
-          {/* Nothing in the app is public: without a session the only screen is sign in. */}
-          <Stack.Protected guard={user === null}>
-            <Stack.Screen name="sign-in" options={{ headerShown: false }} />
-          </Stack.Protected>
-          <Stack.Protected guard={user !== null}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="product/[productId]" options={{ title: '' }} />
-            <Stack.Screen
-              name="photo/[productId]"
-              options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }}
-            />
-            <Stack.Screen
-              name="requests/new"
-              options={{ title: m.mobile_new_request_title(), presentation: 'modal' }}
-            />
-          </Stack.Protected>
-        </Stack>
-      </ThemeProvider>
+          <StatusBar style="auto" />
+          <Stack
+            screenOptions={{
+              headerBackButtonDisplayMode: 'minimal',
+              // The bar sits on the page colour; Material's elevation shadow reads harsh.
+              headerShadowVisible: false,
+              // Same voice as the tab titles: small, centred, semibold.
+              headerTitleAlign: 'center',
+              headerTitleStyle: { fontSize: 15, fontWeight: '600' },
+              headerStyle: { backgroundColor: colors.background },
+            }}
+          >
+            {/* Nothing in the app is public: without a session the only screen is sign in. */}
+            <Stack.Protected guard={user === null}>
+              <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+            </Stack.Protected>
+            <Stack.Protected guard={user !== null}>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="product/[productId]" options={{ title: '' }} />
+              <Stack.Screen
+                name="photo/[productId]"
+                options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }}
+              />
+              <Stack.Screen
+                name="requests/new"
+                options={{ title: m.mobile_new_request_title(), presentation: 'modal' }}
+              />
+              <Stack.Screen
+                name="requests/created"
+                options={{ headerShown: false, presentation: 'modal', gestureEnabled: false }}
+              />
+            </Stack.Protected>
+          </Stack>
+        </ThemeProvider>
+      </RequestDraftProvider>
     </QueryClientProvider>
   );
 }
