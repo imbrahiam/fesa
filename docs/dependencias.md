@@ -4,7 +4,7 @@ Mapa de las tareas de código de [`tareas.md`](tareas.md): qué está hecho y qu
 Una flecha `A --> B` significa que B no se puede terminar hasta que A esté en `main`. El líder
 actualiza este archivo cada vez que integra un PR.
 
-**Actualizado:** 11 dic, después de la #38. OL-04 está en revisión (#30); de BR-03 ya están las pantallas (#35) y de BR-06 el registro (#36).
+**Actualizado:** 11 dic, después de la #30 (OL-04 integrada y desplegada). De BR-03 ya están las pantallas (#35) y de BR-06 el registro (#36).
 
 ```mermaid
 flowchart LR
@@ -71,25 +71,24 @@ flowchart LR
   LU06 --> LU07
   EN06 --> LU07
 
-  class LU05,EN02,LU09,LU13,LU06 done
-  class OL04 review
-  class EN03 ready
-  class OL05,OL06,EN04,EN05,EN06,EN07,EN08,EN09,LU07,LU12,BR03,BR04,BR05,BR06,BR07,BR08 blocked
+  class LU05,EN02,LU09,LU13,LU06,OL04 done
+  class EN03,EN04,EN08,OL05,OL06 ready
+  class EN05,EN06,EN07,EN09,LU07,LU12,BR03,BR04,BR05,BR06,BR07,BR08 blocked
 ```
 
 Colores: verde hecho, azul en revisión, ámbar se puede hacer ya, gris esperando a otra tarea.
 
 ## Ahora mismo
 
-| Quién    | Puede avanzar ya                                                            | Esperando                                                                                        |
-| -------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Oliver   | **OL-04**: corregir la #30 (seed con 3 filas por tabla), la que más bloquea | —                                                                                                |
-| Enderson | **EN-03**, ya sin bloqueos                                                  | EN-04 a EN-09 esperan a OL-04                                                                    |
-| Luis     | LU-10 (revisión por pares) y LU-11 (clínica)                                | LU-07 espera a EN-06; LU-12 a BR-03                                                              |
-| Brahiam  | Fichas e informe (BR-09)                                                    | BR-04 y BR-05 esperan los esquemas y la API de EN-05 y EN-06; BR-03 se prueba completo con EN-04 |
+| Quién    | Puede avanzar ya                                     | Esperando                                                    |
+| -------- | ---------------------------------------------------- | ------------------------------------------------------------ |
+| Oliver   | OL-05 y OL-06 (Sprints 3 y 4)                        | —                                                            |
+| Enderson | **EN-03 y EN-04**, la ruta crítica de la beta; EN-08 | EN-05 y EN-06 esperan a EN-04                                |
+| Luis     | LU-10 (revisión por pares) y LU-11 (clínica)         | LU-07 espera a EN-06; LU-12 al APK beta                      |
+| Brahiam  | Fichas e informe (BR-09)                             | BR-04 y BR-05 esperan los esquemas y la API de EN-05 y EN-06 |
 
-El camino que define la fecha de la beta: **OL-04 → EN-04 → EN-06 → BR-05**. Cada día de
-retraso en uno de esos cuatro retrasa la beta un día.
+El camino que define la fecha de la beta: **EN-04 → EN-06 → BR-05**. Cada día de
+retraso en uno de esos tres retrasa la beta un día.
 
 ## Cómo se actualiza
 
