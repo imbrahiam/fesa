@@ -85,9 +85,9 @@ formato de arriba. Al terminar, se deja este resumen como comentario en el issue
 
 Probamos su APK en <teléfono, Android N> durante <minutos>. Les enviamos N reportes:
 
-| # | Severidad | Resumen |
-| - | --------- | ------- |
-| 1 | crítico   |         |
+| #   | Severidad | Resumen |
+| --- | --------- | ------- |
+| 1   | crítico   |         |
 
 Lo que funcionó bien: …
 Recomendación principal: …
