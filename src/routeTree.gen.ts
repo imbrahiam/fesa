@@ -25,6 +25,7 @@ import { Route as DashboardRequestsRouteImport } from './routes/dashboard/reques
 import { Route as DashboardUsersRouteImport } from './routes/dashboard/users'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiV1ProductsRouteImport } from './routes/api/v1/products'
+import { Route as ApiV1RequestsRouteImport } from './routes/api/v1/requests'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -104,6 +105,11 @@ const ApiV1ProductsRoute = ApiV1ProductsRouteImport.update({
   path: '/api/v1/products',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1RequestsRoute = ApiV1RequestsRouteImport.update({
+  id: '/api/v1/requests',
+  path: '/api/v1/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRoute
+  '/api/v1/requests': typeof ApiV1RequestsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRoute
+  '/api/v1/requests': typeof ApiV1RequestsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRoute
+  '/api/v1/requests': typeof ApiV1RequestsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/api/auth/$'
     | '/api/v1/products'
+    | '/api/v1/requests'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/auth/$'
     | '/api/v1/products'
+    | '/api/v1/requests'
   id:
     | '__root__'
     | '/_auth'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/api/auth/$'
     | '/api/v1/products'
+    | '/api/v1/requests'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   ApiHealthRoute: typeof ApiHealthRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiV1ProductsRoute: typeof ApiV1ProductsRoute
+  ApiV1RequestsRoute: typeof ApiV1RequestsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/requests': {
+      id: '/api/v1/requests'
+      path: '/api/v1/requests'
+      fullPath: '/api/v1/requests'
+      preLoaderRoute: typeof ApiV1RequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -386,6 +406,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiHealthRoute: ApiHealthRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiV1ProductsRoute: ApiV1ProductsRoute,
+  ApiV1RequestsRoute: ApiV1RequestsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
