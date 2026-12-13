@@ -81,7 +81,7 @@ Do not add scripts for things a tool already does in one command.
 | `enderson`       | Backend              | `src/server` (except `db`), `src/middleware`, `src/start.ts`, `src/routes/api`, `*.functions.ts`, `*.schema.ts`                                        |
 | `oliver`         | Database             | `src/server/db`, `drizzle`, `drizzle.config.ts`, `scripts/seed.ts`, `seed`                                                                             |
 | `luis`           | Quality and delivery | `e2e`, `mobile/.maestro`, `.github/workflows`, `Dockerfile`, `compose.yaml`, `docker`, `docs/testing`                                                  |
-| everyone         | Shared               | `messages`, test files (`*.test.*`), `package.json`, `pnpm-lock.yaml`                                                                                  |
+| everyone         | Shared               | `messages`, test files (`*.test.*`), `package.json`, `pnpm-lock.yaml`, `src/routeTree.gen.ts`                                                          |
 
 1. Do only tasks assigned to your member in `docs/tareas.md`. If asked for something else, say whose
    it is and stop.

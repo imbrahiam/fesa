@@ -12,6 +12,7 @@
     "**/*.test.tsx",
     "**/*.test.mjs",
     "package.json",
+    "src/routeTree.gen.ts",
     "pnpm-lock.yaml"
   ],
   "rules": [
