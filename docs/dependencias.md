@@ -4,7 +4,7 @@ Mapa de las tareas de código de [`tareas.md`](tareas.md): qué está hecho y qu
 Una flecha `A --> B` significa que B no se puede terminar hasta que A esté en `main`. El líder
 actualiza este archivo cada vez que integra un PR.
 
-**Actualizado:** 11 dic, después de la #30 (OL-04 integrada y desplegada). De BR-03 ya están las pantallas (#35) y de BR-06 el registro (#36).
+**Actualizado:** 13 dic, después de la #79 (EN-04 integrada y desplegada). Enviar una solicitud desde la app ya funciona contra el servidor público (BR-03 terminada). EN-03 está aprobada en la #80 y espera que Enderson resuelva un conflicto.
 
 ```mermaid
 flowchart LR
@@ -21,7 +21,7 @@ flowchart LR
 
   subgraph Enderson
     EN02["EN-02 Reglas de negocio"]
-    EN03["EN-03 API detalle de producto"]
+    EN03["EN-03 API detalle de producto · #80"]
     EN04["EN-04 API registrar solicitud"]
     EN05["EN-05 API mis solicitudes"]
     EN06["EN-06 API cambio de estado"]
@@ -40,7 +40,7 @@ flowchart LR
   end
 
   subgraph Brahiam
-    BR03["BR-03 App: nueva solicitud · pantallas listas"]
+    BR03["BR-03 App: nueva solicitud"]
     BR04["BR-04 App: mis solicitudes"]
     BR05["BR-05 Panel: solicitudes"]
     BR06["BR-06 App: avisos · registro listo"]
@@ -71,23 +71,24 @@ flowchart LR
   LU06 --> LU07
   EN06 --> LU07
 
-  class LU05,EN02,LU09,LU13,LU06,OL04 done
-  class EN03,EN04,EN08,OL05,OL06 ready
-  class EN05,EN06,EN07,EN09,LU07,LU12,BR03,BR04,BR05,BR06,BR07,BR08 blocked
+  class LU05,EN02,LU09,LU13,LU06,OL04,EN04,BR03 done
+  class EN03 review
+  class EN05,EN06,EN08,OL05,OL06,LU12 ready
+  class EN07,EN09,LU07,BR04,BR05,BR06,BR07,BR08 blocked
 ```
 
 Colores: verde hecho, azul en revisión, ámbar se puede hacer ya, gris esperando a otra tarea.
 
 ## Ahora mismo
 
-| Quién    | Puede avanzar ya                                     | Esperando                                                    |
-| -------- | ---------------------------------------------------- | ------------------------------------------------------------ |
-| Oliver   | OL-05 y OL-06 (Sprints 3 y 4)                        | —                                                            |
-| Enderson | **EN-03 y EN-04**, la ruta crítica de la beta; EN-08 | EN-05 y EN-06 esperan a EN-04                                |
-| Luis     | LU-10 (revisión por pares) y LU-11 (clínica)         | LU-07 espera a EN-06; LU-12 al APK beta                      |
-| Brahiam  | Fichas e informe (BR-09)                             | BR-04 y BR-05 esperan los esquemas y la API de EN-05 y EN-06 |
+| Quién    | Puede avanzar ya                                                  | Esperando                                  |
+| -------- | ----------------------------------------------------------------- | ------------------------------------------ |
+| Oliver   | OL-05 y OL-06 (Sprints 3 y 4)                                     | —                                          |
+| Enderson | **EN-05 y EN-06**, la ruta crítica; el conflicto de la #80; EN-08 | —                                          |
+| Luis     | LU-10, LU-11 y LU-12 con el APK que genera Brahiam                | LU-07 espera a EN-06                       |
+| Brahiam  | APK del incremento y fichas (BR-09)                               | BR-04 espera a EN-05; BR-05 espera a EN-06 |
 
-El camino que define la fecha de la beta: **EN-04 → EN-06 → BR-05**. Cada día de
+El camino que define la fecha de la beta: **EN-05 → BR-04** para la Semana 5 y **EN-06 → BR-05** para la beta. Cada día de
 retraso en uno de esos tres retrasa la beta un día.
 
 ## Cómo se actualiza
