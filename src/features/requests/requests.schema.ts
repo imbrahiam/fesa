@@ -22,6 +22,7 @@ export const createRequestSchema = z.object({
     )
     .min(1),
 });
+
 export type CreateRequestInput = z.infer<typeof createRequestSchema>;
 
 /** What the client shows right after registering (RF-05). */
@@ -30,4 +31,69 @@ export const createdRequestSchema = z.object({
   reference: z.string(),
   createdAt: z.iso.datetime({ offset: true }),
 });
+
 export type CreatedRequest = z.infer<typeof createdRequestSchema>;
+
+export const requestStatuses = [
+  'pending',
+  'in_review',
+  'quoted',
+  'confirmed',
+  'dispatched',
+  'delivered',
+  'cancelled',
+] as const;
+
+export const requestStatusSchema = z.enum(requestStatuses);
+export type RequestStatus = z.infer<typeof requestStatusSchema>;
+
+export const requestListSearchSchema = z.object({
+  status: z.enum(requestStatuses).optional(),
+  page: z.coerce.number().int().positive().optional(),
+});
+
+export type RequestListSearch = z.infer<typeof requestListSearchSchema>;
+
+export const requestSummarySchema = z.object({
+  id: z.number().int(),
+  reference: z.string(),
+  type: z.enum(requestTypes),
+  status: z.enum(requestStatuses),
+  itemCount: z.number().int(),
+  createdAt: z.iso.datetime({ offset: true }),
+  updatedAt: z.iso.datetime({ offset: true }),
+});
+
+export type RequestSummary = z.infer<typeof requestSummarySchema>;
+
+export const requestPageSchema = z.object({
+  items: z.array(requestSummarySchema),
+  total: z.number().int(),
+  page: z.number().int(),
+  pageCount: z.number().int(),
+});
+
+export type RequestPage = z.infer<typeof requestPageSchema>;
+
+export const requestDetailSchema = requestSummarySchema.extend({
+  comment: z.string(),
+  items: z.array(
+    z.object({
+      productId: z.number().int(),
+      productName: z.string(),
+      referencePrice: z.number(),
+      quantity: z.number().int(),
+    }),
+  ),
+  history: z.array(
+    z.object({
+      fromStatus: z.enum(requestStatuses).nullable(),
+      toStatus: z.enum(requestStatuses),
+      changedByName: z.string(),
+      note: z.string().nullable(),
+      createdAt: z.iso.datetime({ offset: true }),
+    }),
+  ),
+});
+
+export type RequestDetail = z.infer<typeof requestDetailSchema>;
