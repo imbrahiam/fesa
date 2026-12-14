@@ -230,14 +230,14 @@ público; se usan solo con fines académicos.
 
 | Variable              | Descripción                                                                                            |
 | --------------------- | ------------------------------------------------------------------------------------------------------ |
-| `DATABASE_URL`        | Conexión a PostgreSQL. En local la crea `pnpm bootstrap`; en producción es la cadena _pooled_ de Neon. |
+| `DATABASE_URL`        | Conexión a PostgreSQL. En local la crea `pnpm bootstrap`. La beta usa PostgreSQL en Docker.            |
 | `LOG_LEVEL`           | `fatal` a `trace`. Por defecto `info`.                                                                 |
 | `STORAGE_PUBLIC_URL`  | Dirección pública del depósito de imágenes. En local, el contenedor `storage` (puerto 9037).           |
 | `BETTER_AUTH_SECRET`  | Firma las cookies de sesión. En producción, un valor propio de `openssl rand -base64 32`.              |
 | `BETTER_AUTH_URL`     | Origen público de la aplicación. Los inicios de sesión desde otro origen se rechazan.                  |
 | `EXPO_PUBLIC_API_URL` | (App móvil) Dirección del servidor. Sin ella, la app usa la computadora que ejecuta Expo, puerto 3000. |
 
-- **Vercel + Neon.** Importar el repositorio en Vercel y definir `DATABASE_URL`, `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`. Nitro detecta la
+- **Alternativa con Vercel y Neon.** Importar el repositorio en Vercel y definir `DATABASE_URL`, `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`. Nitro detecta la
   plataforma; cada PR recibe una URL de vista previa. Las migraciones se aplican con
   `pnpm db:migrate` apuntando a la base correspondiente.
 - **Docker.** `docker compose --profile app up --build` levanta la imagen de producción junto a la
