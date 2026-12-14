@@ -16,6 +16,24 @@ productos, precios y usuarios del repositorio son datos de prueba.
 | Oliver Leo        | Diseño UI/UX            | Base de datos              |
 | Luis Margarin     | Calidad y documentación | Gestión, calidad y entrega |
 
+## Probar el incremento en Android
+
+El APK de la Semana 5 permite iniciar sesión, consultar el catálogo y enviar una cotización o
+un pedido. La beta de la Semana 6 sigue en preparación. El APK del incremento todavía muestra
+«Mis solicitudes» vacía, aunque el envío se haya registrado.
+
+1. Descargue `EquipoA_Incremento_FESA.apk` de la entrega del equipo en un dispositivo Android
+   ARM64 con conexión a internet. La app se comunica con `https://fesa.brahiam.com`.
+2. Abra el archivo y siga el instalador de Android. Si Android indica que la firma es incompatible,
+   desinstale la versión anterior solo después de guardar cualquier borrador que desee conservar.
+3. Inicie sesión con la cuenta de demostración proporcionada por el equipo. Elija dos productos,
+   revise las cantidades y seleccione «Enviar solicitud». Anote la referencia que aparece en pantalla.
+4. Para la revisión por pares, registre la referencia, el dispositivo y el resultado de cada paso.
+   Use únicamente datos ficticios.
+
+La [guía de la beta](docs/entregas/semana-6.md) identifica las historias previstas y los riesgos
+que se deben revisar antes de distribuirla.
+
 ## Empezar
 
 Requisitos: Node 26, pnpm 12, Docker en ejecución y Git. Para la app, **Expo Go** en el teléfono
@@ -50,13 +68,13 @@ Ajustado tras la clínica técnica de la Semana 3: el producto pasa a ser una **
 servidor ya construido se conserva como API y panel interno, así que se reutilizan la base de datos,
 la autenticación y las reglas de negocio.
 
-| Capa              | Tecnología                                                                       | Por qué                                                                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| App móvil         | Expo SDK 58 (React Native 0.88), TypeScript, Expo Router, TanStack Query         | Una sola base de código para Android e iOS; se prueba en el teléfono con Expo Go sin compilar; el equipo ya conoce React y TypeScript.   |
-| Panel web         | React 19, TanStack Start (Router + Query), Tailwind 4, shadcn/ui                 | Personal comercial y administración trabajan en pantallas grandes con tablas; ya está construido.                                        |
-| Lógica (API)      | Node.js (Nitro), rutas `/api/v1` y funciones de servidor, Zod, Better Auth, pino | Un solo lenguaje; los mismos contratos Zod validan en el teléfono, en la web y en el servidor; sesiones seguras en el dispositivo.       |
-| Datos             | PostgreSQL 18, Drizzle ORM, depósito S3 para imágenes                            | Integridad relacional con restricciones; esquema y consultas tipadas; migraciones versionadas en SQL.                                    |
-| Gestión y entrega | GitHub (PR, Actions, Projects), EAS Build (APK), Vercel, Neon, Docker            | `main` protegida con revisión y CI; tablero de tareas junto al código; APK instalable para la entrega; servidor sin administrar equipos. |
+| Capa              | Tecnología                                                                       | Por qué                                                                                                                                |
+| ----------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| App móvil         | Expo SDK 58 (React Native 0.88), TypeScript, Expo Router, TanStack Query         | Una sola base de código para Android e iOS; se prueba en el teléfono con Expo Go sin compilar; el equipo ya conoce React y TypeScript. |
+| Panel web         | React 19, TanStack Start (Router + Query), Tailwind 4, shadcn/ui                 | Personal comercial y administración trabajan en pantallas grandes con tablas; ya está construido.                                      |
+| Lógica (API)      | Node.js (Nitro), rutas `/api/v1` y funciones de servidor, Zod, Better Auth, pino | Un solo lenguaje; los mismos contratos Zod validan en el teléfono, en la web y en el servidor; sesiones seguras en el dispositivo.     |
+| Datos             | PostgreSQL 18, Drizzle ORM, depósito S3 para imágenes                            | Integridad relacional con restricciones; esquema y consultas tipadas; migraciones versionadas en SQL.                                  |
+| Gestión y entrega | GitHub (PR, Actions, Projects), APK de Android, Docker                           | `main` protegida con revisión y CI; tablero de tareas junto al código; APK instalable para la entrega; servidor propio con PostgreSQL. |
 
 ## Arquitectura
 
@@ -212,14 +230,14 @@ público; se usan solo con fines académicos.
 
 | Variable              | Descripción                                                                                            |
 | --------------------- | ------------------------------------------------------------------------------------------------------ |
-| `DATABASE_URL`        | Conexión a PostgreSQL. En local la crea `pnpm bootstrap`; en producción es la cadena _pooled_ de Neon. |
+| `DATABASE_URL`        | Conexión a PostgreSQL. En local la crea `pnpm bootstrap`. La beta usa PostgreSQL en Docker.            |
 | `LOG_LEVEL`           | `fatal` a `trace`. Por defecto `info`.                                                                 |
 | `STORAGE_PUBLIC_URL`  | Dirección pública del depósito de imágenes. En local, el contenedor `storage` (puerto 9037).           |
 | `BETTER_AUTH_SECRET`  | Firma las cookies de sesión. En producción, un valor propio de `openssl rand -base64 32`.              |
 | `BETTER_AUTH_URL`     | Origen público de la aplicación. Los inicios de sesión desde otro origen se rechazan.                  |
 | `EXPO_PUBLIC_API_URL` | (App móvil) Dirección del servidor. Sin ella, la app usa la computadora que ejecuta Expo, puerto 3000. |
 
-- **Vercel + Neon.** Importar el repositorio en Vercel y definir `DATABASE_URL`, `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`. Nitro detecta la
+- **Alternativa con Vercel y Neon.** Importar el repositorio en Vercel y definir `DATABASE_URL`, `BETTER_AUTH_SECRET` y `BETTER_AUTH_URL`. Nitro detecta la
   plataforma; cada PR recibe una URL de vista previa. Las migraciones se aplican con
   `pnpm db:migrate` apuntando a la base correspondiente.
 - **Docker.** `docker compose --profile app up --build` levanta la imagen de producción junto a la
