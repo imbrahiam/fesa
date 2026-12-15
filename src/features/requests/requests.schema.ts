@@ -98,3 +98,16 @@ export const requestDetailSchema = requestSummarySchema.extend({
 });
 
 export type RequestDetail = z.infer<typeof requestDetailSchema>;
+
+export const requestIdSchema = z.number().int().positive().max(2147483647);
+export const changeStatusSchema = z.object({
+  requestId: requestIdSchema,
+  to: requestStatusSchema,
+  note: z.string().trim().max(500),
+});
+export type ChangeStatusInput = z.infer<typeof changeStatusSchema>;
+export const staffSearchSchema = requestListSearchSchema.extend({
+  q: z.string().trim().max(150).optional(),
+  page: z.coerce.number().int().positive().max(1000000).optional(),
+});
+export type StaffSearch = z.infer<typeof staffSearchSchema>;
