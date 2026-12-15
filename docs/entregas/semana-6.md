@@ -29,7 +29,7 @@ se declara como riesgo.
 | ----------------------------- | -------------------------------------------------------------------------------- |
 | Estado de cada historia       | Issues de historia y PR integrados en `main`.                                    |
 | Bugs conocidos con severidad  | Issues con etiqueta `bug` (crítico, medio o menor), del plan de pruebas (LU-06). |
-| Decisiones de diseño          | Sección «Decisiones» de la bitácora de los PR y `especificacion.md`.             |
+| Decisiones de diseño          | Notas de revisión de los PR y `especificacion.md`.                               |
 | Riesgos para la defensa       | Esta guía, más lo que cada integrante anote en su autoevaluación.                |
 | Clínica de proyectos          | Notas de Luis de la sesión (LU-11).                                              |
 | Autoevaluación y coevaluación | Respuestas de cada integrante (EQ-03).                                           |
