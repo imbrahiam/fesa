@@ -25,6 +25,7 @@ import { Route as DashboardRequestsRouteImport } from './routes/dashboard/reques
 import { Route as DashboardUsersRouteImport } from './routes/dashboard/users'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiV1ProductsRouteImport } from './routes/api/v1/products'
+import { Route as ApiV1PushTokensRouteImport } from './routes/api/v1/push-tokens'
 import { Route as ApiV1RequestsRouteImport } from './routes/api/v1/requests'
 import { Route as ApiV1ProductsProductIdRouteImport } from './routes/api/v1/products.$productId'
 import { Route as ApiV1RequestsRequestIdRouteImport } from './routes/api/v1/requests.$requestId'
@@ -108,6 +109,11 @@ const ApiV1ProductsRoute = ApiV1ProductsRouteImport.update({
   path: '/api/v1/products',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1PushTokensRoute = ApiV1PushTokensRouteImport.update({
+  id: '/api/v1/push-tokens',
+  path: '/api/v1/push-tokens',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1RequestsRoute = ApiV1RequestsRouteImport.update({
   id: '/api/v1/requests',
   path: '/api/v1/requests',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
+  '/api/v1/push-tokens': typeof ApiV1PushTokensRoute
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
   '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
+  '/api/v1/push-tokens': typeof ApiV1PushTokensRoute
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
   '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
+  '/api/v1/push-tokens': typeof ApiV1PushTokensRoute
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
   '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
@@ -209,6 +218,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/api/auth/$'
     | '/api/v1/products'
+    | '/api/v1/push-tokens'
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
@@ -228,6 +238,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/auth/$'
     | '/api/v1/products'
+    | '/api/v1/push-tokens'
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
@@ -250,6 +261,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/api/auth/$'
     | '/api/v1/products'
+    | '/api/v1/push-tokens'
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
@@ -263,6 +275,7 @@ export interface RootRouteChildren {
   ApiHealthRoute: typeof ApiHealthRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiV1ProductsRoute: typeof ApiV1ProductsRouteWithChildren
+  ApiV1PushTokensRoute: typeof ApiV1PushTokensRoute
   ApiV1RequestsRoute: typeof ApiV1RequestsRouteWithChildren
 }
 
@@ -378,6 +391,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/products'
       fullPath: '/api/v1/products'
       preLoaderRoute: typeof ApiV1ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/push-tokens': {
+      id: '/api/v1/push-tokens'
+      path: '/api/v1/push-tokens'
+      fullPath: '/api/v1/push-tokens'
+      preLoaderRoute: typeof ApiV1PushTokensRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/requests': {
@@ -502,6 +522,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiHealthRoute: ApiHealthRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiV1ProductsRoute: ApiV1ProductsRouteWithChildren,
+  ApiV1PushTokensRoute: ApiV1PushTokensRoute,
   ApiV1RequestsRoute: ApiV1RequestsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
