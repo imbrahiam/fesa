@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import { IconButton } from '@/components/ui/icon-button';
 import { Text } from '@/components/ui/text';
-import { spacing } from '@/core/theme';
+import { spacing, touchTarget } from '@/core/theme';
 import { ProductImage } from '@/features/catalog/presentation/product-image';
 import { formatCurrency } from '@/lib/format';
 import { m } from '@/paraglide/messages';
-import type { DraftLine } from '../domain/request-draft';
+import { type DraftLine, REQUEST_QUANTITY_MAX } from '../domain/request-draft';
 import { QuantityField } from './quantity-field';
 
 type Props = {
@@ -15,13 +15,12 @@ type Props = {
   readonly onRemove: () => void;
 };
 
-/** One product of the request: what it is and its price on top, how many below. */
 export function RequestLine({ line, invalid, onQuantity, onRemove }: Props) {
   const { product } = line;
   return (
     <View style={styles.line}>
       <View style={styles.top}>
-        <ProductImage uri={product.imageUrl} size={56} />
+        <ProductImage uri={product.imageUrl} size={touchTarget} />
         <View style={styles.text}>
           <Text variant="label" numberOfLines={2}>
             {product.name}
@@ -30,29 +29,46 @@ export function RequestLine({ line, invalid, onQuantity, onRemove }: Props) {
             {product.sku}
           </Text>
         </View>
-        <View style={styles.side}>
-          <Text variant="figure">{formatCurrency(product.referencePrice)}</Text>
-          <IconButton
-            icon={{ ios: 'trash', android: 'delete' }}
-            label={m.mobile_request_line_remove({ name: product.name })}
-            onPress={onRemove}
+
+        <IconButton
+          icon={{ ios: 'trash', android: 'delete' }}
+          label={m.mobile_request_line_remove({ name: product.name })}
+          onPress={onRemove}
+        />
+      </View>
+      <View style={styles.controls}>
+        <Text variant="figure" style={styles.price}>
+          {formatCurrency(product.referencePrice)}
+        </Text>
+        <View style={styles.quantity}>
+          <QuantityField
+            value={line.quantity}
+            onChange={onQuantity}
+            label={m.mobile_request_line_quantity({ name: product.name })}
+            invalid={invalid}
           />
         </View>
       </View>
-      <QuantityField
-        value={line.quantity}
-        onChange={onQuantity}
-        label={m.mobile_request_line_quantity({ name: product.name })}
-        hideLabel
-        error={invalid ? m.mobile_request_quantity_error() : undefined}
-      />
+      {invalid && (
+        <Text accessibilityRole="alert" variant="caption" tone="destructive">
+          {m.mobile_request_quantity_error({ max: REQUEST_QUANTITY_MAX })}
+        </Text>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   line: { gap: spacing.sm },
-  top: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
-  text: { flex: 1, gap: spacing.xs, paddingTop: spacing.xs },
-  side: { alignItems: 'flex-end' },
+  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  text: { flex: 1, gap: spacing.xs },
+  controls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  quantity: { width: touchTarget * 3 + spacing.xl, maxWidth: '100%' },
+  price: { fontWeight: '600', flexShrink: 1 },
 });

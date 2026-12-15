@@ -9,7 +9,8 @@ export function RequestDraftButton({ variant }: { readonly variant: 'primary' | 
   if (draft.lines.length === 0) return null;
   return (
     <Button
-      label={m.mobile_request_open_draft({ count: draft.lines.length })}
+      label={m.mobile_request_open_draft()}
+      count={draft.lines.length}
       variant={variant}
       onPress={() => router.push('/requests/new')}
     />
