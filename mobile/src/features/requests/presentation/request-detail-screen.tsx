@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { Alert, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { StateView } from '@/components/ui/state-view';
@@ -15,14 +15,14 @@ import { cancelRequest } from '../data/requests.api';
 import { requestQueries } from '../data/requests.queries';
 import { requestHistory, statusLabel } from '../domain/request-history';
 import { ProductCount } from './product-count';
+import { usePullRefresh } from './use-pull-refresh';
 
 export function RequestDetailScreen({ requestId }: { readonly requestId: number }) {
   const { colors } = useTheme();
   const { user } = useSessionUser();
-  const query = useQuery({
-    ...requestQueries.detail(user?.id ?? '', requestId),
-    refetchOnMount: 'always',
-  });
+  const focused = useIsFocused();
+  const query = useQuery(requestQueries.detail(user?.id ?? '', requestId, focused));
+  const pull = usePullRefresh(query.refetch);
   const request = query.data;
   const client = useQueryClient();
   const cancellation = useMutation({
@@ -56,7 +56,7 @@ export function RequestDetailScreen({ requestId }: { readonly requestId: number 
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.content}
       refreshControl={
-        <RefreshControl refreshing={query.isRefetching} onRefresh={() => void query.refetch()} />
+        <RefreshControl refreshing={focused && pull.refreshing} onRefresh={pull.onRefresh} />
       }
     >
       <View style={styles.group}>
