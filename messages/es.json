@@ -1,6 +1,8 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "site_title": "FESA | Portal para clientes mayoristas",
+  "push_title": "Solicitud {reference}",
+  "push_body": "Ahora está en el estado «{state}».",
   "site_description": "Consulte el catálogo de FESA, envíe sus solicitudes de cotización y pedido, y siga su estado en un solo lugar.",
   "site_tagline": "Portal mayorista",
   "nav_label": "Principal",

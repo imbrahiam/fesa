@@ -453,3 +453,38 @@ it('serializes concurrent changes and records only committed transitions', async
     }),
   );
 });
+
+import { pushTokens } from '../db/schema';
+import { notifyStatusChange } from '../notifications/push.service';
+
+it('sends only to linked customers, discards expired devices and keeps committed changes', async () => {
+  const { id } = await createRequest(
+    { id: customerUserId, customerId, role: 'customer' },
+    { type: 'order', items: [{ productId, quantity: 1 }], comment: '' },
+  );
+  const token = `ExponentPushToken[${testId}]`;
+  await db.insert(pushTokens).values([
+    { userId: customerUserId, token, platform: 'ios' },
+    { userId: salesUserId, token: `ExponentPushToken[sales-${testId}]`, platform: 'android' },
+  ]);
+  const sent: string[] = [];
+  await changeStatus(
+    { id: salesUserId, role: 'sales', customerId: null },
+    { requestId: id, to: 'in_review', note: 'Reviewed' },
+    async (requestId) =>
+      notifyStatusChange(requestId, async (message) => {
+        sent.push(message.to);
+        throw new Error('Offline');
+      }),
+  );
+  expect(sent).toEqual([token]);
+  expect(
+    await db.select({ status: requests.status }).from(requests).where(eq(requests.id, id)),
+  ).toEqual([{ status: 'in_review' }]);
+  await notifyStatusChange(id, async (message) => {
+    sent.push(message.to);
+    return { status: 'error', details: { error: 'DeviceNotRegistered' } };
+  });
+  expect(sent).toEqual([token, token]);
+  expect(await db.select().from(pushTokens).where(eq(pushTokens.token, token))).toHaveLength(0);
+});

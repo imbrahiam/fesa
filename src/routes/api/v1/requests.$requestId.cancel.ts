@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
 import { requestIdSchema } from '@/features/requests/requests.schema';
 import { requireApiUser } from '@/server/auth/api-session';
+import { notifyStatusChange } from '@/server/notifications/push.service';
 import { findCustomerRequest } from '@/server/requests/requests.repository';
 import { changeStatus } from '@/server/requests/requests.service';
 
@@ -19,11 +20,15 @@ export const Route = createFileRoute('/api/v1/requests/$requestId/cancel')({
             .safeParse(await request.json().catch(() => null));
           if (!id.success || !body.success)
             return Response.json({ error: 'invalid_input' }, { status: 400 });
-          await changeStatus(user, {
-            requestId: id.data,
-            to: 'cancelled',
-            note: body.data.note ?? '',
-          });
+          await changeStatus(
+            user,
+            {
+              requestId: id.data,
+              to: 'cancelled',
+              note: body.data.note ?? '',
+            },
+            notifyStatusChange,
+          );
           return Response.json(await findCustomerRequest(user.customerId, id.data));
         } catch (error) {
           if (error instanceof Response) return error;
