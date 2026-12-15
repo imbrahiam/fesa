@@ -6,6 +6,7 @@ export const requestQueries = {
   list: (userId: string, status?: RequestStatus) =>
     infiniteQueryOptions({
       queryKey: ['requests', userId, 'list', status],
+      refetchInterval: 15000,
       enabled: Boolean(userId),
       initialPageParam: 1,
       queryFn: ({ pageParam }) => fetchRequests({ page: pageParam, status }),
@@ -14,6 +15,7 @@ export const requestQueries = {
   detail: (userId: string, id: number) =>
     queryOptions({
       queryKey: ['requests', userId, 'detail', id],
+      refetchInterval: 15000,
       enabled: Boolean(userId) && id > 0,
       queryFn: () => fetchRequest(id),
     }),
