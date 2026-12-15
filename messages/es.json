@@ -294,6 +294,7 @@
   "mobile_cancel_confirm": "¿Desea cancelar {reference}? Esta acción es definitiva.",
   "mobile_cancel_keep": "Mantener solicitud",
   "mobile_cancel_failed": "No se pudo cancelar. Revise el estado actualizado.",
+  "mobile_request_transition": "{previous} → {current}",
   "mobile_request_history": "Historial",
   "mobile_request_note": "Comentario",
   "mobile_request_missing": "Solicitud no disponible",
