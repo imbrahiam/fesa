@@ -12,5 +12,11 @@ export const statusLabel: Record<RequestStatus, () => string> = {
 };
 
 export function requestHistory(history: RequestDetail['history']) {
-  return history.map((entry) => ({ ...entry, label: statusLabel[entry.toStatus]() }));
+  return history.map((entry) => {
+    const current = statusLabel[entry.toStatus]();
+    const label = entry.fromStatus
+      ? m.mobile_request_transition({ previous: statusLabel[entry.fromStatus](), current })
+      : current;
+    return { ...entry, label };
+  });
 }
