@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Icon } from '@/components/ui/icon';
 import { radius, useTheme } from '@/core/theme';
+import { productFrame } from '../domain/product-frame';
 
 type Props = {
   readonly uri: string | null;
@@ -36,7 +37,7 @@ export function ProductImage({ uri, label, size, aspectRatio = 1 }: Props) {
       {uri && uri !== failedUri ? (
         <Image
           source={uri}
-          style={styles.image}
+          style={[styles.image, productFrame(uri, size === undefined ? aspectRatio : 1)]}
           contentFit="contain"
           transition={200}
           onError={() => setFailedUri(uri)}
@@ -58,5 +59,5 @@ const styles = StyleSheet.create({
     // Keeps the blend inside the plate, so it never reaches the page behind it.
     isolation: 'isolate',
   },
-  image: { width: '86%', height: '86%', mixBlendMode: 'multiply' },
+  image: { mixBlendMode: 'multiply' },
 });
