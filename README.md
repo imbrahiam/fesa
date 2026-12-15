@@ -37,6 +37,16 @@ ambas líneas tras reiniciar. El panel de ventas y los cambios de estado siguen 
 Para probar el detalle de un producto, ábralo desde el catálogo. La carga mediante un enlace
 directo depende de EN-03. Consulte el [alcance de la beta](docs/entregas/semana-6.md).
 
+## Avisos de estado en la versión de desarrollo
+
+Con FESA abierta y conectada, el cliente recibe un aviso al cambiar el estado de una solicitud.
+Tocar el aviso abre el detalle. No requiere permisos de notificaciones ni una cuenta de Expo.
+Con la app cerrada o en segundo plano, los avisos push requieren configuración adicional.
+
+El servidor distribuye los eventos en memoria mediante SSE. La entrega inmediata requiere que
+la conexión y el cambio de estado pasen por el mismo proceso. Las consultas periódicas mantienen
+los datos actualizados si se interrumpe la conexión de eventos.
+
 ## Empezar
 
 Requisitos: Node 26, pnpm 12, Docker en ejecución y Git. Para la app, **Expo Go** en el teléfono
