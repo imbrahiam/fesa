@@ -44,10 +44,10 @@ SELECT (SELECT count(*) FROM products) AS productos,
        (SELECT count(*) FROM request_status_history) AS cambios;
 ```
 
-| Prueba local | Productos | Clientes | Solicitudes | Líneas | Cambios |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Origen | 26 | 3 | 4 | 6 | 7 |
-| Base temporal restaurada | 26 | 3 | 4 | 6 | 7 |
+| Prueba local             | Productos | Clientes | Solicitudes | Líneas | Cambios |
+| ------------------------ | --------: | -------: | ----------: | -----: | ------: |
+| Origen                   |        26 |        3 |           4 |      6 |       7 |
+| Base temporal restaurada |        26 |        3 |           4 |      6 |       7 |
 
 Se restauró el archivo completo con `pg_restore` en una sola transacción. Después de la comparación se retiraron la copia temporal local y la base de ensayo. La comparación de conteos no acredita una restauración en Neon ni la igualdad de cada fila.
 
