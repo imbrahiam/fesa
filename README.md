@@ -16,23 +16,26 @@ productos, precios y usuarios del repositorio son datos de prueba.
 | Oliver Leo        | Diseño UI/UX            | Base de datos              |
 | Luis Margarin     | Calidad y documentación | Gestión, calidad y entrega |
 
-## Probar el incremento en Android
+## Probar la beta en Android
 
-El APK de la Semana 5 permite iniciar sesión, consultar el catálogo y enviar una cotización o
-un pedido. La beta de la Semana 6 sigue en preparación. El APK del incremento todavía muestra
-«Mis solicitudes» vacía, aunque el envío se haya registrado.
+El archivo `EquipoA_FESA.apk` de las semanas 5 y 6 corresponde al
+[commit 0a80032](https://github.com/imbrahiam/fesa/tree/0a80032). La aplicación usa
+[el servidor de pruebas](https://fesa.brahiam.com) y requiere internet.
 
-1. Descargue `EquipoA_Incremento_FESA.apk` de la entrega del equipo en un dispositivo Android
-   ARM64 con conexión a internet. La app se comunica con `https://fesa.brahiam.com`.
-2. Abra el archivo y siga el instalador de Android. Si Android indica que la firma es incompatible,
-   desinstale la versión anterior solo después de guardar cualquier borrador que desee conservar.
-3. Inicie sesión con la cuenta de demostración proporcionada por el equipo. Elija dos productos,
-   revise las cantidades y seleccione «Enviar solicitud». Anote la referencia que aparece en pantalla.
-4. Para la revisión por pares, registre la referencia, el dispositivo y el resultado de cada paso.
-   Use únicamente datos ficticios.
+1. Extraiga el APK del ZIP e instálelo en Android ARM64. Si Android indica que la firma es
+   incompatible, anote las cantidades del borrador antes de desinstalar la versión anterior.
+2. Inicie sesión con la cuenta de demostración del equipo. Use solo datos ficticios.
+3. En «Catálogo», busque dos productos y pulse «Agregar» en cada uno. Suba la cantidad del
+   primero a dos. «Ver solicitud» debe indicar dos productos distintos, aunque haya tres unidades.
+4. Abra «Ver solicitud», elija «Cotización» y pulse «Enviar solicitud» una sola vez.
+   Anote la referencia y compruebe que el estado sea «Pendiente de revisión».
+5. Cierre y vuelva a abrir la aplicación. En «Solicitudes», filtre por «Pendiente de revisión»
+   y abra la referencia. Compruebe las cantidades, los precios y la primera entrada del historial.
 
-La [guía de la beta](docs/entregas/semana-6.md) identifica las historias previstas y los riesgos
-que se deben revisar antes de distribuirla.
+En Android 16 (emulador), la prueba del 14 de diciembre registró `COT-2026-0005` y recuperó
+ambas líneas tras reiniciar. El panel de ventas y los cambios de estado siguen pendientes.
+Para probar el detalle de un producto, ábralo desde el catálogo. La carga mediante un enlace
+directo depende de EN-03. Consulte el [alcance de la beta](docs/entregas/semana-6.md).
 
 ## Empezar
 
