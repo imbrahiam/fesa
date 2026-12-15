@@ -1,15 +1,24 @@
 import { ActivityIndicator, Pressable, type PressableProps, StyleSheet } from 'react-native';
 import { radius, spacing, touchTarget, useTheme } from '@/core/theme';
+import { CountBadge } from './count-badge';
 import { Text } from './text';
 
 type Props = Omit<PressableProps, 'children'> & {
+  readonly count?: number;
   readonly label: string;
   readonly variant?: 'primary' | 'secondary' | 'ghost';
   /** While true the button shows progress in place and ignores presses. */
   readonly pending?: boolean;
 };
 
-export function Button({ label, variant = 'primary', pending = false, disabled, ...props }: Props) {
+export function Button({
+  count,
+  label,
+  variant = 'primary',
+  pending = false,
+  disabled,
+  ...props
+}: Props) {
   const { colors } = useTheme();
   const inactive = pending || Boolean(disabled);
   const rest =
@@ -44,6 +53,7 @@ export function Button({ label, variant = 'primary', pending = false, disabled, 
       <Text variant="label" tone={foreground}>
         {label}
       </Text>
+      {count !== undefined && <CountBadge count={count} inverse={variant === 'primary'} />}
     </Pressable>
   );
 }

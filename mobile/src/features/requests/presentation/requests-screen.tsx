@@ -13,8 +13,9 @@ import { FilterMenu } from '@/components/ui/filter-menu';
 import { Icon } from '@/components/ui/icon';
 import { ScreenTitle } from '@/components/ui/screen-title';
 import { StateView } from '@/components/ui/state-view';
+import { ListFade, useTabClearance } from '@/components/ui/tab-list';
 import { Text } from '@/components/ui/text';
-import { spacing, useTheme } from '@/core/theme';
+import { radius, spacing, useTheme } from '@/core/theme';
 import { useSessionUser } from '@/features/auth/data/session';
 import { m } from '@/paraglide/messages';
 import { requestQueries } from '../data/requests.queries';
@@ -65,6 +66,7 @@ function renderRequest({ item }: { item: RequestSummary }) {
 
 export function RequestsScreen() {
   const { colors } = useTheme();
+  const clearance = useTabClearance();
   const { user } = useSessionUser();
   const [choice, setChoice] = useState<Choice>('all');
   const filtered = choice !== 'all';
@@ -101,8 +103,12 @@ export function RequestsScreen() {
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScreenTitle title={m.mobile_requests_title()} />
       <View style={styles.filter}>
+        <View style={[styles.pill, { backgroundColor: colors.muted }]}>
+          <Text variant="control">
+            {filtered ? statusLabel[choice]() : m.mobile_requests_all()}
+          </Text>
+        </View>
         <FilterMenu
-          showValue
           label={m.mobile_request_status_label()}
           options={options}
           value={choice}
@@ -111,59 +117,65 @@ export function RequestsScreen() {
         />
       </View>
       {state === 'refresh-error' ? notice : null}
-      <FlatList
-        key={choice}
-        data={items}
-        keyExtractor={(item) => String(item.id)}
-        renderItem={renderRequest}
-        contentContainerStyle={styles.list}
-        refreshing={query.isRefetching && items.length > 0}
-        onRefresh={() => {
-          if (!query.isFetching) void refetch();
-        }}
-        onEndReached={() => {
-          if (query.hasNextPage && !query.isFetching && !query.isError)
-            void query.fetchNextPage({ cancelRefetch: false });
-        }}
-        ListEmptyComponent={
-          state === 'loading' ? (
-            <StateView kind="loading" />
-          ) : state === 'error' ? (
-            <StateView
-              kind="error"
-              title={m.error_title()}
-              description={m.error_description()}
-              actionLabel={m.error_retry()}
-              onAction={retry}
-            />
-          ) : (
-            <StateView
-              kind="empty"
-              icon={{ ios: 'doc.text', android: 'description' }}
-              title={filtered ? m.mobile_requests_no_match() : m.mobile_requests_empty_title()}
-              description={
-                filtered ? m.mobile_requests_change_filter() : m.mobile_requests_empty_description()
-              }
-              actionLabel={filtered ? m.mobile_requests_all() : m.mobile_requests_browse()}
-              onAction={() => (filtered ? setChoice('all') : router.navigate('/'))}
-            />
-          )
-        }
-        ListFooterComponent={
-          query.isFetchingNextPage ? (
-            <ActivityIndicator color={colors.mutedForeground} />
-          ) : state === 'page-error' ? (
-            notice
-          ) : undefined
-        }
-      />
+      <View style={styles.screen}>
+        <FlatList
+          key={choice}
+          data={items}
+          keyExtractor={(item) => String(item.id)}
+          renderItem={renderRequest}
+          contentInsetAdjustmentBehavior="never"
+          contentContainerStyle={[styles.list, { paddingBottom: clearance + spacing.lg }]}
+          refreshing={query.isRefetching && items.length > 0}
+          onRefresh={() => {
+            if (!query.isFetching) void refetch();
+          }}
+          onEndReached={() => {
+            if (query.hasNextPage && !query.isFetching && !query.isError)
+              void query.fetchNextPage({ cancelRefetch: false });
+          }}
+          ListEmptyComponent={
+            state === 'loading' ? (
+              <StateView kind="loading" />
+            ) : state === 'error' ? (
+              <StateView
+                kind="error"
+                title={m.error_title()}
+                description={m.error_description()}
+                actionLabel={m.error_retry()}
+                onAction={retry}
+              />
+            ) : (
+              <StateView
+                kind="empty"
+                icon={{ ios: 'doc.text', android: 'description' }}
+                title={filtered ? m.mobile_requests_no_match() : m.mobile_requests_empty_title()}
+                description={
+                  filtered
+                    ? m.mobile_requests_change_filter()
+                    : m.mobile_requests_empty_description()
+                }
+                actionLabel={filtered ? m.mobile_requests_all() : m.mobile_requests_browse()}
+                onAction={() => (filtered ? setChoice('all') : router.navigate('/'))}
+              />
+            )
+          }
+          ListFooterComponent={
+            query.isFetchingNextPage ? (
+              <ActivityIndicator color={colors.mutedForeground} />
+            ) : state === 'page-error' ? (
+              notice
+            ) : undefined
+          }
+        />
+        <ListFade />
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  list: { flexGrow: 1, paddingBottom: spacing.xl },
+  list: { flexGrow: 1, paddingTop: spacing.xs },
   notice: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -172,7 +184,20 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   noticeText: { flex: 1 },
-  filter: { alignItems: 'flex-start', paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
+  pill: {
+    flexShrink: 1,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.full,
+  },
+  filter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+    alignItems: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+  },
   row: { flexDirection: 'row', alignItems: 'center', padding: spacing.lg, gap: spacing.sm },
   content: { flex: 1, gap: spacing.xs },
   line: {

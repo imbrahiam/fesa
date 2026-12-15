@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
+import { CountBadge } from '@/components/ui/count-badge';
 import { Text } from '@/components/ui/text';
-import { radius, spacing, useTheme } from '@/core/theme';
+import { spacing } from '@/core/theme';
 import { m } from '@/paraglide/messages';
 
 export function ProductCount({
@@ -10,7 +11,6 @@ export function ProductCount({
   readonly count: number;
   readonly header?: boolean;
 }) {
-  const { colors } = useTheme();
   return (
     <View
       style={styles.group}
@@ -23,20 +23,10 @@ export function ProductCount({
       >
         {m.mobile_request_products()}
       </Text>
-      <View style={[styles.badge, { backgroundColor: colors.secondary }]}>
-        <Text variant="figure">{count}</Text>
-      </View>
+      <CountBadge count={count} />
     </View>
   );
 }
 const styles = StyleSheet.create({
   group: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  badge: {
-    minWidth: spacing.xl,
-    minHeight: spacing.xl,
-    paddingHorizontal: spacing.xs,
-    borderRadius: radius.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 });
