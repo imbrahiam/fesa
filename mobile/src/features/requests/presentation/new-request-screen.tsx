@@ -9,6 +9,7 @@ import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
 import { TextField } from '@/components/ui/text-field';
 import { spacing, useTheme } from '@/core/theme';
+import { explainAfterSubmission } from '@/features/notifications/presentation/alerts';
 import { m } from '@/paraglide/messages';
 import { useRequestDraft } from '../data/request-draft-provider';
 import { createRequest } from '../data/requests.api';
@@ -36,6 +37,7 @@ export function NewRequestScreen() {
   const submit = useMutation({
     mutationFn: createRequest,
     onSuccess: async (created) => {
+      explainAfterSubmission();
       dispatch({ kind: 'clear' });
       await queryClient.invalidateQueries({ queryKey: ['requests'] });
       router.replace({
