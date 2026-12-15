@@ -207,8 +207,7 @@ Qué se entrega y de dónde sale cada sección: [`entregas/semana-5.md`](entrega
 líder** a partir del repositorio; a cada uno le toca solo esto:
 
 1. Cerrar sus tarjetas con un PR integrado en `main`, en la fecha de la tabla.
-2. Llenar en cada PR el bloque **Bitácora** de la plantilla (EQ-04).
-3. Enviar a Brahiam su autoevaluación y coevaluación (EQ-03).
+2. Enviar a Brahiam su autoevaluación y coevaluación (EQ-03).
 
 Las tarjetas de código ya existen más abajo; aquí solo se adelanta su fecha. Una tarjeta está
 **terminada** cuando su PR está integrado en `main` con CI en verde y se cumple su criterio de
@@ -236,13 +235,6 @@ aceptación.
       frase que la justifique
 - [ ] Un riesgo que veo para la defensa
 - **Criterio de aceptación:** las tres partes enviadas a Brahiam por WhatsApp antes del 15 dic a las 20:00.
-
-### [EQ-04] Bitácora en cada PR
-
-- **Asignado:** cada integrante · **Etiquetas:** entrega académica · **Vence:** en cada PR del 9 al 18 dic
-- [ ] Llenar el bloque **Bitácora** de la plantilla del PR: fecha y hora, cambios, problemas
-      encontrados y cómo se resolvieron, decisiones y lo que queda pendiente
-- **Criterio de aceptación:** ningún PR de estas semanas se integra con el bloque vacío.
 
 ### [LU-12] Probar la beta en un teléfono real
 

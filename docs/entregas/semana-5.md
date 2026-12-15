@@ -7,31 +7,30 @@ La funcionalidad central es **enviar una solicitud desde el teléfono y verla en
 `request_status_history`, y la lista lee de esas mismas tablas. Cubre Create y Read; la
 cancelación del cliente (EN-06) añade Update.
 
-| Entregable en Moodle                                  | Lo produce                      | Tareas                            | Listo   |
-| ----------------------------------------------------- | ------------------------------- | --------------------------------- | ------- |
-| 1. Primer incremento (APK o enlace al proyecto)       | Oliver, Enderson, Brahiam       | OL-04, EN-04, EN-05, BR-03, BR-04 | 14 dic  |
-| 2. `Ficha_Primer_Incremento_Semana_5.docx`, firmada   | Brahiam (la llena su asistente) | BR-09                             | 17 dic  |
-| 3. Bitácora (dentro de la ficha)                      | Todos, en cada PR               | EQ-04                             | cada PR |
-| 4. Revisión por pares (dentro de la ficha)            | Luis                            | LU-10                             | 17 dic  |
-| 5. Enlace al repositorio con los commits de la semana | Todos                           | —                                 | 18 dic  |
+| Entregable en Moodle                                  | Lo produce                      | Tareas                            | Listo  |
+| ----------------------------------------------------- | ------------------------------- | --------------------------------- | ------ |
+| 1. Primer incremento (APK o enlace al proyecto)       | Oliver, Enderson, Brahiam       | OL-04, EN-04, EN-05, BR-03, BR-04 | 14 dic |
+| 2. `Ficha_Primer_Incremento_Semana_5.docx`, firmada   | Brahiam (la llena su asistente) | BR-09                             | 17 dic |
+| 3. Bitácora (dentro de la ficha)                      | Brahiam                         | BR-09                             | 17 dic |
+| 4. Revisión por pares (dentro de la ficha)            | Luis                            | LU-10                             | 17 dic |
+| 5. Enlace al repositorio con los commits de la semana | Todos                           | —                                 | 18 dic |
 
-La ficha se llena con lo que ya está en el repositorio: nadie la edita a mano. Por eso cada uno
-solo tiene que cerrar su tarea con un PR integrado y, en ese PR, llenar el bloque **Bitácora**.
+La bitácora se incluye en la ficha porque Moodle la solicita. Se prepara a partir del historial de commits y los PR integrados.
 
 ## De dónde sale cada sección de la ficha
 
-| Sección                               | Fuente                                                                     |
-| ------------------------------------- | -------------------------------------------------------------------------- |
-| 1. Datos del equipo                   | Ya conocidos (Semana 4).                                                   |
-| 2. Funcionalidad central y su flujo   | Esta guía y el flujo probado en la app (BR-03, BR-04).                     |
-| 3. Pantallas conectadas a la BD       | Inventario de `semana-4.md` §6, con el estado real de cada pantalla.       |
-| 4. Validaciones en formularios        | `createRequestSchema` (EN-04) y los mensajes de `messages/es.json`.        |
-| 5. Errores encontrados y soluciones   | Sección «Problemas» de la bitácora de cada PR e issues con etiqueta `bug`. |
-| 6. Bitácora (mínimo 2 sesiones)       | Bloque **Bitácora** de los PR integrados entre el 9 y el 18 dic.           |
-| 7. Revisión por pares                 | Issues con la etiqueta `revisión-pares` (LU-10).                           |
-| 8. Evidencias                         | Capturas tomadas del APK con el servidor público (LU-05).                  |
-| 9 y 10. Autoevaluación y verificación | Se marcan contra los criterios de las tarjetas.                            |
-| Firmas                                | Primer nombre y primer apellido de cada integrante.                        |
+| Sección                               | Fuente                                                               |
+| ------------------------------------- | -------------------------------------------------------------------- |
+| 1. Datos del equipo                   | Ya conocidos (Semana 4).                                             |
+| 2. Funcionalidad central y su flujo   | Esta guía y el flujo probado en la app (BR-03, BR-04).               |
+| 3. Pantallas conectadas a la BD       | Inventario de `semana-4.md` §6, con el estado real de cada pantalla. |
+| 4. Validaciones en formularios        | `createRequestSchema` (EN-04) y los mensajes de `messages/es.json`.  |
+| 5. Errores encontrados y soluciones   | PR integrados e issues con etiqueta `bug`.                           |
+| 6. Bitácora (mínimo 2 sesiones)       | Cambios, problemas, decisiones y commits por sesión del 9 al 18 dic. |
+| 7. Revisión por pares                 | Issues con la etiqueta `revisión-pares` (LU-10).                     |
+| 8. Evidencias                         | Capturas tomadas del APK con el servidor público (LU-05).            |
+| 9 y 10. Autoevaluación y verificación | Se marcan contra los criterios de las tarjetas.                      |
+| Firmas                                | Primer nombre y primer apellido de cada integrante.                  |
 
 ## Terminado significa
 
