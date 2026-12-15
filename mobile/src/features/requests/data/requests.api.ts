@@ -19,3 +19,7 @@ export function fetchRequests(search: RequestListSearch) {
 export function fetchRequest(id: number) {
   return apiGet(`/api/v1/requests/${id}`, requestDetailSchema);
 }
+
+export function cancelRequest(id: number) {
+  return apiPost(`/api/v1/requests/${id}/cancel`, requestDetailSchema, {});
+}

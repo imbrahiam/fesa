@@ -22,7 +22,7 @@ export async function getRequestDetailResponse(
       return Response.json({ error: 'invalid_input' }, { status: 400 });
     }
 
-    const detail = await findCustomerRequest(user.customerId, result.data);
+    const detail = await findCustomerRequest(user.customerId, result.data, user.id);
 
     if (!detail) {
       return Response.json({ error: 'not_found' }, { status: 404 });
