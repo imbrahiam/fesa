@@ -212,7 +212,7 @@
   "request_type_quote": "Cotización",
   "request_type_order": "Pedido",
   "mobile_request_quantity": "Cantidad",
-  "mobile_request_quantity_error": "Escriba una cantidad entera mayor que cero.",
+  "mobile_request_quantity_error": "Escriba una cantidad entera entre 1 y {max}.",
   "mobile_request_comment": "Comentario (opcional)",
   "mobile_request_comment_hint": "Máximo {max} caracteres.",
   "mobile_request_submit": "Enviar solicitud",

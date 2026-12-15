@@ -13,7 +13,6 @@ import { m } from '@/paraglide/messages';
 import { useRequestDraft } from '../data/request-draft-provider';
 import { createRequest } from '../data/requests.api';
 import {
-  type DraftResult,
   parseRequestDraft,
   REQUEST_COMMENT_MAX,
   type RequestType,
@@ -27,13 +26,13 @@ const typeOptions = requestTypes.map((value: RequestType) => ({
   label: (value === 'quote' ? m.request_type_quote : m.request_type_order)(),
 }));
 
-type Problems = Extract<DraftResult, { ok: false }>;
-
 export function NewRequestScreen() {
   const { colors } = useTheme();
   const queryClient = useQueryClient();
   const { draft, dispatch } = useRequestDraft();
-  const [problems, setProblems] = useState<Problems | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const validation = showErrors ? parseRequestDraft(draft) : null;
+  const problems = validation?.ok === false ? validation : null;
   const submit = useMutation({
     mutationFn: createRequest,
     onSuccess: async (created) => {
@@ -62,10 +61,10 @@ export function NewRequestScreen() {
   function send() {
     const result = parseRequestDraft(draft);
     if (!result.ok) {
-      setProblems(result);
+      setShowErrors(true);
       return;
     }
-    setProblems(null);
+    setShowErrors(false);
     submit.mutate(result.input);
   }
 
