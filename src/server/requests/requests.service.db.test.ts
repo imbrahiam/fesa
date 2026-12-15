@@ -15,7 +15,7 @@ import {
   sessions,
   users,
 } from '../db/schema';
-import { createRequest } from './requests.service';
+import { changeStatus, createRequest } from './requests.service';
 
 const testId = crypto.randomUUID();
 const password = 'Fesa-test-2026!';
@@ -28,6 +28,7 @@ let customerId: number;
 let productId: number;
 let inactiveProductId: number;
 let customerUserId: string;
+let salesUserId: string;
 
 let customerCookie: string;
 let salesCookie: string;
@@ -186,6 +187,7 @@ beforeAll(async () => {
 
   const salesUser = await createTestUser(salesEmail, 'sales', null);
 
+  salesUserId = salesUser.id;
   salesCookie = salesUser.cookie;
 
   const unlinkedUser = await createTestUser(unlinkedEmail, 'customer', null);
@@ -414,4 +416,40 @@ describe('createRequest concurrency', () => {
       Array.from({ length: 10 }, (_, index) => Math.min(...sequences) + index),
     );
   }, 30000);
+});
+
+it('serializes concurrent changes and records only committed transitions', async () => {
+  const owner = { id: customerUserId, customerId, role: 'customer' as const };
+  const staff = { id: salesUserId, customerId: null, role: 'sales' as const };
+  const { id } = await createRequest(owner, {
+    type: 'order',
+    items: [{ productId, quantity: 1 }],
+    comment: '',
+  });
+  const input = { requestId: id, to: 'in_review' as const, note: 'Checked' };
+  await expect(changeStatus(staff, { ...input, note: ' ' })).rejects.toMatchObject({ status: 400 });
+  await expect(
+    changeStatus({ ...owner, customerId: -1 }, { ...input, to: 'cancelled' }),
+  ).rejects.toMatchObject({ status: 404 });
+  const attempts = await Promise.allSettled([
+    changeStatus(staff, input),
+    changeStatus(staff, input),
+  ]);
+  expect(attempts.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+  await expect(changeStatus(owner, { ...input, to: 'cancelled' })).rejects.toMatchObject({
+    status: 409,
+  });
+  const rows = await db
+    .select()
+    .from(requestStatusHistory)
+    .where(eq(requestStatusHistory.requestId, id));
+  expect(rows).toHaveLength(2);
+  expect(rows).toContainEqual(
+    expect.objectContaining({
+      fromStatus: 'pending',
+      toStatus: 'in_review',
+      changedBy: salesUserId,
+      note: 'Checked',
+    }),
+  );
 });

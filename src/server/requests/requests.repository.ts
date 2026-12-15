@@ -148,3 +148,39 @@ export async function findCustomerRequest(
     })),
   });
 }
+
+import { ilike, or } from 'drizzle-orm';
+import type { StaffSearch } from '@/features/requests/requests.schema';
+import { customers } from '../db/schema';
+
+export async function findStaffRequests({ q, status, page = 1 }: StaffSearch) {
+  const term = q ? `%${q.replace(/[\\%_]/g, '\\$&')}%` : undefined;
+  const rows = await db
+    .select({
+      id: requests.id,
+      reference: requests.reference,
+      businessName: customers.businessName,
+      status: requests.status,
+      type: requests.type,
+      createdAt: requests.createdAt,
+    })
+    .from(requests)
+    .innerJoin(customers, eq(customers.id, requests.customerId))
+    .where(
+      and(
+        status ? eq(requests.status, status) : undefined,
+        term ? or(ilike(requests.reference, term), ilike(customers.businessName, term)) : undefined,
+      ),
+    )
+    .orderBy(asc(requests.createdAt), asc(requests.id))
+    .offset((page - 1) * PAGE_SIZE)
+    .limit(PAGE_SIZE + 1);
+  return { items: rows.slice(0, PAGE_SIZE), hasNext: rows.length > PAGE_SIZE };
+}
+export async function findStaffRequest(id: number) {
+  const [row] = await db
+    .select({ customerId: requests.customerId })
+    .from(requests)
+    .where(eq(requests.id, id));
+  return row ? findCustomerRequest(row.customerId, id) : null;
+}

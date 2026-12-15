@@ -28,6 +28,7 @@ import { Route as ApiV1ProductsRouteImport } from './routes/api/v1/products'
 import { Route as ApiV1RequestsRouteImport } from './routes/api/v1/requests'
 import { Route as ApiV1ProductsProductIdRouteImport } from './routes/api/v1/products.$productId'
 import { Route as ApiV1RequestsRequestIdRouteImport } from './routes/api/v1/requests.$requestId'
+import { Route as ApiV1RequestsRequestIdCancelRouteImport } from './routes/api/v1/requests.$requestId.cancel'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -122,6 +123,12 @@ const ApiV1RequestsRequestIdRoute = ApiV1RequestsRequestIdRouteImport.update({
   path: '/$requestId',
   getParentRoute: () => ApiV1RequestsRoute,
 } as any)
+const ApiV1RequestsRequestIdCancelRoute =
+  ApiV1RequestsRequestIdCancelRouteImport.update({
+    id: '/cancel',
+    path: '/cancel',
+    getParentRoute: () => ApiV1RequestsRequestIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -140,7 +147,8 @@ export interface FileRoutesByFullPath {
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
-  '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRoute
+  '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
+  '/api/v1/requests/$requestId/cancel': typeof ApiV1RequestsRequestIdCancelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
@@ -158,7 +166,8 @@ export interface FileRoutesByTo {
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
-  '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRoute
+  '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
+  '/api/v1/requests/$requestId/cancel': typeof ApiV1RequestsRequestIdCancelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -180,7 +189,8 @@ export interface FileRoutesById {
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
-  '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRoute
+  '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
+  '/api/v1/requests/$requestId/cancel': typeof ApiV1RequestsRequestIdCancelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -202,6 +212,7 @@ export interface FileRouteTypes {
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
+    | '/api/v1/requests/$requestId/cancel'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
+    | '/api/v1/requests/$requestId/cancel'
   id:
     | '__root__'
     | '/_auth'
@@ -241,6 +253,7 @@ export interface FileRouteTypes {
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
+    | '/api/v1/requests/$requestId/cancel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -388,6 +401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1RequestsRequestIdRouteImport
       parentRoute: typeof ApiV1RequestsRoute
     }
+    '/api/v1/requests/$requestId/cancel': {
+      id: '/api/v1/requests/$requestId/cancel'
+      path: '/cancel'
+      fullPath: '/api/v1/requests/$requestId/cancel'
+      preLoaderRoute: typeof ApiV1RequestsRequestIdCancelRouteImport
+      parentRoute: typeof ApiV1RequestsRequestIdRoute
+    }
   }
 }
 
@@ -449,12 +469,26 @@ const ApiV1ProductsRouteWithChildren = ApiV1ProductsRoute._addFileChildren(
   ApiV1ProductsRouteChildren,
 )
 
+interface ApiV1RequestsRequestIdRouteChildren {
+  ApiV1RequestsRequestIdCancelRoute: typeof ApiV1RequestsRequestIdCancelRoute
+}
+
+const ApiV1RequestsRequestIdRouteChildren: ApiV1RequestsRequestIdRouteChildren =
+  {
+    ApiV1RequestsRequestIdCancelRoute: ApiV1RequestsRequestIdCancelRoute,
+  }
+
+const ApiV1RequestsRequestIdRouteWithChildren =
+  ApiV1RequestsRequestIdRoute._addFileChildren(
+    ApiV1RequestsRequestIdRouteChildren,
+  )
+
 interface ApiV1RequestsRouteChildren {
-  ApiV1RequestsRequestIdRoute: typeof ApiV1RequestsRequestIdRoute
+  ApiV1RequestsRequestIdRoute: typeof ApiV1RequestsRequestIdRouteWithChildren
 }
 
 const ApiV1RequestsRouteChildren: ApiV1RequestsRouteChildren = {
-  ApiV1RequestsRequestIdRoute: ApiV1RequestsRequestIdRoute,
+  ApiV1RequestsRequestIdRoute: ApiV1RequestsRequestIdRouteWithChildren,
 }
 
 const ApiV1RequestsRouteWithChildren = ApiV1RequestsRoute._addFileChildren(

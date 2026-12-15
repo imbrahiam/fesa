@@ -186,3 +186,45 @@ export async function createRequest(
 
   return result;
 }
+
+import { canTransition } from '@/features/requests/request-status';
+import { type ChangeStatusInput, changeStatusSchema } from '@/features/requests/requests.schema';
+
+export async function changeStatus(
+  user: RequestUser,
+  input: ChangeStatusInput,
+  notify?: (requestId: number) => Promise<void>,
+) {
+  const { requestId, to, note } = changeStatusSchema.parse(input);
+  if (user.role !== 'customer' && !note)
+    throw Response.json({ error: 'invalid_input' }, { status: 400 });
+  const from = await db.transaction(async (tx) => {
+    const [row] = await tx.select().from(requests).where(eq(requests.id, requestId)).for('update');
+    if (
+      !row ||
+      (user.role === 'customer' &&
+        (row.customerId !== user.customerId || row.createdBy !== user.id))
+    )
+      throw Response.json({ error: 'not_found' }, { status: 404 });
+    if (!canTransition(row.status, to, user.role, row.type))
+      throw Response.json({ error: 'invalid_transition' }, { status: 409 });
+    await tx
+      .update(requests)
+      .set({ status: to, updatedAt: new Date() })
+      .where(eq(requests.id, requestId));
+    await tx.insert(requestStatusHistory).values({
+      requestId,
+      fromStatus: row.status,
+      toStatus: to,
+      changedBy: user.id,
+      note: note || null,
+    });
+    return row.status;
+  });
+  logger.info({ requestId, from, to }, 'request status changed');
+  try {
+    await notify?.(requestId);
+  } catch {
+    logger.warn({ requestId }, 'status notification failed');
+  }
+}
