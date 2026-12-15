@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq } from 'drizzle-orm';
 import {
   type RequestDetail,
   type RequestListSearch,
@@ -7,7 +7,8 @@ import {
   requestPageSchema,
 } from '@/features/requests/requests.schema';
 import { db } from '../db/client';
-import { requestItems, requestStatusHistory, requests, users } from '../db/schema';
+import { products, requestItems, requestStatusHistory, requests, users } from '../db/schema';
+import { mediaUrl } from '../storage/media';
 
 const PAGE_SIZE = 20;
 
@@ -18,11 +19,7 @@ const requestSelection = {
   status: requests.status,
   createdAt: requests.createdAt,
   updatedAt: requests.updatedAt,
-  itemCount: sql<number>`(
-    select count(*)
-    from ${requestItems}
-    where ${requestItems.requestId} = ${requests.id}
-  )`.mapWith(Number),
+  itemCount: count(requestItems.id),
 };
 
 type RequestRow = {
@@ -75,7 +72,9 @@ export async function listCustomerRequests(
   const rows = await db
     .select(requestSelection)
     .from(requests)
+    .leftJoin(requestItems, eq(requestItems.requestId, requests.id))
     .where(conditions)
+    .groupBy(requests.id)
     .orderBy(desc(requests.createdAt), desc(requests.id))
     .limit(PAGE_SIZE)
     .offset((page - 1) * PAGE_SIZE);
@@ -98,7 +97,9 @@ export async function findCustomerRequest(
       comment: requests.comment,
     })
     .from(requests)
+    .leftJoin(requestItems, eq(requestItems.requestId, requests.id))
     .where(and(eq(requests.id, id), eq(requests.customerId, customerId)))
+    .groupBy(requests.id)
     .limit(1);
 
   if (!row) {
@@ -109,11 +110,13 @@ export async function findCustomerRequest(
     db
       .select({
         productId: requestItems.productId,
+        imageKey: products.imageKey,
         productName: requestItems.productName,
         referencePrice: requestItems.referencePrice,
         quantity: requestItems.quantity,
       })
       .from(requestItems)
+      .leftJoin(products, eq(products.id, requestItems.productId))
       .where(eq(requestItems.requestId, row.id))
       .orderBy(asc(requestItems.id)),
 
@@ -134,7 +137,8 @@ export async function findCustomerRequest(
   return requestDetailSchema.parse({
     ...toRequestSummary(row),
     comment: row.comment ?? '',
-    items: items.map((item) => ({
+    items: items.map(({ imageKey, ...item }) => ({
+      imageUrl: imageKey ? mediaUrl(imageKey) : null,
       ...item,
       referencePrice: Number(item.referencePrice),
     })),

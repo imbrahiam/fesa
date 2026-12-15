@@ -3,9 +3,11 @@ import { router } from 'expo-router';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
+import { reachableUrl } from '@/core/config';
 import { ApiError } from '@/core/http';
 import { spacing, useTheme } from '@/core/theme';
 import { useSessionUser } from '@/features/auth/data/session';
+import { ProductImage } from '@/features/catalog/presentation/product-image';
 import { formatCurrency, formatDateTime } from '@/lib/format';
 import { m } from '@/paraglide/messages';
 import { requestQueries } from '../data/requests.queries';
@@ -63,13 +65,16 @@ export function RequestDetailScreen({ requestId }: { readonly requestId: number 
         </Text>
         {request.items.map((item) => (
           <View key={item.productId} style={styles.line}>
-            <Text style={styles.name}>{item.productName}</Text>
-            <Text variant="figure">
-              {m.mobile_request_units({
-                quantity: item.quantity,
-                price: formatCurrency(item.referencePrice),
-              })}
-            </Text>
+            <ProductImage uri={item.imageUrl ? reachableUrl(item.imageUrl) : null} size={56} />
+            <View style={styles.description}>
+              <Text variant="label">{item.productName}</Text>
+              <Text variant="figure">
+                {m.mobile_request_units({
+                  quantity: item.quantity,
+                  price: formatCurrency(item.referencePrice),
+                })}
+              </Text>
+            </View>
           </View>
         ))}
       </View>
@@ -103,8 +108,13 @@ export function RequestDetailScreen({ requestId }: { readonly requestId: number 
 const styles = StyleSheet.create({
   content: { padding: spacing.lg, gap: spacing.xl, paddingBottom: spacing.xxl },
   group: { gap: spacing.sm },
-  line: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.md },
-  name: { flex: 1 },
+  line: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingVertical: spacing.xs,
+  },
+  description: { flex: 1, gap: spacing.xs },
   event: {
     borderLeftWidth: 2,
     paddingLeft: spacing.md,
