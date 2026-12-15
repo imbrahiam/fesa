@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import { z } from 'zod';
 import { authClient } from './auth-client';
 import { apiUrl } from './config';
 
@@ -17,7 +17,7 @@ type Query = Record<string, string | number | undefined>;
 async function request<T>(
   path: string,
   schema: z.ZodType<T>,
-  init: { method: 'GET' | 'POST'; query?: Query; body?: unknown },
+  init: { method: 'GET' | 'POST' | 'DELETE'; query?: Query; body?: unknown },
 ): Promise<T> {
   const url = new URL(path, apiUrl);
   for (const [key, value] of Object.entries(init.query ?? {})) {
@@ -36,7 +36,7 @@ async function request<T>(
     credentials: 'omit',
   });
   if (!response.ok) throw new ApiError(response.status);
-  return schema.parse(await response.json());
+  return schema.parse(response.status === 204 ? undefined : await response.json());
 }
 
 export function apiGet<T>(path: string, schema: z.ZodType<T>, query?: Query): Promise<T> {
@@ -45,4 +45,8 @@ export function apiGet<T>(path: string, schema: z.ZodType<T>, query?: Query): Pr
 
 export function apiPost<T>(path: string, schema: z.ZodType<T>, body: unknown): Promise<T> {
   return request(path, schema, { method: 'POST', body });
+}
+
+export function apiDelete(path: string, body: unknown) {
+  return request(path, z.undefined(), { method: 'DELETE', body });
 }

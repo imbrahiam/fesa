@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { queryClient } from '@/core/query-client';
 import { useTheme } from '@/core/theme';
 import { useSessionUser } from '@/features/auth/data/session';
+import { AlertNavigation } from '@/features/notifications/presentation/alerts';
 import { RequestDraftProvider } from '@/features/requests/data/request-draft-provider';
 import { m } from '@/paraglide/messages';
 
@@ -75,6 +76,7 @@ export default function RootLayout() {
               />
             </Stack.Protected>
           </Stack>
+          {user && <AlertNavigation key={user.id} />}
         </ThemeProvider>
       </RequestDraftProvider>
     </QueryClientProvider>

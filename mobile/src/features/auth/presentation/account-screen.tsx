@@ -7,6 +7,7 @@ import { Text } from '@/components/ui/text';
 import { authClient } from '@/core/auth-client';
 import { queryClient } from '@/core/query-client';
 import { spacing, useTheme } from '@/core/theme';
+import { unsubscribe } from '@/features/notifications/data/registration';
 import { m } from '@/paraglide/messages';
 import { useSessionUser } from '../data/session';
 import { initials } from '../domain/initials';
@@ -40,6 +41,7 @@ export function AccountScreen() {
           label={m.user_menu_sign_out()}
           variant="secondary"
           onPress={async () => {
+            await unsubscribe().catch(() => undefined);
             await authClient.signOut();
             queryClient.clear();
           }}
