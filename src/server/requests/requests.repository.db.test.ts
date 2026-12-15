@@ -535,6 +535,7 @@ describe('GET /api/v1/requests/:id', () => {
       },
     ]);
 
+    expect(detail.canCancel).toBe(false);
     expect(detail.history).toHaveLength(2);
 
     const [initialEntry, reviewEntry] = detail.history;
@@ -580,6 +581,7 @@ describe('GET /api/v1/requests/:id', () => {
 
     const detail = requestDetailSchema.parse(await response.json());
 
+    expect(detail.canCancel).toBe(true);
     expect(detail.id).toBe(customerBRequestId);
     expect(detail.comment).toBe('');
     expect(detail.history[0]?.changedByName).toBe('Customer B');

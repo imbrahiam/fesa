@@ -1,6 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Button } from '@/components/ui/button';
 import { StateView } from '@/components/ui/state-view';
 import { Text } from '@/components/ui/text';
 import { reachableUrl } from '@/core/config';
@@ -10,6 +11,7 @@ import { useSessionUser } from '@/features/auth/data/session';
 import { ProductImage } from '@/features/catalog/presentation/product-image';
 import { formatCurrency, formatDateTime } from '@/lib/format';
 import { m } from '@/paraglide/messages';
+import { cancelRequest } from '../data/requests.api';
 import { requestQueries } from '../data/requests.queries';
 import { requestHistory, statusLabel } from '../domain/request-history';
 import { ProductCount } from './product-count';
@@ -22,6 +24,12 @@ export function RequestDetailScreen({ requestId }: { readonly requestId: number 
     refetchOnMount: 'always',
   });
   const request = query.data;
+  const client = useQueryClient();
+  const cancellation = useMutation({
+    mutationFn: () => cancelRequest(requestId),
+    onError: () => Alert.alert(m.mobile_cancel_failed()),
+    onSettled: () => client.invalidateQueries({ queryKey: ['requests'] }),
+  });
   if (!requestId || (query.error instanceof ApiError && query.error.status === 404))
     return (
       <StateView
@@ -101,6 +109,27 @@ export function RequestDetailScreen({ requestId }: { readonly requestId: number 
           </View>
         ))}
       </View>
+      {user?.role === 'customer' && request.canCancel && (
+        <Button
+          label={m.mobile_cancel_request()}
+          variant="secondary"
+          pending={cancellation.isPending}
+          onPress={() =>
+            Alert.alert(
+              m.mobile_cancel_request(),
+              m.mobile_cancel_confirm({ reference: request.reference }),
+              [
+                { text: m.mobile_cancel_keep(), style: 'cancel' },
+                {
+                  text: m.mobile_cancel_request(),
+                  style: 'destructive',
+                  onPress: () => cancellation.mutate(),
+                },
+              ],
+            )
+          }
+        />
+      )}
     </ScrollView>
   );
 }

@@ -76,6 +76,7 @@ export const requestPageSchema = z.object({
 export type RequestPage = z.infer<typeof requestPageSchema>;
 
 export const requestDetailSchema = requestSummarySchema.extend({
+  canCancel: z.boolean().optional(),
   comment: z.string(),
   items: z.array(
     z.object({

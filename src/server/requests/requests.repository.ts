@@ -1,4 +1,5 @@
 import { and, asc, count, desc, eq } from 'drizzle-orm';
+import { canTransition } from '@/features/requests/request-status';
 import {
   type RequestDetail,
   type RequestListSearch,
@@ -90,10 +91,12 @@ export async function listCustomerRequests(
 export async function findCustomerRequest(
   customerId: number,
   id: number,
+  actorId?: string,
 ): Promise<RequestDetail | null> {
   const [row] = await db
     .select({
       ...requestSelection,
+      createdBy: requests.createdBy,
       comment: requests.comment,
     })
     .from(requests)
@@ -136,6 +139,8 @@ export async function findCustomerRequest(
 
   return requestDetailSchema.parse({
     ...toRequestSummary(row),
+    canCancel:
+      row.createdBy === actorId && canTransition(row.status, 'cancelled', 'customer', row.type),
     comment: row.comment ?? '',
     items: items.map(({ imageKey, ...item }) => ({
       imageUrl: imageKey ? mediaUrl(imageKey) : null,

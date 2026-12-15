@@ -488,3 +488,26 @@ it('sends only to linked customers, discards expired devices and keeps committed
   expect(sent).toEqual([token, token]);
   expect(await db.select().from(pushTokens).where(eq(pushTokens.token, token))).toHaveLength(0);
 });
+
+it('allows only the creator to cancel a pending request once', async () => {
+  const owner = { role: 'customer' as const, id: customerUserId, customerId };
+  const { id } = await createRequest(owner, {
+    type: 'quote',
+    comment: '',
+    items: [{ productId, quantity: 1 }],
+  });
+  const cancellation = { requestId: id, to: 'cancelled' as const, note: '' };
+  await expect(
+    changeStatus({ ...owner, id: crypto.randomUUID() }, cancellation),
+  ).rejects.toMatchObject({ status: 404 });
+  await changeStatus(owner, cancellation);
+  await expect(changeStatus(owner, cancellation)).rejects.toMatchObject({ status: 409 });
+  const entries = await db
+    .select()
+    .from(requestStatusHistory)
+    .where(eq(requestStatusHistory.requestId, id));
+  expect(entries).toHaveLength(2);
+  expect(entries).toContainEqual(
+    expect.objectContaining({ fromStatus: 'pending', toStatus: 'cancelled', changedBy: owner.id }),
+  );
+});
