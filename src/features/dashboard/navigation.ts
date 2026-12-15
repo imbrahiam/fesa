@@ -33,7 +33,7 @@ export const modules = {
     label: m.dashboard_nav_requests,
     description: m.dashboard_requests_description,
     icon: ClipboardListIcon,
-    roles: everyone,
+    roles: staff,
     group: 'work',
   },
   catalog: {

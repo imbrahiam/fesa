@@ -1,4 +1,4 @@
-import { asc, eq, ilike, or } from 'drizzle-orm';
+import { asc, eq, ilike, inArray, or } from 'drizzle-orm';
 import type { SessionUser } from '@/features/auth/auth.schema';
 import type { CustomerInput } from '@/features/customers/customers.schema';
 import type { AdminSearch } from '@/features/users/users.schema';
@@ -14,7 +14,24 @@ export async function customerPage({ q, page = 1 }: AdminSearch) {
     .limit(21)
     .offset((page - 1) * 20);
 
-  return { items: rows.slice(0, 20), hasNext: rows.length > 20 };
+  const pageRows = rows.slice(0, 20);
+  const linked = await db
+    .select({ customerId: users.customerId, name: users.name })
+    .from(users)
+    .where(
+      inArray(
+        users.customerId,
+        pageRows.map((row) => row.id),
+      ),
+    )
+    .orderBy(asc(users.name));
+  return {
+    items: pageRows.map((row) => ({
+      ...row,
+      contacts: linked.filter((u) => u.customerId === row.id).map((u) => u.name),
+    })),
+    hasNext: rows.length > 20,
+  };
 }
 export async function writeCustomer(
   actor: Pick<SessionUser, 'id' | 'role'>,
