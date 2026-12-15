@@ -1,16 +1,21 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
+import { StatusNotice } from '@/features/notifications/presentation/status-notice';
 import { listenForChanges } from '../data/request-events';
 
 export function RequestUpdates({ userId }: { userId: string }) {
   const client = useQueryClient();
+  const [notice, setNotice] = useState<{ id: number; sequence: number }>();
+  const dismiss = useCallback(() => setNotice(undefined), []);
   useEffect(() => {
     let stop: (() => void) | undefined;
+    let sequence = 0;
     function sync() {
       if (AppState.currentState !== 'active') {
         stop?.();
         stop = undefined;
+        dismiss();
         return;
       }
       stop ??= listenForChanges((id) => {
@@ -19,6 +24,7 @@ export function RequestUpdates({ userId }: { userId: string }) {
           predicate: ({ queryKey }) =>
             id === undefined || queryKey[2] === 'list' || queryKey[3] === id,
         });
+        if (id !== undefined) setNotice({ id, sequence: ++sequence });
       });
     }
     const listener = AppState.addEventListener('change', sync);
@@ -27,6 +33,8 @@ export function RequestUpdates({ userId }: { userId: string }) {
       listener.remove();
       stop?.();
     };
-  }, [client, userId]);
-  return null;
+  }, [client, userId, dismiss]);
+  return notice ? (
+    <StatusNotice key={notice.sequence} userId={userId} requestId={notice.id} dismiss={dismiss} />
+  ) : null;
 }
