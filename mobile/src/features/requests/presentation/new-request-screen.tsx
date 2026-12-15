@@ -19,6 +19,7 @@ import {
   type RequestType,
   requestTypes,
 } from '../domain/request-draft';
+import { ProductCount } from './product-count';
 import { RequestLine } from './request-line';
 
 const typeOptions = requestTypes.map((value: RequestType) => ({
@@ -85,9 +86,7 @@ export function NewRequestScreen() {
         </View>
 
         <View style={styles.group}>
-          <Text variant="label" accessibilityRole="header">
-            {m.mobile_request_products({ count: draft.lines.length })}
-          </Text>
+          <ProductCount count={draft.lines.length} header />
           <View style={styles.lines}>
             {draft.lines.map((line) => (
               <RequestLine

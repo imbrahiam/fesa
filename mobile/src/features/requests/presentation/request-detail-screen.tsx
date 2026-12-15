@@ -12,6 +12,7 @@ import { formatCurrency, formatDateTime } from '@/lib/format';
 import { m } from '@/paraglide/messages';
 import { requestQueries } from '../data/requests.queries';
 import { requestHistory, statusLabel } from '../domain/request-history';
+import { ProductCount } from './product-count';
 
 export function RequestDetailScreen({ requestId }: { readonly requestId: number }) {
   const { colors } = useTheme();
@@ -60,9 +61,7 @@ export function RequestDetailScreen({ requestId }: { readonly requestId: number 
         <Text>{statusLabel[request.status]()}</Text>
       </View>
       <View style={styles.group}>
-        <Text accessibilityRole="header" variant="heading">
-          {m.mobile_request_products({ count: request.items.length })}
-        </Text>
+        <ProductCount count={request.items.length} header />
         {request.items.map((item) => (
           <View key={item.productId} style={styles.line}>
             <ProductImage uri={item.imageUrl ? reachableUrl(item.imageUrl) : null} size={56} />

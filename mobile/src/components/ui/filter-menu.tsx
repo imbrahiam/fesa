@@ -1,9 +1,11 @@
 import MenuView from '@expo/ui/community/menu';
 import { StyleSheet, View } from 'react-native';
-import { radius, touchTarget, useTheme } from '@/core/theme';
+import { radius, spacing, touchTarget, useTheme } from '@/core/theme';
 import { Icon } from './icon';
+import { Text } from './text';
 
 type Props<T extends string> = {
+  readonly showValue?: boolean;
   readonly label: string;
   readonly options: readonly { readonly value: T; readonly label: string }[];
   readonly value: T;
@@ -13,7 +15,7 @@ type Props<T extends string> = {
 };
 
 /**
- * A filter as one icon beside the search field. It opens the platform's own dropdown (Compose on
+ * The filter can show the selected value or just the icon beside a search field. It opens the platform's own dropdown (Compose on
  * Android, SwiftUI on iOS), where the current choice carries the checkmark. While a filter is on,
  * the button fills with ink, so the state shows without a badge or a dot.
  */
@@ -22,6 +24,7 @@ export function FilterMenu<T extends string>({
   options,
   value,
   resetValue,
+  showValue,
   onChange,
 }: Props<T>) {
   const { colors, scheme } = useTheme();
@@ -45,18 +48,49 @@ export function FilterMenu<T extends string>({
         accessible
         accessibilityRole="button"
         accessibilityLabel={`${label}: ${current?.label ?? ''}`}
-        style={[styles.button, { backgroundColor: active ? colors.selected : colors.muted }]}
+        style={[
+          styles.button,
+          showValue && styles.pill,
+          { backgroundColor: active ? colors.selected : colors.muted },
+        ]}
       >
         <Icon
           name={{ ios: 'line.3.horizontal.decrease', android: 'filter_list' }}
           tone={active ? 'selectedForeground' : 'mutedForeground'}
         />
+        {showValue && (
+          <>
+            <Text
+              variant="label"
+              style={styles.value}
+              tone={active ? 'selectedForeground' : 'foreground'}
+            >
+              {current?.label}
+            </Text>
+            <Icon
+              name={{ ios: 'chevron.down', android: 'keyboard_arrow_down' }}
+              size={18}
+              tone={active ? 'selectedForeground' : 'mutedForeground'}
+            />
+          </>
+        )}
       </View>
     </MenuView>
   );
 }
 
 const styles = StyleSheet.create({
+  value: { flexShrink: 1 },
+  pill: {
+    width: 'auto',
+    height: 'auto',
+    minHeight: touchTarget,
+    flexDirection: 'row',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.full,
+  },
   button: {
     width: touchTarget,
     height: touchTarget,

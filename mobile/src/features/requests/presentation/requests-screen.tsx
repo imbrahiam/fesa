@@ -5,9 +5,10 @@ import {
 } from '@contracts/requests/requests.schema';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Button } from '@/components/ui/button';
 import { FilterMenu } from '@/components/ui/filter-menu';
 import { Icon } from '@/components/ui/icon';
 import { ScreenTitle } from '@/components/ui/screen-title';
@@ -18,6 +19,8 @@ import { useSessionUser } from '@/features/auth/data/session';
 import { m } from '@/paraglide/messages';
 import { requestQueries } from '../data/requests.queries';
 import { statusLabel } from '../domain/request-history';
+import { requestListState } from '../domain/request-list-state';
+import { ProductCount } from './product-count';
 
 const requestDate = new Intl.DateTimeFormat('es-DO', {
   dateStyle: 'medium',
@@ -29,7 +32,7 @@ const options: readonly { value: Choice; label: string }[] = [
   ...requestStatuses.map((value) => ({ value, label: statusLabel[value]() })),
 ];
 
-function RequestRow({ item }: { readonly item: RequestSummary }) {
+const RequestRow = memo(function RequestRow({ item }: { readonly item: RequestSummary }) {
   const { colors } = useTheme();
   return (
     <Pressable
@@ -48,12 +51,16 @@ function RequestRow({ item }: { readonly item: RequestSummary }) {
           <Text tone="mutedForeground" variant="label">
             {requestDate.format(new Date(item.createdAt))}
           </Text>
-          <Text variant="label">{m.mobile_request_products({ count: item.itemCount })}</Text>
+          <ProductCount count={item.itemCount} />
         </View>
       </View>
       <Icon name={{ ios: 'chevron.right', android: 'chevron_right' }} tone="mutedForeground" />
     </Pressable>
   );
+});
+
+function renderRequest({ item }: { item: RequestSummary }) {
+  return <RequestRow item={item} />;
 }
 
 export function RequestsScreen() {
@@ -70,13 +77,32 @@ export function RequestsScreen() {
       if (user?.id) void refetch({ cancelRefetch: false });
     }, [refetch, user?.id]),
   );
-  const items = query.data?.pages.flatMap((page) => page.items) ?? [];
+  const items = useMemo(() => query.data?.pages.flatMap((page) => page.items) ?? [], [query.data]);
+  const state = requestListState({
+    hasRows: items.length > 0,
+    isPending: query.isPending,
+    isError: query.isError,
+    isFetching: query.isFetching,
+    isFetchNextPageError: query.isFetchNextPageError,
+  });
+  const retry = () => void (state === 'page-error' ? query.fetchNextPage() : refetch());
+  const notice =
+    state === 'page-error' || state === 'refresh-error' ? (
+      <View style={[styles.notice, { backgroundColor: colors.surface }]}>
+        <Text style={styles.noticeText} variant="control" accessibilityLiveRegion="polite">
+          {state === 'page-error'
+            ? m.mobile_requests_page_error()
+            : m.mobile_requests_refresh_error()}
+        </Text>
+        <Button label={m.error_retry()} variant="secondary" onPress={retry} />
+      </View>
+    ) : undefined;
   return (
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScreenTitle title={m.mobile_requests_title()} />
       <View style={styles.filter}>
-        <Text variant="label">{filtered ? statusLabel[choice]() : m.mobile_requests_all()}</Text>
         <FilterMenu
+          showValue
           label={m.mobile_request_status_label()}
           options={options}
           value={choice}
@@ -84,21 +110,33 @@ export function RequestsScreen() {
           onChange={setChoice}
         />
       </View>
+      {state === 'refresh-error' ? notice : null}
       <FlatList
         key={choice}
         data={items}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <RequestRow item={item} />}
+        renderItem={renderRequest}
         contentContainerStyle={styles.list}
-        refreshing={query.isRefetching}
-        onRefresh={() => void refetch()}
+        refreshing={query.isRefetching && items.length > 0}
+        onRefresh={() => {
+          if (!query.isFetching) void refetch();
+        }}
         onEndReached={() => {
-          if (query.hasNextPage && !query.isFetching && !query.isError) void query.fetchNextPage();
+          if (query.hasNextPage && !query.isFetching && !query.isError)
+            void query.fetchNextPage({ cancelRefetch: false });
         }}
         ListEmptyComponent={
-          query.isPending ? (
+          state === 'loading' ? (
             <StateView kind="loading" />
-          ) : query.isError ? undefined : (
+          ) : state === 'error' ? (
+            <StateView
+              kind="error"
+              title={m.error_title()}
+              description={m.error_description()}
+              actionLabel={m.error_retry()}
+              onAction={retry}
+            />
+          ) : (
             <StateView
               kind="empty"
               icon={{ ios: 'doc.text', android: 'description' }}
@@ -114,14 +152,8 @@ export function RequestsScreen() {
         ListFooterComponent={
           query.isFetchingNextPage ? (
             <ActivityIndicator color={colors.mutedForeground} />
-          ) : query.isError ? (
-            <StateView
-              kind="error"
-              title={m.error_title()}
-              description={m.error_description()}
-              actionLabel={m.error_retry()}
-              onAction={() => void (query.isFetchNextPageError ? query.fetchNextPage() : refetch())}
-            />
+          ) : state === 'page-error' ? (
+            notice
           ) : undefined
         }
       />
@@ -132,12 +164,15 @@ export function RequestsScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { flexGrow: 1, paddingBottom: spacing.xl },
-  filter: {
+  notice: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    gap: spacing.sm,
   },
+  noticeText: { flex: 1 },
+  filter: { alignItems: 'flex-start', paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', padding: spacing.lg, gap: spacing.sm },
   content: { flex: 1, gap: spacing.xs },
   line: {
