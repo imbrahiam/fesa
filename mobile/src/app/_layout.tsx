@@ -56,6 +56,10 @@ export default function RootLayout() {
             </Stack.Protected>
             <Stack.Protected guard={user !== null}>
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="requests/[requestId]"
+                options={{ title: m.mobile_request_detail() }}
+              />
               <Stack.Screen name="product/[productId]" options={{ title: '' }} />
               <Stack.Screen
                 name="photo/[productId]"

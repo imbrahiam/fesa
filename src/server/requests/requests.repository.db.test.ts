@@ -266,6 +266,25 @@ beforeAll(async () => {
     new Date(baseDate),
   );
 
+  const [secondProduct] = await db
+    .insert(products)
+    .values({
+      sku: `IMG-${testId}`,
+      name: 'Second product',
+      categoryId,
+      referencePrice: 40,
+      imageKey: 'products/second.webp',
+    })
+    .returning();
+  if (!secondProduct) throw new Error('Second test product creation failed');
+  await db.insert(requestItems).values({
+    requestId: customerBRequestId,
+    productId: secondProduct.id,
+    productName: secondProduct.name,
+    referencePrice: 40,
+    quantity: 5,
+  });
+
   const reviewDate = new Date(baseDate + 21 * 60000);
 
   await db.insert(requestStatusHistory).values({
@@ -510,6 +529,7 @@ describe('GET /api/v1/requests/:id', () => {
       {
         productId,
         productName: 'Test product snapshot',
+        imageUrl: null,
         referencePrice: 125.5,
         quantity: 3,
       },
@@ -538,6 +558,19 @@ describe('GET /api/v1/requests/:id', () => {
     });
 
     expect(Date.parse(initialEntry.createdAt)).toBeLessThan(Date.parse(reviewEntry.createdAt));
+  });
+
+  it('counts product lines instead of units and returns the photo for each line', async () => {
+    const page = requestPageSchema.parse(await (await getList('', customerBCookie)).json());
+    const detail = requestDetailSchema.parse(
+      await (await getDetail(String(customerBRequestId), customerBCookie)).json(),
+    );
+    expect(page.items[0]?.itemCount).toBe(2);
+    expect(detail.itemCount).toBe(2);
+    expect(detail.items).toMatchObject([
+      { quantity: 3, imageUrl: null },
+      { quantity: 5, imageUrl: expect.stringMatching(/products\/second\.webp$/) },
+    ]);
   });
 
   it('allows company B to read its own request', async () => {

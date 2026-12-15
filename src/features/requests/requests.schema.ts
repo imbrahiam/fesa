@@ -81,6 +81,7 @@ export const requestDetailSchema = requestSummarySchema.extend({
     z.object({
       productId: z.number().int(),
       productName: z.string(),
+      imageUrl: z.url().nullish(),
       referencePrice: z.number(),
       quantity: z.number().int(),
     }),
