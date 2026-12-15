@@ -8,6 +8,7 @@ import { useTheme } from '@/core/theme';
 import { useSessionUser } from '@/features/auth/data/session';
 import { AlertNavigation } from '@/features/notifications/presentation/alerts';
 import { RequestDraftProvider } from '@/features/requests/data/request-draft-provider';
+import { RequestUpdates } from '@/features/requests/presentation/request-updates';
 import { m } from '@/paraglide/messages';
 
 void SplashScreen.preventAutoHideAsync();
@@ -76,6 +77,9 @@ export default function RootLayout() {
               />
             </Stack.Protected>
           </Stack>
+          {user?.role === 'customer' && (
+            <RequestUpdates key={`events-${user.id}`} userId={user.id} />
+          )}
           {user && <AlertNavigation key={user.id} />}
         </ThemeProvider>
       </RequestDraftProvider>

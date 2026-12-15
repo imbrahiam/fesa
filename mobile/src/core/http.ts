@@ -1,3 +1,4 @@
+import { fetch as streamFetch } from 'expo/fetch';
 import { z } from 'zod';
 import { authClient } from './auth-client';
 import { apiUrl } from './config';
@@ -49,4 +50,21 @@ export function apiPost<T>(path: string, schema: z.ZodType<T>, body: unknown): P
 
 export function apiDelete(path: string, body: unknown) {
   return request(path, z.undefined(), { method: 'DELETE', body });
+}
+
+export async function apiEvents(path: string, signal: AbortSignal) {
+  const cookie = await authClient.getCookie();
+  if (!cookie) throw new ApiError(401);
+  const response = await streamFetch(new URL(path, apiUrl).toString(), {
+    signal,
+    headers: { Accept: 'text/event-stream', Cookie: cookie },
+    credentials: 'omit',
+  });
+  if (
+    !response.ok ||
+    !response.body ||
+    !response.headers.get('content-type')?.startsWith('text/event-stream')
+  )
+    throw new ApiError(response.status);
+  return response.body.getReader();
 }

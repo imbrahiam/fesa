@@ -626,3 +626,33 @@ describe('GET /api/v1/requests/:id', () => {
     },
   );
 });
+
+import { publishRequestChange, requestEvents } from './request-events';
+
+it('streams only events for the authenticated company and closes on disconnect', async () => {
+  const open = (cookie: string, signal?: AbortSignal) =>
+    requestEvents(
+      new Request('http://localhost:3000/api/v1/request-events', {
+        headers: { cookie },
+        signal: signal ?? null,
+      }),
+    );
+  expect((await open('')).status).toBe(401);
+  expect((await open(salesCookie)).status).toBe(403);
+  expect((await open(unlinkedCookie)).status).toBe(403);
+  const abort = new AbortController();
+  const stream = await open(customerACookie, abort.signal);
+  const reader = stream.body?.getReader();
+  if (!reader) throw new Error('Missing event stream');
+  const decoder = new TextDecoder();
+  try {
+    expect(decoder.decode((await reader.read()).value)).toContain(': connected');
+    publishRequestChange(customerBId, customerBRequestId);
+    publishRequestChange(customerAId, customerARequestId);
+    expect(decoder.decode((await reader.read()).value)).toBe(`data: ${customerARequestId}\n\n`);
+    abort.abort();
+    expect((await reader.read()).done).toBe(true);
+  } finally {
+    await reader.cancel();
+  }
+});

@@ -26,6 +26,7 @@ import { Route as DashboardUsersRouteImport } from './routes/dashboard/users'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiV1ProductsRouteImport } from './routes/api/v1/products'
 import { Route as ApiV1PushTokensRouteImport } from './routes/api/v1/push-tokens'
+import { Route as ApiV1RequestEventsRouteImport } from './routes/api/v1/request-events'
 import { Route as ApiV1RequestsRouteImport } from './routes/api/v1/requests'
 import { Route as ApiV1ProductsProductIdRouteImport } from './routes/api/v1/products.$productId'
 import { Route as ApiV1RequestsRequestIdRouteImport } from './routes/api/v1/requests.$requestId'
@@ -114,6 +115,11 @@ const ApiV1PushTokensRoute = ApiV1PushTokensRouteImport.update({
   path: '/api/v1/push-tokens',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1RequestEventsRoute = ApiV1RequestEventsRouteImport.update({
+  id: '/api/v1/request-events',
+  path: '/api/v1/request-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1RequestsRoute = ApiV1RequestsRouteImport.update({
   id: '/api/v1/requests',
   path: '/api/v1/requests',
@@ -152,6 +158,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
   '/api/v1/push-tokens': typeof ApiV1PushTokensRoute
+  '/api/v1/request-events': typeof ApiV1RequestEventsRoute
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
   '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
@@ -172,6 +179,7 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
   '/api/v1/push-tokens': typeof ApiV1PushTokensRoute
+  '/api/v1/request-events': typeof ApiV1RequestEventsRoute
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
   '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
@@ -196,6 +204,7 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/v1/products': typeof ApiV1ProductsRouteWithChildren
   '/api/v1/push-tokens': typeof ApiV1PushTokensRoute
+  '/api/v1/request-events': typeof ApiV1RequestEventsRoute
   '/api/v1/requests': typeof ApiV1RequestsRouteWithChildren
   '/api/v1/products/$productId': typeof ApiV1ProductsProductIdRoute
   '/api/v1/requests/$requestId': typeof ApiV1RequestsRequestIdRouteWithChildren
@@ -219,6 +228,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/v1/products'
     | '/api/v1/push-tokens'
+    | '/api/v1/request-events'
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/v1/products'
     | '/api/v1/push-tokens'
+    | '/api/v1/request-events'
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/v1/products'
     | '/api/v1/push-tokens'
+    | '/api/v1/request-events'
     | '/api/v1/requests'
     | '/api/v1/products/$productId'
     | '/api/v1/requests/$requestId'
@@ -276,6 +288,7 @@ export interface RootRouteChildren {
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiV1ProductsRoute: typeof ApiV1ProductsRouteWithChildren
   ApiV1PushTokensRoute: typeof ApiV1PushTokensRoute
+  ApiV1RequestEventsRoute: typeof ApiV1RequestEventsRoute
   ApiV1RequestsRoute: typeof ApiV1RequestsRouteWithChildren
 }
 
@@ -398,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/push-tokens'
       fullPath: '/api/v1/push-tokens'
       preLoaderRoute: typeof ApiV1PushTokensRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/request-events': {
+      id: '/api/v1/request-events'
+      path: '/api/v1/request-events'
+      fullPath: '/api/v1/request-events'
+      preLoaderRoute: typeof ApiV1RequestEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/requests': {
@@ -523,6 +543,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiV1ProductsRoute: ApiV1ProductsRouteWithChildren,
   ApiV1PushTokensRoute: ApiV1PushTokensRoute,
+  ApiV1RequestEventsRoute: ApiV1RequestEventsRoute,
   ApiV1RequestsRoute: ApiV1RequestsRouteWithChildren,
 }
 export const routeTree = rootRouteImport

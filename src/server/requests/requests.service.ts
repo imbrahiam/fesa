@@ -8,6 +8,7 @@ import {
 import { db } from '../db/client';
 import { products, requestItems, requestStatusHistory, requests } from '../db/schema';
 import { logger } from '../logger';
+import { publishRequestChange } from './request-events';
 
 type RequestUser = {
   id: string;
@@ -198,7 +199,7 @@ export async function changeStatus(
   const { requestId, to, note } = changeStatusSchema.parse(input);
   if (user.role !== 'customer' && !note)
     throw Response.json({ error: 'invalid_input' }, { status: 400 });
-  const from = await db.transaction(async (tx) => {
+  const { from, customerId } = await db.transaction(async (tx) => {
     const [row] = await tx.select().from(requests).where(eq(requests.id, requestId)).for('update');
     if (
       !row ||
@@ -219,8 +220,9 @@ export async function changeStatus(
       changedBy: user.id,
       note: note || null,
     });
-    return row.status;
+    return { from: row.status, customerId: row.customerId };
   });
+  publishRequestChange(customerId, requestId);
   logger.info({ requestId, from, to }, 'request status changed');
   try {
     await notify?.(requestId);
