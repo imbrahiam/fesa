@@ -4,8 +4,8 @@ import {
   requestStatuses,
 } from '@contracts/requests/requests.schema';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { router, useFocusEffect } from 'expo-router';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { router, useIsFocused } from 'expo-router';
+import { memo, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,7 @@ import { requestQueries } from '../data/requests.queries';
 import { statusLabel } from '../domain/request-history';
 import { requestListState } from '../domain/request-list-state';
 import { ProductCount } from './product-count';
+import { usePullRefresh } from './use-pull-refresh';
 
 const requestDate = new Intl.DateTimeFormat('es-DO', {
   dateStyle: 'medium',
@@ -70,15 +71,12 @@ export function RequestsScreen() {
   const { user } = useSessionUser();
   const [choice, setChoice] = useState<Choice>('all');
   const filtered = choice !== 'all';
+  const focused = useIsFocused();
   const query = useInfiniteQuery(
-    requestQueries.list(user?.id ?? '', filtered ? choice : undefined),
+    requestQueries.list(user?.id ?? '', focused, filtered ? choice : undefined),
   );
   const { refetch } = query;
-  useFocusEffect(
-    useCallback(() => {
-      if (user?.id) void refetch({ cancelRefetch: false });
-    }, [refetch, user?.id]),
-  );
+  const pull = usePullRefresh(refetch);
   const items = useMemo(() => query.data?.pages.flatMap((page) => page.items) ?? [], [query.data]);
   const state = requestListState({
     hasRows: items.length > 0,
@@ -125,12 +123,10 @@ export function RequestsScreen() {
           renderItem={renderRequest}
           contentInsetAdjustmentBehavior="never"
           contentContainerStyle={[styles.list, { paddingBottom: clearance + spacing.lg }]}
-          refreshing={query.isRefetching && items.length > 0}
-          onRefresh={() => {
-            if (!query.isFetching) void refetch();
-          }}
+          refreshing={focused && pull.refreshing}
+          onRefresh={pull.onRefresh}
           onEndReached={() => {
-            if (query.hasNextPage && !query.isFetching && !query.isError)
+            if (focused && query.hasNextPage && !query.isFetching && !query.isError)
               void query.fetchNextPage({ cancelRefetch: false });
           }}
           ListEmptyComponent={
