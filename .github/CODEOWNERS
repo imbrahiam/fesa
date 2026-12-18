@@ -1,0 +1,10 @@
+# Files that decide what passes. Path ownership by member lives in ownership.json.
+/.github/            @imbrahiam
+/.claude/            @imbrahiam
+/scripts/            @imbrahiam
+/REVIEW.md           @imbrahiam
+/AGENTS.md           @imbrahiam
+/ownership.json      @imbrahiam
+/lefthook.yml        @imbrahiam
+/biome.json          @imbrahiam
+/tsconfig.json       @imbrahiam
