@@ -20,3 +20,4 @@ private/
 *.log
 
 project.inlang/cache
+.claude/settings.local.json

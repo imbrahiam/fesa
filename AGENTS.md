@@ -61,6 +61,7 @@ The seed creates one local user per role, all with the password `fesa-demo-2026`
 | `pnpm dev`                   | Dev server with HMR. Add `--host` so a phone can reach it.  |
 | `pnpm -F @fesa/mobile start` | Expo dev server for the mobile app (Expo Go, QR code).      |
 | `pnpm check`                 | Messages, lint, types (web and mobile) and tests. The gate. |
+| `bash scripts/check.sh`      | Starts the database, then runs `pnpm check`. What CI runs.  |
 | `pnpm fix`                   | Apply formatting and safe lint fixes.                       |
 | `pnpm test`                  | Tests in watch mode.                                        |
 | `pnpm build` / `pnpm start`  | Production build and run it.                                |
